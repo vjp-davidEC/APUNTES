@@ -46,6 +46,25 @@
   display: none;
 }
 
+.section-body a.enlace-bonito {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin: .85rem .4rem .25rem 0;
+  padding: .55rem 1.15rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #06b6d4 100%);
+  color: #ffffff !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+  transition: transform .15s ease, filter .15s ease;
+}
+.section-body a.enlace-bonito:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
 /* Badges de lenguaje de código */
 .code[data-lang="java"] .code-lang-pill {
   background: rgba(251, 146, 60, 0.18);
