@@ -272,6 +272,19 @@
       overflow-y: auto;
       padding: 1rem .75rem 3rem;
       z-index: 30;
+      transition: transform .25s ease;
+    }
+    #btn-menu.only-mobile {
+      display: inline-grid !important;
+    }
+    @media (min-width: 961px) {
+      body.sidebar-collapsed .sidebar,
+      body.sidebar-collapsed aside#sidebar.sidebar {
+        transform: translateX(-100%) !important;
+      }
+      body.sidebar-collapsed .content {
+        margin-left: 0 !important;
+      }
     }
     .sidebar::-webkit-scrollbar { width: 6px; }
     .sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
@@ -402,6 +415,7 @@
       padding: calc(var(--top) + 2.2rem) clamp(1.2rem, 4.5vw, 4rem) 5rem;
       max-width: none;
       outline: none;
+      transition: margin-left .25s ease;
     }
 
     /* Hero de Inicio */

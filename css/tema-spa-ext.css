@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Extensión de estilos para el motor universal tema-spa.js
+   Extiende css/teoria-kotlin.css para todos los módulos de 2º DAM
+   ========================================================================== */
+
+/* Cajas heredadas de apuntes estándar (diagram-box, note-box, info-box, etc.) */
+.section-body .diagram-box,
+.section-body .info-box,
+.section-body .note-box,
+.section-body .tip-box,
+.section-body .example-box,
+.section-body .highlight-box,
+.section-body .summary-box,
+.section-body .concept-box {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin: 1.25rem 0;
+  color: var(--txt);
+}
+
+.section-body .warning-box,
+.section-body .alert-box,
+.section-body .danger-box,
+.section-body .callout.warn-box {
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+  border-left: 4px solid var(--warn);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin: 1.25rem 0;
+  color: var(--txt);
+}
+
+.section-body .diagram-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--accent);
+  margin: 0 0 .55rem;
+  letter-spacing: .01em;
+}
+
+.section-body .page-break {
+  display: none;
+}
+
+/* Badges de lenguaje de código */
+.code[data-lang="java"] .code-lang-pill {
+  background: rgba(251, 146, 60, 0.18);
+  color: #fdba74;
+  border-color: rgba(251, 146, 60, 0.38);
+}
+.code[data-lang="python"] .code-lang-pill,
+.code[data-lang="bash"] .code-lang-pill,
+.code[data-lang="shell"] .code-lang-pill {
+  background: rgba(61, 220, 132, 0.16);
+  color: #69f0ae;
+  border-color: rgba(61, 220, 132, 0.32);
+}
+.code[data-lang="sql"] .code-lang-pill,
+.code[data-lang="json"] .code-lang-pill {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+/* Adaptación limpia de bloques Tailwind (DI-UT01, PSP-UT01) a tema claro/oscuro */
+.tw-compat .bg-white,
+.tw-compat .bg-slate-50,
+.tw-compat .bg-gray-50 {
+  background-color: var(--panel2) !important;
+  color: var(--txt) !important;
+}
+.tw-compat .bg-slate-100,
+.tw-compat .bg-gray-100 {
+  background-color: var(--panel3) !important;
+  color: var(--txt) !important;
+}
+.tw-compat .bg-slate-900,
+.tw-compat .bg-slate-800 {
+  background-color: var(--code-bg) !important;
+  color: var(--code-txt) !important;
+}
+.tw-compat .text-slate-900,
+.tw-compat .text-slate-800,
+.tw-compat .text-slate-700,
+.tw-compat .text-gray-900,
+.tw-compat .text-gray-800 {
+  color: var(--txt) !important;
+}
+.tw-compat .text-slate-600,
+.tw-compat .text-slate-500,
+.tw-compat .text-gray-600,
+.tw-compat .text-gray-500 {
+  color: var(--txt2) !important;
+}
+.tw-compat .border-slate-200,
+.tw-compat .border-slate-300,
+.tw-compat .border-gray-200 {
+  border-color: var(--line) !important;
+}
+.tw-compat .bg-blue-50,
+.tw-compat .bg-sky-50,
+.tw-compat .bg-indigo-50,
+.tw-compat .bg-purple-50,
+.tw-compat .bg-emerald-50,
+.tw-compat .bg-green-50,
+.tw-compat .bg-amber-50,
+.tw-compat .bg-orange-50,
+.tw-compat .bg-rose-50,
+.tw-compat .bg-red-50 {
+  background-color: var(--panel2) !important;
+  border-color: var(--line) !important;
+  color: var(--txt) !important;
+}
+.tw-compat pre {
+  background: var(--code-bg) !important;
+  color: var(--code-txt) !important;
+  border-radius: 10px;
+  padding: 1rem !important;
+  overflow-x: auto;
+}
+.tw-compat code {
+  font-family: var(--mono) !important;
+}
+.tw-compat .hidden {
+  display: none !important;
+}
+
+/* Contenedor limpio para páginas exportadas con pdf2htmlEX (Cuestionarios SSGE) */
+aside#sidebar.sidebar {
+  display: block !important;
+  position: fixed !important;
+  top: var(--top) !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: var(--side) !important;
+  background: var(--panel) !important;
+  background-image: none !important;
+  border-right: 1px solid var(--line) !important;
+  padding: 1rem .85rem 3rem !important;
+  overflow-y: auto !important;
+}
+body.pdf2html-page {
+  background: var(--bg) !important;
+  color: var(--txt) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+}
+.pdf2html-stage {
+  overflow-x: auto;
+  padding: .5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.pdf2html-stage .pf {
+  position: relative !important;
+  margin: 0 auto !important;
+  box-shadow: var(--shadow) !important;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.pdf2html-stage .pc {
+  display: block !important;
+}

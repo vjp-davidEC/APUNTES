@@ -1,82 +1,25 @@
 <!DOCTYPE html>
-<html lang="es" class="dark h-full bg-slate-50">
+<html lang="es" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UT1: Hilos y Sincronizaciones en Java - IES Valle del Jerte</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <title>UT1: Hilos y Sincronizaciones en Java - IES Valle del Jerte</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='1'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0%25'%20stop-color='%232563eb'/%3E%3Cstop%20offset='52%25'%20stop-color='%233b82f6'/%3E%3Cstop%20offset='100%25'%20stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%230f172a'%20stroke='url%28%23g%29'%20stroke-width='1.8'/%3E%3Cg%20transform=%22translate%286,6%29%20scale%280.833%29%22%20fill=%22none%22%20stroke=%22%23fb923c%22%20stroke-width=%222.2%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%225%22%20y=%225%22%20width=%2214%22%20height=%2214%22%20rx=%222%22/%3E%3Crect%20x=%229%22%20y=%229%22%20width=%226%22%20height=%226%22%20rx=%221%22/%3E%3Cline%20x1=%229%22%20y1=%222%22%20x2=%229%22%20y2=%225%22/%3E%3Cline%20x1=%2215%22%20y1=%222%22%20x2=%2215%22%20y2=%225%22/%3E%3Cline%20x1=%229%22%20y1=%2219%22%20x2=%229%22%20y2=%2222%22/%3E%3Cline%20x1=%2215%22%20y1=%2219%22%20x2=%2215%22%20y2=%2222%22/%3E%3Cline%20x1=%2219%22%20y1=%229%22%20x2=%2222%22%20y2=%229%22/%3E%3Cline%20x1=%2219%22%20y1=%2215%22%20x2=%2222%22%20y2=%2215%22/%3E%3Cline%20x1=%222%22%20y1=%229%22%20x2=%225%22%20y2=%229%22/%3E%3Cline%20x1=%222%22%20y1=%2215%22%20x2=%225%22%20y2=%2215%22/%3E%3C/g%3E%3C/svg%3E">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="../../../script/PSP-UT01-1.js"></script>
-    <link rel="stylesheet" href="../../../css/PSP-UT01.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: { extend: { colors: { brand: { 50:'#eff6ff', 100:'#dbeafe', 200:'#bfdbfe', 300:'#93c5fd', 400:'#60a5fa', 500:'#3b82f6', 600:'#2563eb', 700:'#1d4ed8', 800:'#1e40af', 900:'#1e3a8a' } } } }
+    };
+  </script>
+  <link rel="stylesheet" href="../../../css/teoria-kotlin.css">
+  <link rel="stylesheet" href="../../../css/tema-spa-ext.css">
 </head>
 <body>
+  <template id="doc-source">
 
-    <!-- Header Header Component -->
-    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-50 border-b border-slate-800">
-        <div class="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center space-x-3">
-                <div class="bg-brand-600 p-2.5 rounded-xl shadow-md text-white">
-                    <i class="fa-solid fa-microchip text-2xl"></i>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="bg-brand-500/20 text-brand-300 text-xs px-2 py-0.5 rounded font-semibold border border-brand-500/30">DAM / DAW - PSP</span>
-                        <span class="text-xs text-slate-400">PSP</span>
-                    </div>
-                    <h1 class="text-xl font-bold tracking-tight text-slate-100">UT1: Hilos y Sincronizaciones en Java</h1>
-                </div>
-            </div>
-            
-            <div class="flex items-center gap-3 text-xs flex-wrap justify-center">
-                <a href="../../../index.html" class="ut-back-btn" title="Volver al inicio (Apuntes 2º DAM)">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                    <span>Volver al inicio</span>
-                </a>
-                
-                <span class="bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700">
-                    <i class="fa-solid fa-user-tie text-brand-400 mr-1.5"></i> Prof. Marcos Fernández Sellers
-                </span>
-                <span class="bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 hidden sm:inline-block">
-                    <i class="fa-brands fa-java text-orange-400 mr-1.5"></i> Java Concurrency API
-                </span>
-            </div>
-        </div>
-
-        <!-- Navigation Tabs -->
-        <nav class="bg-slate-800 border-t border-slate-700/60 px-4 overflow-x-auto custom-scrollbar">
-            <div class="w-full max-w-none mx-auto flex space-x-1 min-w-max">
-                <button onclick="switchTab('teoria')" id="tab-teoria" class="tab-btn active px-4 py-3 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-book text-brand-400"></i> 1. Teoría Completa
-                </button>
-                <button onclick="switchTab('ejemplos')" id="tab-ejemplos" class="tab-btn px-4 py-3 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-code text-emerald-400"></i> 2. Ejemplos Base
-                </button>
-                <button onclick="switchTab('casos')" id="tab-casos" class="tab-btn px-4 py-3 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-hospital-user text-amber-400"></i> 3. Casos de Estudio
-                </button>
-                <button onclick="switchTab('ejercicios')" id="tab-ejercicios" class="tab-btn px-4 py-3 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-dumbbell text-purple-400"></i> 4. 18 Ejercicios Resueltos
-                </button>
-                <button onclick="switchTab('repaso')" id="tab-repaso" class="tab-btn px-4 py-3 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-book-open text-cyan-400"></i> 5. Repaso
-                </button>
-                <button onclick="switchTab('tips')" id="tab-tips" class="tab-btn px-4 py-3 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-lightbulb text-yellow-400"></i> 6. Tips y Errores
-                </button>
-                <button onclick="switchTab('test')" id="tab-test" class="tab-btn px-4 py-3 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-list-check text-rose-400"></i> 7. Autoevaluación
-                </button>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Main Content Container -->
-    <main class="flex-1 w-full max-w-none w-full mx-auto p-4 sm:p-6 lg:p-8">
 
         <!-- ==================== TAB 1: TEORÍA COMPLETA ==================== -->
         <section id="content-teoria" class="tab-content space-y-8">
@@ -1446,18 +1389,12 @@ public class PrincipalSala {
             </div>
         </section>
 
-    </main>
-
-    <!-- Footer Component -->
-    <footer class="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800 mt-auto">
-        <div class="w-full max-w-none mx-auto px-4 text-center space-y-2">
-            <p>PSP UT1: Hilos y Sincronizaciones en Java &bull; IES Valle del Jerte (Plasencia)</p>
-            <p class="text-slate-600">Material Didáctico adaptado por Marcos Fernández Sellers. Aplicación interactiva autónoma.</p>
-        </div>
-    </footer>
-
-    <!-- JavaScript Logic -->
-    <script src="../../../script/PSP-UT01-2.js"></script>
-  <script src="../../../script/ut-theme.js"></script>
+    
+  </template>
+  <script>
+    window.TEMA_CONFIG = {"mode":"tailwind","extraLinks":[],"moduloHref":"../index.html","subtitulo":"Programación de Servicios y Procesos (2º DAM) · IES Valle del Jerte · Prof. Marcos Fernández Sellers","defaultLang":"java","moduloNombre":"Programación de Servicios y Procesos","titulo":"UT1: Hilos y Sincronizaciones en Java","modulo":"PSP","tabs":[{"titulo":"1. Teoría Completa","badge":"Teoría","id":"teoria"},{"titulo":"2. Ejemplos Base","badge":"Ejemplos","id":"ejemplos"},{"titulo":"3. Casos de Estudio","badge":"Casos","id":"casos"},{"titulo":"4. 18 Ejercicios Resueltos","badge":"18 Ejercicios","id":"ejercicios"},{"titulo":"5. Repaso","badge":"Repaso","id":"repaso"},{"titulo":"6. Tips y Errores","badge":"Tips","id":"tips"},{"titulo":"7. Autoevaluación","badge":"Test","id":"test"}]};
+  </script>
+  <script src="../../../script/PSP-UT01-2.js"></script>
+  <script src="../../../script/tema-spa.js"></script>
 </body>
 </html>

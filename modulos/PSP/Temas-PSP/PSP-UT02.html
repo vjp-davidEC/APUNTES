@@ -73,12 +73,6 @@
   <header class="topbar">
     <button id="btn-menu" class="icon-btn only-mobile" aria-label="Abrir índice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
 
-    <a class="btn" href="../../../index.html" title="Volver al inicio (Apuntes 2º DAM)">
-      <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      <span class="btn-label-full">Volver al inicio</span>
-      <span class="only-mobile-inline">Inicio</span>
-    </a>
-
     <a class="brand" href="#/inicio">
       <div class="brand-logos" title="PSP · Semáforos en Java">
         <!-- Icono Módulo PSP -->
@@ -117,7 +111,7 @@
 
     <div class="top-actions">
       <button type="button" id="btn-buscar-movil" class="icon-btn only-mobile" title="Buscar en los apuntes" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
-      <a class="btn primary" href="../index.html" title="Abrir índice del módulo PSP">
+      <a class="btn primary" href="../index.html" target="_top" title="Abrir índice del módulo PSP">
         <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
         <span>Módulo PSP</span>
       </a>
@@ -1122,10 +1116,20 @@ semaphore.<span class="f">release</span>(<span class="n">10</span>);            
       ta.remove();
     }
 
-    /* ---------------- Menú móvil y buscador móvil ---------------- */
+    /* ---------------- Menú lateral (escritorio + móvil) y buscador móvil ---------------- */
+    try {
+      if (localStorage.getItem("sidebar_collapsed") === "1") {
+        document.body.classList.add("sidebar-collapsed");
+      }
+    } catch (e) {}
     $("#btn-menu").addEventListener("click", () => {
-      $("#sidebar").classList.toggle("open");
-      $("#overlay").classList.toggle("show");
+      if (window.innerWidth > 960) {
+        const collapsed = document.body.classList.toggle("sidebar-collapsed");
+        try { localStorage.setItem("sidebar_collapsed", collapsed ? "1" : "0"); } catch (e) {}
+      } else {
+        $("#sidebar").classList.toggle("open");
+        $("#overlay").classList.toggle("show");
+      }
     });
     $("#overlay").addEventListener("click", () => {
       $("#sidebar").classList.remove("open");

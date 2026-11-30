@@ -339,10 +339,20 @@
       ta.remove();
     }
 
-    /* ---------------- Menú móvil y buscador móvil ---------------- */
+    /* ---------------- Menú lateral (escritorio + móvil) y buscador móvil ---------------- */
+    try {
+      if (localStorage.getItem("sidebar_collapsed") === "1") {
+        document.body.classList.add("sidebar-collapsed");
+      }
+    } catch (e) {}
     $("#btn-menu").addEventListener("click", () => {
-      $("#sidebar").classList.toggle("open");
-      $("#overlay").classList.toggle("show");
+      if (window.innerWidth > 960) {
+        const collapsed = document.body.classList.toggle("sidebar-collapsed");
+        try { localStorage.setItem("sidebar_collapsed", collapsed ? "1" : "0"); } catch (e) {}
+      } else {
+        $("#sidebar").classList.toggle("open");
+        $("#overlay").classList.toggle("show");
+      }
     });
     $("#overlay").addEventListener("click", () => {
       $("#sidebar").classList.remove("open");

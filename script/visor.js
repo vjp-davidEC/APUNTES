@@ -1,3 +1,12 @@
+        // Evitar abrir un visor.html dentro de otro visor.html
+        if (window.self !== window.top) {
+            try {
+                window.top.location.replace(window.location.href);
+            } catch (_) {
+                try { window.top.location.href = window.location.href; } catch (__) {}
+            }
+        }
+
         const params = new URLSearchParams(window.location.search);
         const fileUrl = params.get('file');
         const statusEl = document.getElementById('status');
@@ -174,6 +183,51 @@
 
             fallbackFrame.addEventListener('load', () => {
                 try {
+                    let frameHref = '';
+                    try {
+                        frameHref = fallbackFrame.contentWindow.location.href;
+                    } catch (_) {}
+
+                    if (frameHref && frameHref !== 'about:blank') {
+                        const cleanPath = frameHref.split('#')[0].split('?')[0];
+                        const newFileName = decodeURIComponent(cleanPath.split('/').pop() || '');
+
+                        // Si el iframe navega a otro visor, al inicio o al índice de un módulo, salir del iframe
+                        if (/\/visor\.html$/i.test(cleanPath) || /\/index\.html$/i.test(cleanPath) || /\/admin\.html$/i.test(cleanPath)) {
+                            window.location.href = frameHref;
+                            return;
+                        }
+
+                        // Si navega a otro documento dentro del visor, actualizar título, icono y URL sin anidar visores
+                        if (newFileName) {
+                            fileTitle.textContent = newFileName;
+                            downloadBtn.href = cleanPath;
+                            downloadBtn.setAttribute('download', newFileName);
+                            const isNewHtml = /\.(html|htm)$/i.test(newFileName);
+                            if (downloadText) {
+                                downloadText.textContent = isNewHtml ? 'Descargar HTML' : 'Descargar PDF';
+                            }
+                            const newMod = detectModuleFromPath(cleanPath, newFileName);
+                            if (newMod) {
+                                applyModuleBranding(newMod, newFileName);
+                            } else {
+                                document.title = newFileName + ' · Apuntes 2º DAM';
+                            }
+
+                            try {
+                                const baseDir = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+                                let relPath = cleanPath;
+                                if (cleanPath.startsWith(baseDir)) {
+                                    relPath = './' + cleanPath.slice(baseDir.length);
+                                }
+                                const nextParams = new URLSearchParams(window.location.search);
+                                nextParams.set('file', relPath);
+                                if (newMod) nextParams.set('modulo', newMod);
+                                window.history.replaceState(null, '', window.location.pathname + '?' + nextParams.toString());
+                            } catch (_) {}
+                        }
+                    }
+
                     const doc = fallbackFrame.contentDocument || fallbackFrame.contentWindow.document;
                     if (doc) {
                         const syncTheme = () => {
