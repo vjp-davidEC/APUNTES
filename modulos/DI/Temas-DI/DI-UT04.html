@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <title>UT4: Creación de Informes con Jaspersoft Studio - DI (2º DAM)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='1'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0%25'%20stop-color='%232563eb'/%3E%3Cstop%20offset='52%25'%20stop-color='%233b82f6'/%3E%3Cstop%20offset='100%25'%20stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%230f172a'%20stroke='url%28%23g%29'%20stroke-width='1.8'/%3E%3Cg%20transform=%22translate%286,6%29%20scale%280.833%29%22%20fill=%22none%22%20stroke=%22%23e879f9%22%20stroke-width=%222.2%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%223%22%20y=%223%22%20width=%2218%22%20height=%2218%22%20rx=%222.5%22/%3E%3Cline%20x1=%223%22%20y1=%229%22%20x2=%2221%22%20y2=%229%22/%3E%3Cline%20x1=%229%22%20y1=%2221%22%20x2=%229%22%20y2=%229%22/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd',
+              400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8',
+              800: '#1e40af', 900: '#1e3a8a'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script>
+    (function () {
+      var inModulos = /[\/\\]modulos[\/\\]/i.test(window.location.pathname);
+      window.__DI_UT04_BASE = inModulos ? "../../../" : "./";
+      window.__DI_UT04_MOD_HREF = inModulos ? "../index.html" : "./modulos/DI/index.html";
+      ["css/teoria-kotlin.css", "css/tema-spa-ext.css"].forEach(function (href) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = window.__DI_UT04_BASE + href;
+        document.head.appendChild(link);
+      });
+    })();
+  </script>
+</head>
+<body>
+  <template id="doc-source">
+
+        <!-- ==================== TAB 1: FUNDAMENTOS DE INFORMES ==================== -->
+        <section id="content-fundamentos" class="tab-content space-y-8">
+            <div class="bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 text-white p-6 rounded-2xl shadow-xl border border-slate-700">
+                <h2 class="text-2xl font-extrabold mb-2 flex items-center gap-3">
+                    <i class="fa-solid fa-file-invoice text-brand-400"></i> Fundamentos de la Creación de Informes
+                </h2>
+                <p class="text-slate-300 text-sm max-w-3xl leading-relaxed">
+                    Paso de mostrar datos en pantalla (<code>JFrame</code>, <code>JTable</code>, <code>JPanel</code>) a generar documentos formales, dinámicos, analíticos y compartibles a partir de bases de datos mediante <strong>JasperReports</strong> y <strong>Jaspersoft Studio</strong>.
+                </p>
+            </div>
+
+            <!-- 1.1 Qué es un informe -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">1.1</span>
+                    ¿Qué es un informe de datos?
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 leading-relaxed">
+                    <div class="space-y-3">
+                        <p>
+                            <strong>Definición:</strong> Un informe es un documento que contiene de manera <strong>organizada</strong> información acerca de un campo concreto (como una aplicación informática) y necesita de un <strong>origen de datos</strong> del que extraer la información para su confección.
+                        </p>
+                        <p>
+                            Permite convertir los datos almacenados en <strong>MySQL</strong> (u otras fuentes) en documentos formales, analíticos y compartibles como <strong>facturas, boletines o inventarios</strong>, posibilitando extraer y analizar datos de uso de la aplicación, conexiones, métricas, etc.
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs space-y-2">
+                            <span class="font-bold text-slate-700 block">Características clave del motor:</span>
+                            <ul class="space-y-1.5 text-slate-600">
+                                <li>&bull; Convierte registros SQL en <strong>documentos legibles</strong>.</li>
+                                <li>&bull; Los genera de manera <strong>dinámica</strong>, leyendo la información en tiempo real.</li>
+                                <li>&bull; Exportación directa a <strong>PDF, HTML, Excel o CSV</strong>.</li>
+                                <li>&bull; <strong>Jaspersoft Studio</strong> es el diseñador visual para construir plantillas de documentos (<code>.jrxml</code>).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Flujo de generación -->
+                    <div class="space-y-3">
+                        <div class="bg-slate-900 text-slate-200 p-5 rounded-xl text-xs space-y-3 border border-slate-800">
+                            <div class="text-brand-400 font-bold border-b border-slate-700 pb-1.5 uppercase tracking-wider text-[11px]">
+                                <i class="fa-solid fa-diagram-project mr-1.5"></i> Flujo de generación de informes
+                            </div>
+                            <div class="p-3 bg-slate-800/90 rounded-lg border border-slate-700 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-database"></i>
+                                </span>
+                                <div>
+                                    <strong class="text-white block">1. Fuente de Datos</strong>
+                                    <span class="text-slate-400 text-[11px]">Tablas SQL (MySQL, Oracle…), CSV, XML, JSON o colecciones Java.</span>
+                                </div>
+                            </div>
+                            <div class="text-center text-brand-400 text-sm"><i class="fa-solid fa-arrow-down"></i></div>
+                            <div class="p-3 bg-emerald-950/70 rounded-lg border border-emerald-700/60 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-gears"></i>
+                                </span>
+                                <div>
+                                    <strong class="text-emerald-300 block">2. Motor JasperReports</strong>
+                                    <span class="text-slate-300 text-[11px]">Aplica la plantilla (<code>.jrxml</code> / <code>.jasper</code>), el formato visual y los cálculos.</span>
+                                </div>
+                            </div>
+                            <div class="text-center text-brand-400 text-sm"><i class="fa-solid fa-arrow-down"></i></div>
+                            <div class="p-3 bg-amber-950/60 rounded-lg border border-amber-700/50 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </span>
+                                <div>
+                                    <strong class="text-amber-300 block">3. Documento Final</strong>
+                                    <span class="text-slate-300 text-[11px]">Facturas, listados y resúmenes imprimibles en PDF, HTML, Excel o CSV.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.2 Tipos de informe según su uso -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">1.2</span>
+                    Tipos de informe según su uso
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="p-5 bg-emerald-50 rounded-xl border border-emerald-200 space-y-2.5">
+                        <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm">
+                            <i class="fa-solid fa-window-maximize"></i> Informes incrustados
+                        </div>
+                        <ul class="space-y-1.5 text-slate-700 leading-relaxed">
+                            <li>&bull; <strong>Integración total:</strong> Se lanzan directamente desde nuestra aplicación Java.</li>
+                            <li>&bull; <strong>Uso diario:</strong> Pulsación de un botón de imprimir dentro de la interfaz del programa.</li>
+                            <li>&bull; <strong>Ejemplo real:</strong> Ticket de compra o factura generada desde un TPV.</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 bg-amber-50 rounded-xl border border-amber-200 space-y-2.5">
+                        <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Informes no incrustados
+                        </div>
+                        <ul class="space-y-1.5 text-slate-700 leading-relaxed">
+                            <li>&bull; <strong>Herramienta externa:</strong> Ejecución independiente de la aplicación Java.</li>
+                            <li>&bull; <strong>Uso habitual:</strong> Diseño previo de plantillas y consultas puntuales de negocio.</li>
+                            <li>&bull; <strong>Ejemplo real:</strong> Exportación directa a PDF/Excel desde Jaspersoft Studio.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.3 Herramientas gráficas -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">1.3</span>
+                    Herramientas gráficas de generación de informes
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-700">
+                                <th class="p-3 font-bold">Herramienta</th>
+                                <th class="p-3 font-bold">Descripción y Funcionamiento</th>
+                                <th class="p-3 font-bold">Entorno Principal</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-600">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900">iReport / Jaspersoft Studio + JasperReports</td>
+                                <td class="p-3">Actúan de forma conjunta: <strong>JasperReports</strong> encapsula y genera los informes en los entornos de desarrollo, mientras que <strong>iReport</strong> (evolucionado hoy a <strong>Jaspersoft Studio</strong>) construye la interfaz gráfica de diseño de manera intuitiva.</td>
+                                <td class="p-3">Java (NetBeans, Eclipse, IntelliJ, Maven)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900">BIRT</td>
+                                <td class="p-3">Herramienta <em>open source</em> (código abierto) que posibilita crear informes de forma dinámica y ágil en entornos empresariales.</td>
+                                <td class="p-3">Java / Eclipse y entornos empresariales</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900">Crystal Reports</td>
+                                <td class="p-3">Herramienta de inteligencia empresarial (BI) diseñada para crear y maquetar informes de forma dinámica.</td>
+                                <td class="p-3">Entorno de Microsoft Visual Studio (.NET)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: VARIABLES, SQL, SUBINFORMES Y GRÁFICOS ==================== -->
+        <section id="content-elementos" class="tab-content hidden space-y-8">
+            <div class="bg-emerald-900 text-white p-6 rounded-2xl shadow-xl border border-emerald-800">
+                <h2 class="text-2xl font-extrabold mb-2 flex items-center gap-3">
+                    <i class="fa-solid fa-chart-pie text-emerald-400"></i> Valores Calculados, Filtrado SQL, Subinformes e Imágenes
+                </h2>
+                <p class="text-emerald-100 text-sm max-w-3xl leading-relaxed">
+                    Componentes lógicos y visuales que enriquecen un informe: variables, consultas de filtrado SQL, informes jerarquizados y recursos gráficos.
+                </p>
+            </div>
+
+            <!-- 2.1 Valores calculados -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">2.1</span>
+                    Valores calculados (Variables)
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Cuando necesitamos trabajar con un valor concreto resultado de algún cálculo sobre otros campos o datos, empleamos <strong>valores calculados</strong> basados en <strong>variables</strong>. Su valor puede ir cambiando conforme se genera el informe y evaluarse en distintos momentos o ubicaciones (por ejemplo, al final de página o en el resumen).
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                        <strong class="text-brand-700 text-sm block"><i class="fa-solid fa-user-pen mr-1.5"></i> Variables de usuario</strong>
+                        <p class="text-slate-600 leading-relaxed">
+                            Son variables creadas por el propio usuario/diseñador. Habitualmente operan sobre los campos que tienen origen en los datos vinculados al informe (sumatorios, medias, contadores propios, impuestos…).
+                        </p>
+                    </div>
+                    <div class="p-4 bg-sky-50 rounded-xl border border-sky-200 space-y-2">
+                        <strong class="text-sky-900 text-sm block"><i class="fa-solid fa-cubes mr-1.5"></i> Variables predefinidas (sistema)</strong>
+                        <p class="text-slate-700 leading-relaxed">
+                            Creadas por defecto en Jaspersoft Studio, por lo que <strong>siempre están disponibles</strong>. Algunas de tipo <code>int</code> muy usadas son:
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <code class="px-2 py-0.5 rounded bg-slate-900 text-sky-300 text-[11px]">PAGE_NUMBER</code>
+                            <code class="px-2 py-0.5 rounded bg-slate-900 text-sky-300 text-[11px]">COLUMN_NUMBER</code>
+                            <code class="px-2 py-0.5 rounded bg-slate-900 text-sky-300 text-[11px]">REPORT_COUNT</code>
+                            <code class="px-2 py-0.5 rounded bg-slate-900 text-sky-300 text-[11px]">PAGE_COUNT</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.2 Filtrado de datos SQL -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">2.2</span>
+                    Filtrado de datos mediante SQL
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Para crear informes robustos es fundamental el <strong>origen de los datos</strong> (la base de datos). Entornos como <strong>Eclipse</strong> o <strong>NetBeans</strong> incluyen librerías/conectores que facilitan trabajar con SGBD como <strong>MySQL</strong> u <strong>Oracle</strong>. La extracción y filtrado se realiza mediante la sentencia <code>SELECT</code> (indicando columnas específicas o <code>*</code> para todas) y la cláusula <code>FROM</code> para indicar la tabla o tablas origen.
+                </p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-semibold text-slate-700">Sintaxis general de una consulta SQL de filtrado</span>
+                    <button onclick="copyCode('code-sql-sintaxis', this)" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-md font-medium flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> Copiar SQL
+                    </button>
+                </div>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto"><code id="code-sql-sintaxis">SELECT [*|DISTINCT] &lt;campos&gt;
+FROM &lt;tablas&gt;
+[WHERE &lt;condicion&gt; [AND | OR &lt;condicion&gt;]]
+[GROUP BY &lt;nombre_campo&gt;]
+[HAVING &lt;criterios_de_agrupacion&gt;]
+[ORDER BY &lt;nombre_campo&gt;|&lt;indice_campo&gt; [ASC|DESC]]</code></pre>
+            </div>
+
+            <!-- 2.3 Subinformes -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">2.3</span>
+                    Subinformes (Informes jerarquizados)
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Los <strong>subinformes</strong> son informes incluidos dentro de otros informes de manera <strong>jerarquizada</strong>. Mejoran la comprensión y legibilidad de la información, optimizan la estructura general y posibilitan incluir en un mismo documento datos procedentes de <strong>varias consultas distintas</strong> de forma clara y organizada.
+                </p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-700">
+                                <th class="p-3 font-bold">Informes (Principales)</th>
+                                <th class="p-3 font-bold">Subinformes</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-600">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900">Puede contener subinformes</td>
+                                <td class="p-3">No puede contener más informes</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900">Tiene encabezado y pie de página</td>
+                                <td class="p-3">No tiene encabezados ni pie de página</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900">Existe como objeto independiente y principal</td>
+                                <td class="p-3">No tiene existencia por sí solo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2.4 Imágenes y Gráficos -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">2.4</span>
+                    Imágenes y Gráficos en Jaspersoft Studio
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Incorporar elementos visuales aporta un valor extra a cualquier documentación, facilita el análisis de los datos y hace más atractiva su consulta.
+                </p>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wide">Opciones para incluir imágenes (<code>Image creation mode</code>)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <strong class="text-slate-900">1. Workspace resource:</strong> Selecciona un archivo de imagen dentro del espacio de trabajo (workspace) del proyecto.
+                        </div>
+                        <div class="p-3 bg-rose-50 rounded-lg border border-rose-200">
+                            <strong class="text-rose-900">2. Absolute Path in the filesystem:</strong> Ruta absoluta del disco. <em>Usar solo para pruebas rápidas, nunca en informes reales</em> (no es portable).
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <strong class="text-slate-900">3. URL:</strong> Dirección URL remota que apunta a una imagen; se guarda como el valor de la expresión.
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <strong class="text-slate-900">4. Select a resource from JasperReports Server:</strong> Recurso alojado en un servidor JasperReports Server.
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <strong class="text-slate-900">5. Custom expression:</strong> Permite escribir una expresión personalizada desde el editor de expresiones (ej. ruta dinámica o parámetro).
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <strong class="text-slate-900">6. No image:</strong> Crea únicamente el contenedor de imagen vacío para configurar la expresión posteriormente.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2 pt-2">
+                    <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wide">Tipos principales de gráficos (datos cuantificables)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="p-4 bg-sky-50 rounded-xl border border-sky-200 space-y-1.5">
+                            <strong class="text-sky-900 text-sm flex items-center gap-2"><i class="fa-solid fa-chart-column"></i> Gráficos de barras</strong>
+                            <p class="text-slate-600">Representan la información mediante barras <strong>verticales u horizontales</strong> que muestran los datos agrupados por categorías.</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-xl border border-purple-200 space-y-1.5">
+                            <strong class="text-purple-900 text-sm flex items-center gap-2"><i class="fa-solid fa-chart-line"></i> Gráficos lineales</strong>
+                            <p class="text-slate-600">Muestran valores en los ejes <strong>X e Y</strong> unidos linealmente. Muy útiles para <strong>series temporales</strong> y para superponer líneas en comparativas.</p>
+                        </div>
+                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 space-y-1.5">
+                            <strong class="text-emerald-900 text-sm flex items-center gap-2"><i class="fa-solid fa-chart-pie"></i> Gráficos circulares</strong>
+                            <p class="text-slate-600">Representan <strong>distribuciones</strong> dividiendo el total en diferentes fragmentos proporcionales del conjunto.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: INSTALACIÓN, CONNECTOR/J E INTERFAZ ==================== -->
+        <section id="content-entorno" class="tab-content hidden space-y-8">
+            <div class="bg-sky-900 text-white p-6 rounded-2xl shadow-xl border border-sky-800">
+                <h2 class="text-2xl font-extrabold mb-2 flex items-center gap-3">
+                    <i class="fa-solid fa-plug-circle-bolt text-sky-400"></i> MySQL Connector/J, Jaspersoft Studio e Interfaz
+                </h2>
+                <p class="text-sky-100 text-sm max-w-3xl leading-relaxed">
+                    Herramientas necesarias para conectar con MySQL mediante JDBC, requisitos de instalación de Jaspersoft Studio Community 7.0.8 y distribución de paneles del IDE.
+                </p>
+            </div>
+
+            <!-- 3.1 MySQL Connector/J -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">3.1</span>
+                    MySQL Connector/J (Driver JDBC)
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    <strong>MySQL Connector/J</strong> sirve para conectar aplicaciones escritas en Java (y Jaspersoft Studio) con bases de datos MySQL mediante el estándar <strong>JDBC</strong> (<em>Java Database Connectivity</em>). Actúa como un <strong>traductor</strong> entre el código Java y el protocolo de red de MySQL. Se incorpora como dependencia en <strong>Maven / Gradle</strong> o añadiendo su archivo <code>.jar</code> al proyecto.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+                        <strong class="text-brand-700 block">1. Establecer conexión</strong>
+                        <p class="text-slate-600">Conecta con el servidor MySQL empleando credenciales (usuario y contraseña), host, puerto (<code>3306</code>) y nombre de la base de datos.</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+                        <strong class="text-brand-700 block">2. Ejecutar sentencias SQL</strong>
+                        <p class="text-slate-600">Permite enviar consultas de lectura y escritura de forma segura mediante <code>PreparedStatement</code>.</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+                        <strong class="text-brand-700 block">3. Controlar transacciones</strong>
+                        <p class="text-slate-600">Facilita confirmar o revertir cambios (<code>commit</code> / <code>rollback</code>) para mantener la integridad de los datos.</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-amber-50 rounded-xl border border-amber-200 text-amber-950 text-xs leading-relaxed">
+                    <i class="fa-solid fa-triangle-exclamation mr-1.5 text-amber-600"></i>
+                    <strong>¡Importante al guardar el <code>.jar</code>!</strong> Tras descargar los archivos comprimidos, localiza <code>mysql-connector-j-9.7.0.jar</code> y cópialo en una ruta fija y sencilla que no borres (por ejemplo <code>C:\Libreria\</code>). Si se deja en <em>Descargas</em> y luego se elimina, <strong>Jaspersoft Studio dejará de conectarse con MySQL</strong>.
+                </div>
+            </div>
+
+            <!-- 3.2 Jaspersoft Studio Community -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">3.2</span>
+                    Jaspersoft Studio Community (v7.0.8)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-600 leading-relaxed">
+                    <div class="space-y-2.5">
+                        <p>
+                            Entorno gráfico de <strong>código abierto</strong> basado en JasperReports para diseñar y generar informes profesionales en Java. Requiere tener una cuenta creada para descargarlo/usarlo.
+                        </p>
+                        <ul class="space-y-1.5">
+                            <li>&bull; <strong>Diseñar plantillas visualmente:</strong> Arrastrar y soltar textos, tablas, imágenes y gráficos sin picar XML a mano.</li>
+                            <li>&bull; <strong>Conectar con fuentes de datos:</strong> Extrae información de bases de datos SQL (MySQL, SQLite…), JSON, XML, CSV…</li>
+                            <li>&bull; <strong>Compilar reportes para Java:</strong> Genera archivos de diseño <code>.jrxml</code> y los compila en binarios <code>.jasper</code> listos para ejecutar en Java.</li>
+                        </ul>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <strong class="text-slate-900 block mb-1"><i class="fa-solid fa-wand-magic-sparkles text-brand-500 mr-1"></i> Diseño visual directo</strong>
+                            <span>Arrastra campos sin picar XML.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <strong class="text-slate-900 block mb-1"><i class="fa-solid fa-lock-open text-emerald-500 mr-1"></i> Edición gratuita</strong>
+                            <span>Versión Community sin licencias comerciales.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <strong class="text-slate-900 block mb-1"><i class="fa-brands fa-java text-amber-500 mr-1"></i> JDK 21 integrado</strong>
+                            <span>La versión <strong>7.0.8</strong> trae su propio JDK 21 sin conflictos con JDK 26.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <strong class="text-slate-900 block mb-1"><i class="fa-solid fa-plug text-sky-500 mr-1"></i> Múltiples conexiones</strong>
+                            <span>SQLite, MySQL, CSV, JSON, JavaBeans…</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3.3 Anatomía de la interfaz -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">3.3</span>
+                    Mapa visual de la interfaz de Jaspersoft Studio
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+                    <!-- Columna Izquierda -->
+                    <div class="space-y-4 flex flex-col">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex-1 space-y-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Izquierda Arriba</span>
+                            <h4 class="font-bold text-slate-900 text-sm">Repository Explorer / Project Explorer</h4>
+                            <p class="text-slate-600">Gestiona las conexiones (<strong>Data Adapters</strong>), servidores y los proyectos/archivos <code>.jrxml</code>.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex-1 space-y-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Izquierda Abajo</span>
+                            <h4 class="font-bold text-slate-900 text-sm">Outline</h4>
+                            <p class="text-slate-600">Árbol jerárquico del informe: <code>Styles</code>, <code>Parameters</code>, <code>Fields</code> (campos de la consulta), <code>Sort Fields</code>, <code>Variables</code> y todas las <strong>bandas</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Columna Central -->
+                    <div class="p-5 bg-slate-900 text-slate-100 rounded-xl border border-slate-700 flex flex-col justify-center items-center text-center space-y-3">
+                        <i class="fa-solid fa-file-lines text-3xl text-emerald-400"></i>
+                        <h4 class="font-bold text-base text-white">Lienzo del Informe</h4>
+                        <p class="text-slate-400 text-xs">Zona central de edición visual donde se organizan las bandas y se arrastran los campos y elementos.</p>
+                        <div class="flex items-center gap-2 pt-1">
+                            <span class="px-3 py-1 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold">Design</span>
+                            <span class="px-3 py-1 rounded-md bg-slate-800 border border-slate-600 text-slate-300 font-bold">Source</span>
+                            <span class="px-3 py-1 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold">Preview</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 pt-1">Debajo se sitúa <strong>Report State</strong> (<code>Console</code>, <code>Errors</code>, <code>Statistics</code>).</p>
+                    </div>
+
+                    <!-- Columna Derecha -->
+                    <div class="space-y-4 flex flex-col">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex-1 space-y-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600">Derecha Arriba</span>
+                            <h4 class="font-bold text-slate-900 text-sm">Palette</h4>
+                            <p class="text-slate-600">Catálogo de elementos arrastrables: <em>Basic Elements</em> (<code>Static Text</code>, <code>Text Field</code>, <code>Image</code>, <code>Note</code>, <code>Break</code>) y <em>Composite Elements</em> (<code>Page Number</code>, <code>Total Pages</code>, <code>Current Date</code>, <code>Time</code>, <code>Percentage</code>).</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex-1 space-y-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600">Derecha Abajo</span>
+                            <h4 class="font-bold text-slate-900 text-sm">Properties</h4>
+                            <p class="text-slate-600">Inspector de propiedades del elemento seleccionado: texto, alineación, rotación, fuente, tamaño, negrita, colores, bordes y posición exacta.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: BANDAS DEL INFORME ==================== -->
+        <section id="content-bandas" class="tab-content hidden space-y-8">
+            <div class="bg-purple-900 text-white p-6 rounded-2xl shadow-xl border border-purple-800">
+                <h2 class="text-2xl font-extrabold mb-2 flex items-center gap-3">
+                    <i class="fa-solid fa-layer-group text-purple-300"></i> Significado y Estructura de las Bandas del Informe
+                </h2>
+                <p class="text-purple-100 text-sm max-w-3xl leading-relaxed">
+                    Un lienzo de Jaspersoft Studio se divide en secciones horizontales llamadas <strong>bandas</strong>. Cada banda determina cuándo y cuántas veces se imprime su contenido en el documento final.
+                </p>
+            </div>
+
+            <!-- 4.1 Esquema visual de las bandas -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">4.1</span>
+                    Orden visual de las bandas en un lienzo A4
+                </h3>
+
+                <div class="space-y-2.5 text-xs">
+                    <div class="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 flex justify-between items-center gap-4">
+                        <strong class="font-mono text-emerald-800">Title</strong>
+                        <span class="text-slate-600">Solo aparece una vez, en la <strong>página 1</strong> (nombre/título general del informe).</span>
+                    </div>
+                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center gap-4">
+                        <strong class="font-mono text-slate-800">Page Header</strong>
+                        <span class="text-slate-600">Cabecera superior repetida en <strong>cada página</strong> (autor/empresa, fecha de generación).</span>
+                    </div>
+                    <div class="p-3.5 rounded-lg bg-amber-50 border border-amber-200 flex justify-between items-center gap-4">
+                        <strong class="font-mono text-amber-800">Column Header</strong>
+                        <span class="text-slate-600">Títulos fijos de cada columna de datos (ej. <code>ID</code>, <code>NOMBRE</code>, <code>PRECIO</code>).</span>
+                    </div>
+                    <div class="p-4 rounded-lg bg-slate-900 text-white border-2 border-emerald-500 flex justify-between items-center gap-4 shadow-md">
+                        <strong class="font-mono text-emerald-400 text-sm">Detail 1 (Bucle)</strong>
+                        <span class="text-emerald-100"><strong>Se repite automáticamente por cada fila</strong> que devuelve la consulta SQL.</span>
+                    </div>
+                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center gap-4">
+                        <strong class="font-mono text-slate-800">Column Footer</strong>
+                        <span class="text-slate-600">Pie de cada columna para datos asociados a esa columna (ej. subtotales por página).</span>
+                    </div>
+                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center gap-4">
+                        <strong class="font-mono text-slate-800">Page Footer</strong>
+                        <span class="text-slate-600">Datos generales al pie de <strong>cada página</strong> (fecha, numeración de página).</span>
+                    </div>
+                    <div class="p-3.5 rounded-lg bg-amber-50 border border-amber-200 flex justify-between items-center gap-4">
+                        <strong class="font-mono text-amber-800">Summary</strong>
+                        <span class="text-slate-600">Resumen final al acabar todos los registros (totales globales, conclusiones y gráficos).</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4.2 Tabla resumen y trucos de maquetación -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">4.2</span>
+                    Descripción detallada y buenas prácticas de diseño
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-700">
+                                <th class="p-3 font-bold">Banda</th>
+                                <th class="p-3 font-bold">Frecuencia</th>
+                                <th class="p-3 font-bold">Contenido habitual</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-600">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900">Title</td>
+                                <td class="p-3">Una vez (página 1)</td>
+                                <td class="p-3">Nombre claro y conciso que ofrece una idea general del contenido del informe.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900">Page Header</td>
+                                <td class="p-3">Todas las páginas</td>
+                                <td class="p-3">Datos generales como logotipo, autor/empresa o fecha de generación.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900">Column Header</td>
+                                <td class="p-3">Inicio de cada columna/página</td>
+                                <td class="p-3">Rótulos/títulos fijos de las columnas que organizan los registros del cuerpo.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900">Detail (Details)</td>
+                                <td class="p-3">1 vez por cada fila SQL</td>
+                                <td class="p-3">Cuerpo principal del informe; recopila los campos (<code>$F{campo}</code>) y datos completos.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900">Column Footer</td>
+                                <td class="p-3">Final de cada columna/página</td>
+                                <td class="p-3">Datos relacionados con el contenido de cada columna (cierres, sumas parciales).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900">Page Footer</td>
+                                <td class="p-3">Todas las páginas</td>
+                                <td class="p-3">Datos generales inferiores como el número de página (<code>$V{PAGE_NUMBER}</code>) o fecha.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900">Summary</td>
+                                <td class="p-3">Una vez (al final)</td>
+                                <td class="p-3">Resumen de los datos del informe: conclusiones, totales finales o gráficos.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-2">
+                    <div class="p-3.5 bg-brand-50 rounded-lg border border-brand-200 text-brand-900">
+                        <i class="fa-solid fa-trash-can mr-1.5"></i>
+                        <strong>Eliminar bandas innecesarias:</strong> Las bandas vacías que no se vayan a usar se pueden eliminar haciendo clic derecho → <code>Delete Band</code> para evitar huecos en blanco en el PDF.
+                    </div>
+                    <div class="p-3.5 bg-emerald-50 rounded-lg border border-emerald-200 text-emerald-900">
+                        <i class="fa-solid fa-arrows-up-down mr-1.5"></i>
+                        <strong>Ajuste automático con doble clic:</strong> Al hacer <strong>doble clic</strong> sobre una banda que contiene un elemento (por ejemplo <code>Title</code>), el sector se reduce automáticamente hasta igualar exactamente la altura que ocupa ese elemento.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: PRÁCTICAS PASO A PASO ==================== -->
+        <section id="content-pasoapaso" class="tab-content hidden space-y-8">
+            <div class="bg-amber-900 text-white p-6 rounded-2xl shadow-xl border border-amber-800">
+                <h2 class="text-2xl font-extrabold mb-2 flex items-center gap-3">
+                    <i class="fa-solid fa-list-ol text-amber-400"></i> Guía Paso a Paso en Jaspersoft Studio
+                </h2>
+                <p class="text-amber-100 text-sm max-w-3xl leading-relaxed">
+                    Procedimiento completo de las dos prácticas oficiales: primer contacto con <code>HolaMundo.jrxml</code> y creación de un informe real conectado a la base de datos MySQL <code>prueba_informes</code> (tabla <code>productos</code>).
+                </p>
+            </div>
+
+            <!-- 5.1 Práctica 1: Primeros pasos (HolaMundo.jrxml) -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">5.1</span>
+                    Práctica 1 · Primeros pasos y prueba de conexión (<code>HolaMundo.jrxml</code>)
+                </h3>
+                <ol class="list-decimal pl-5 space-y-2.5 text-xs text-slate-600 leading-relaxed">
+                    <li><strong>Abrir Jaspersoft Studio</strong> y, en el panel <code>Repository Explorer</code> (arriba izquierda), hacer clic derecho sobre <code>Data Adapters</code> → <strong>Create Data Adapter</strong>.</li>
+                    <li>Seleccionar <strong>Database JDBC Connection</strong> y en la pestaña <strong>Database Location</strong> rellenar:
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li><strong>Name:</strong> <code>PrimerDataAdapterMySQL</code></li>
+                            <li><strong>JDBC Driver:</strong> <code>com.mysql.cj.jdbc.Driver</code></li>
+                            <li><strong>JDBC Url:</strong> <code>jdbc:mysql://localhost:3306/nombre_bd</code> (o <code>jdbc:mysql://localhost:3306/</code> para probar sin BD específica)</li>
+                            <li><strong>Username / Password:</strong> tus credenciales de MySQL (ej. <code>root</code>).</li>
+                        </ul>
+                    </li>
+                    <li>Ir a la pestaña <strong>Driver Classpath</strong>, pulsar <em>Add</em> y seleccionar el archivo <code>C:\Libreria\mysql-connector-j-9.7.0.jar</code>. Pulsar el botón <strong>Test</strong> y verificar el diálogo <code>Successful</code>.</li>
+                    <li>Crear el reporte: <code>File → New → JasperReport</code> → elegir plantilla <strong>Blank A4</strong> → carpeta padre <code>MyReports</code> → nombre de fichero <code>HolaMundo.jrxml</code>.</li>
+                    <li>En la pantalla <strong>Data Source</strong> del asistente, elegir <code>PrimerDataAdapterMySQL</code> y escribir la consulta de prueba SQL:</li>
+                </ol>
+
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-semibold text-slate-700">Consulta de verificación en MySQL</span>
+                    <button onclick="copyCode('code-holamundo-sql', this)" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-md font-medium flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> Copiar SQL
+                    </button>
+                </div>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto"><code id="code-holamundo-sql">SELECT 'Hola Mundo desde Jaspersoft' AS mensaje, VERSION() AS version_mysql</code></pre>
+
+                <ol start="6" class="list-decimal pl-5 space-y-2 text-xs text-slate-600 leading-relaxed">
+                    <li>En el paso <strong>Fields</strong>, pulsar la <strong>doble flecha (<code>&gt;&gt;</code>)</strong> para pasar ambos campos (<code>mensaje</code> y <code>version_mysql</code>) de <em>Dataset Fields</em> a <em>Fields</em>.</li>
+                    <li>En <strong>Group By</strong> pulsar <em>Next</em> y finalizar en la pantalla de confirmación.</li>
+                    <li>En el panel <strong>Outline</strong> (abajo izquierda), desplegar <code>Fields</code> y arrastrar <code>mensaje</code> y <code>version_mysql</code> a la banda <strong>Detail 1</strong>.</li>
+                    <li>Cambiar a la pestaña <strong>Preview</strong> (parte inferior del lienzo) para comprobar la salida (ej. <code>Hola Mundo desde Jaspersoft</code> y la versión de MySQL <code>8.0.45</code>) y <strong>exportar a PDF</strong> desde el icono de disquete/exportación de la barra superior.</li>
+                </ol>
+            </div>
+
+            <!-- 5.2 Práctica 2: Reporte completo con tabla productos -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">5.2</span>
+                    Práctica 2 · Reporte completo conectado a MySQL (<code>1.Introduccion.jrxml</code>)
+                </h3>
+
+                <!-- Paso A: BD -->
+                <div class="space-y-2">
+                    <h4 class="font-bold text-slate-900 text-sm">Paso 1 · Base de datos de ejemplo en MySQL Workbench</h4>
+                    <p class="text-xs text-slate-600">
+                        Se trabaja sobre la base de datos <code>prueba_informes</code> con la tabla <code>productos</code> (<code>id INT AI PK</code>, <code>nombre VARCHAR(80)</code>, <code>precio DECIMAL(10,2)</code>):
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-semibold text-slate-700">Script SQL de prueba (<code>prueba_informes.productos</code>)</span>
+                        <button onclick="copyCode('code-productos-sql', this)" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-md font-medium flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copiar SQL
+                        </button>
+                    </div>
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto"><code id="code-productos-sql">CREATE DATABASE IF NOT EXISTS prueba_informes;
+USE prueba_informes;
+
+CREATE TABLE productos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(80) NOT NULL,
+    precio DECIMAL(10,2) NOT NULL
+);
+
+INSERT INTO productos (nombre, precio) VALUES
+('Teclado mecánico', 59.90),
+('Ratón inalámbrico', 24.50),
+('Monitor 24 pulgadas', 149.00),
+('Alfombrilla XL gaming', 19.99),
+('Cable HDMI 2.1 (2m)', 12.50),
+('Hub USB-C 7 puertos', 34.90),
+('Soporte para portátil de aluminio', 29.95),
+('Webcam Full HD 1080p', 49.99),
+('Auriculares diadema inalámbricos', 79.00);
+
+SELECT * FROM productos;</code></pre>
+                </div>
+
+                <!-- Paso B: Proyecto y Reporte -->
+                <div class="space-y-2 pt-2">
+                    <h4 class="font-bold text-slate-900 text-sm">Paso 2 · Crear el proyecto, el reporte y el título</h4>
+                    <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-600 leading-relaxed">
+                        <li><strong>Crear el proyecto:</strong> <code>File → New → Project → JasperReports Project</code> → asignar nombre (ej. <code>MiPrimerProject</code>) y finalizar. Se incluyen automáticamente <code>JRE System Library [JavaSE-21]</code>, <code>JasperReports Library</code> y <code>Jaspersoft Server Library</code>.</li>
+                        <li><strong>Crear el reporte:</strong> <code>File → New → JasperReport</code> → <code>Template: Blank A4</code> → seleccionar la carpeta <code>MiPrimerProject</code> y nombrarlo <code>1.Introduccion.jrxml</code>.</li>
+                        <li><strong>Añadir un título:</strong> Desde la <code>Palette</code> (derecha), arrastrar un <strong><code>Static Text</code></strong> (etiqueta/label) a la banda <code>Title</code>.</li>
+                        <li><strong>Personalizar en <code>Properties</code> (abajo derecha):</strong> Escribir <em>"Este es el título del informe"</em>, ajustar posición, ancho, alto, alineación centrada, fuente (ej. <code>SansSerif</code>, tamaño <code>33</code>) y negrita (<code>B</code>).</li>
+                        <li><strong>Ajustar altura de la banda:</strong> Hacer <strong>doble clic</strong> sobre el sector <code>Title</code> para que se reduzca automáticamente al espacio exacto que ocupa el título.</li>
+                    </ol>
+                </div>
+
+                <!-- Paso C: DataAdapter y Query -->
+                <div class="space-y-2 pt-2">
+                    <h4 class="font-bold text-slate-900 text-sm">Paso 3 · Conectar el reporte con la tabla <code>productos</code></h4>
+                    <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-600 leading-relaxed">
+                        <li>Crear el DataAdapter (<strong>Database JDBC Connection</strong>):
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li><strong>Name:</strong> <code>MiPrimerDataAdapter</code></li>
+                                <li><strong>JDBC Driver:</strong> <code>com.mysql.cj.jdbc.Driver</code> (o MySQL JDBC Driver)</li>
+                                <li><strong>JDBC Url:</strong> <code>jdbc:mysql://localhost:3306/prueba_informes</code></li>
+                                <li><strong>Driver Classpath:</strong> añadir <code>mysql-connector-j-9.7.0.jar</code> (v9.7.0) y verificar con <strong>Test → Successful</strong>.</li>
+                            </ul>
+                        </li>
+                        <li>En la barra superior del editor del informe, pulsar el botón <strong><code>DataSet and Query editor dialog</code></strong>.</li>
+                        <li>Seleccionar <code>MiPrimerDataAdapter</code>, localizar <code>prueba_informes → Table → productos</code> y escribir <code>SELECT * FROM prueba_informes.productos</code> (o arrastrar la tabla al panel derecho).</li>
+                        <li>Pulsar <strong><code>Read Fields</code></strong> para que Jaspersoft lea automáticamente las columnas y sus tipos Java:
+                            <div class="mt-2 flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded bg-slate-100 border border-slate-200 font-mono text-[11px]">id → java.lang.Integer</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-100 border border-slate-200 font-mono text-[11px]">nombre → java.lang.String</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-100 border border-slate-200 font-mono text-[11px]">precio → java.math.BigDecimal</span>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Paso D: Arrastrar campos y maquetar -->
+                <div class="space-y-2 pt-2">
+                    <h4 class="font-bold text-slate-900 text-sm">Paso 4 · Arrastrar campos a <code>Detail 1</code> y dar formato</h4>
+                    <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-600 leading-relaxed">
+                        <li>En <strong>Outline</strong> (abajo izquierda) aparecerán bajo <code>Fields</code> los campos <code>id</code>, <code>nombre</code> y <code>precio</code>.</li>
+                        <li>Arrastrar cada campo y soltarlo dentro de la banda <strong><code>Detail 1</code></strong>:
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>En <code>Column Header</code> se crean automáticamente los encabezados (<code>id</code>, <code>nombre</code>, <code>precio</code>).</li>
+                                <li>En <code>Detail 1</code> se colocan los campos dinámicos con expresiones <code>$F{id}</code>, <code>$F{nombre}</code> y <code>$F{precio}</code>.</li>
+                            </ul>
+                        </li>
+                        <li>Ajustar tamaños, posiciones, apariencia y <strong>bordes</strong> desde <code>Properties</code>, y eliminar las bandas que no se utilicen (<code>Delete Band</code>).</li>
+                        <li>Ir a <strong>Preview</strong> para obtener el informe maquetado con todos los productos:</li>
+                    </ol>
+
+                    <!-- Vista previa simulada del informe resultante -->
+                    <div class="mt-3 p-5 bg-white rounded-xl border border-slate-300 shadow-inner">
+                        <div class="text-center font-extrabold text-lg text-slate-900 mb-4">Este es el título del informe</div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b-2 border-slate-300 text-slate-800 uppercase">
+                                        <th class="p-2 font-bold">ID</th>
+                                        <th class="p-2 font-bold">NOMBRE</th>
+                                        <th class="p-2 font-bold text-right">PRECIO</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-slate-700">
+                                    <tr><td class="p-2">1</td><td class="p-2">Teclado mecánico</td><td class="p-2 text-right">59.90</td></tr>
+                                    <tr><td class="p-2">2</td><td class="p-2">Ratón inalámbrico</td><td class="p-2 text-right">24.50</td></tr>
+                                    <tr><td class="p-2">3</td><td class="p-2">Monitor 24 pulgadas</td><td class="p-2 text-right">149.00</td></tr>
+                                    <tr><td class="p-2">4</td><td class="p-2">Alfombrilla XL gaming</td><td class="p-2 text-right">19.99</td></tr>
+                                    <tr><td class="p-2">5</td><td class="p-2">Cable HDMI 2.1 (2m)</td><td class="p-2 text-right">12.50</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 6: AUTOEVALUACIÓN ==================== -->
+        <section id="content-test" class="tab-content hidden space-y-8">
+            <div class="bg-rose-900 text-white p-6 rounded-2xl shadow-xl border border-rose-800 flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-extrabold mb-1 flex items-center gap-3">
+                        <i class="fa-solid fa-list-check text-rose-400"></i> Autoevaluación · Creación de Informes (Jaspersoft Studio)
+                    </h2>
+                    <p class="text-rose-200 text-xs">
+                        Comprueba tus conocimientos sobre JasperReports, bandas, variables, subinformes, MySQL Connector/J y diseño de reportes.
+                    </p>
+                </div>
+                <div id="quiz-score" class="text-right hidden">
+                    <span class="text-2xl font-black text-rose-300" id="score-val">0/8</span>
+                    <span class="block text-[10px] text-rose-200 uppercase tracking-widest">Aciertos</span>
+                </div>
+            </div>
+
+            <div id="quiz-container" class="space-y-5">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3" id="card-q1">
+                    <p class="font-bold text-xs text-slate-800">1. ¿Qué extensión tienen las plantillas de diseño creadas en Jaspersoft Studio y a qué extensión se compilan para usarlas en Java?</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q1" value="A"> A) Diseño <code>.fxml</code> y compilado <code>.class</code></label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q1" value="B"> B) Diseño <code>.jrxml</code> y compilado <code>.jasper</code></label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q1" value="C"> C) Diseño <code>.sql</code> y compilado <code>.pdf</code></label>
+                    </div>
+                    <div class="exp-box hidden text-xs p-3 rounded-lg mt-2 bg-slate-50 border border-slate-200"></div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3" id="card-q2">
+                    <p class="font-bold text-xs text-slate-800">2. ¿Cuál de las siguientes afirmaciones describe correctamente a un informe incrustado?</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q2" value="A"> A) Se ejecuta siempre desde una herramienta externa de manera independiente a la app.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q2" value="B"> B) Se integra y lanza directamente desde nuestra aplicación Java (ej. un ticket desde un TPV).</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q2" value="C"> C) Solo puede exportarse a formato CSV y nunca a PDF.</label>
+                    </div>
+                    <div class="exp-box hidden text-xs p-3 rounded-lg mt-2 bg-slate-50 border border-slate-200"></div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3" id="card-q3">
+                    <p class="font-bold text-xs text-slate-800">3. ¿Cuál de las siguientes NO es una característica de un subinforme?</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q3" value="A"> A) No tiene encabezados ni pie de página propios.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q3" value="B"> B) No tiene existencia por sí solo.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q3" value="C"> C) Puede contener otros informes principales de forma independiente.</label>
+                    </div>
+                    <div class="exp-box hidden text-xs p-3 rounded-lg mt-2 bg-slate-50 border border-slate-200"></div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3" id="card-q4">
+                    <p class="font-bold text-xs text-slate-800">4. ¿En qué banda del informe se repite el contenido automáticamente tantas veces como filas devuelva la consulta SQL?</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q4" value="A"> A) Title</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q4" value="B"> B) Detail (Details)</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q4" value="C"> C) Summary</label>
+                    </div>
+                    <div class="exp-box hidden text-xs p-3 rounded-lg mt-2 bg-slate-50 border border-slate-200"></div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3" id="card-q5">
+                    <p class="font-bold text-xs text-slate-800">5. ¿Qué opción de creación de imágenes en Jaspersoft Studio se recomienda usar SOLO para pruebas rápidas y nunca en informes reales?</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q5" value="A"> A) Workspace resource</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q5" value="B"> B) Absolute Path in the filesystem</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q5" value="C"> C) Custom expression</label>
+                    </div>
+                    <div class="exp-box hidden text-xs p-3 rounded-lg mt-2 bg-slate-50 border border-slate-200"></div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3" id="card-q6">
+                    <p class="font-bold text-xs text-slate-800">6. ¿Por qué conviene copiar <code>mysql-connector-j-9.7.0.jar</code> en una carpeta fija como <code>C:\Libreria\</code> en lugar de dejarlo en Descargas?</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q6" value="A"> A) Porque si se borra de Descargas, Jaspersoft Studio perderá la ruta del driver y dejará de conectarse con MySQL.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q6" value="B"> B) Porque MySQL solo permite cargar archivos <code>.jar</code> desde el disco C.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q6" value="C"> C) Porque Jaspersoft Studio exige que el archivo esté comprimido en ZIP.</label>
+                    </div>
+                    <div class="exp-box hidden text-xs p-3 rounded-lg mt-2 bg-slate-50 border border-slate-200"></div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3" id="card-q7">
+                    <p class="font-bold text-xs text-slate-800">7. ¿Para qué sirve el botón <code>Read Fields</code> dentro del diálogo <em>DataSet and Query editor</em>?</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q7" value="A"> A) Para exportar directamente el informe a PDF.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q7" value="B"> B) Para leer y cargar las columnas (Fields) y sus tipos de datos que devuelve la consulta SQL.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q7" value="C"> C) Para eliminar las bandas vacías del lienzo.</label>
+                    </div>
+                    <div class="exp-box hidden text-xs p-3 rounded-lg mt-2 bg-slate-50 border border-slate-200"></div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3" id="card-q8">
+                    <p class="font-bold text-xs text-slate-800">8. ¿Qué ocurre en Jaspersoft Studio al hacer doble clic sobre una banda que contiene un elemento (por ejemplo, un <code>Static Text</code> en <code>Title</code>)?</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q8" value="A"> A) Se borra la banda completa del informe.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q8" value="B"> B) La banda se reduce automáticamente hasta igualar el espacio que ocupa ese elemento.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q8" value="C"> C) Se abre el editor de consultas SQL.</label>
+                    </div>
+                    <div class="exp-box hidden text-xs p-3 rounded-lg mt-2 bg-slate-50 border border-slate-200"></div>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4">
+                <button onclick="resetQuiz()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold transition-all">
+                    <i class="fa-solid fa-rotate-left mr-1.5"></i> Reiniciar
+                </button>
+                <button onclick="evaluateQuiz()" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold shadow-lg shadow-brand-500/30 transition-all">
+                    <i class="fa-solid fa-check-double mr-1.5"></i> Corregir Test
+                </button>
+            </div>
+        </section>
+
+  </template>
+
+  <script>
+    window.TEMA_CONFIG = {
+      mode: "tailwind",
+      extraLinks: [],
+      moduloHref: window.__DI_UT04_MOD_HREF || "./modulos/DI/index.html",
+      subtitulo: "Desarrollo de Interfaces (2º DAM) · Creación de informes, Jaspersoft Studio, MySQL Connector/J, Bandas y Paso a Paso",
+      defaultLang: "sql",
+      moduloNombre: "Desarrollo de Interfaces",
+      titulo: "UT4: Creación de Informes con Jaspersoft Studio",
+      modulo: "DI",
+      tabs: [
+        { titulo: "1. Fundamentos de Informes", badge: "Teoría", id: "fundamentos" },
+        { titulo: "2. Variables, SQL, Subinformes y Gráficos", badge: "Elementos", id: "elementos" },
+        { titulo: "3. Instalación, Connector/J e Interfaz", badge: "Entorno", id: "entorno" },
+        { titulo: "4. Bandas del Informe", badge: "Estructura", id: "bandas" },
+        { titulo: "5. Prácticas Paso a Paso", badge: "Guía Práctica", id: "pasoapaso" },
+        { titulo: "6. Evaluación", badge: "Test", id: "test" }
+      ]
+    };
+
+    function copyCode(elementId, btn) {
+      var codeEl = document.getElementById(elementId);
+      if (!codeEl) return;
+      var codeText = codeEl.innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(codeText).catch(function () {});
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = codeText;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      var originalHTML = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i> ¡Copiado!';
+      setTimeout(function () { btn.innerHTML = originalHTML; }, 1800);
+    }
+
+    var quizAnswers = {
+      q1: { correct: "B", exp: "Jaspersoft Studio crea plantillas de diseño XML con extensión .jrxml y las compila a archivos binarios .jasper para ejecutarlas desde Java." },
+      q2: { correct: "B", exp: "Los informes incrustados tienen integración total con nuestra aplicación Java (por ejemplo, un ticket impreso desde un TPV al pulsar un botón)." },
+      q3: { correct: "C", exp: "Un subinforme NO puede contener más informes, no tiene encabezado ni pie de página y no existe por sí solo." },
+      q4: { correct: "B", exp: "La banda Detail actúa como un bucle: todo lo colocado en ella se imprime una vez por cada fila devuelta por la consulta SQL." },
+      q5: { correct: "B", exp: "Absolute Path in the filesystem depende de la ruta local de tu equipo; Jaspersoft advierte que solo debe usarse en pruebas rápidas y nunca en informes reales." },
+      q6: { correct: "A", exp: "El DataAdapter guarda la ruta del Driver Classpath hacia el .jar; si se borra de Descargas, la conexión con MySQL dejará de funcionar." },
+      q7: { correct: "B", exp: "Read Fields inspecciona la consulta SQL y carga las columnas y sus tipos Java en Outline → Fields para poder arrastrarlas al informe." },
+      q8: { correct: "B", exp: "Hacer doble clic en una banda con un elemento ajusta automáticamente la altura del sector al espacio que ocupa dicho elemento." }
+    };
+
+    function evaluateQuiz() {
+      var score = 0;
+      var total = Object.keys(quizAnswers).length;
+      Object.keys(quizAnswers).forEach(function (key) {
+        var data = quizAnswers[key];
+        var selected = document.querySelector('input[name="' + key + '"]:checked');
+        var card = document.getElementById("card-" + key);
+        if (!card) return;
+        var expBox = card.querySelector(".exp-box");
+        if (expBox) expBox.classList.remove("hidden");
+        if (selected && selected.value === data.correct) {
+          score++;
+          card.style.borderColor = "#10b981";
+          if (expBox) expBox.innerHTML = '<strong style="color:#10b981">¡Correcto!</strong> ' + data.exp;
+        } else {
+          card.style.borderColor = "#f43f5e";
+          if (expBox) expBox.innerHTML = '<strong style="color:#f43f5e">Incorrecto.</strong> ' + data.exp;
+        }
+      });
+      var scoreContainer = document.getElementById("quiz-score");
+      var scoreVal = document.getElementById("score-val");
+      if (scoreContainer) scoreContainer.classList.remove("hidden");
+      if (scoreVal) scoreVal.innerText = score + " / " + total;
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('#quiz-container input[type="radio"]').forEach(function (r) { r.checked = false; });
+      document.querySelectorAll('#quiz-container .exp-box').forEach(function (box) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+      });
+      document.querySelectorAll('#quiz-container > div').forEach(function (card) {
+        card.style.borderColor = "";
+      });
+      var scoreContainer = document.getElementById("quiz-score");
+      if (scoreContainer) scoreContainer.classList.add("hidden");
+    }
+
+    (function () {
+      var s = document.createElement("script");
+      s.src = (window.__DI_UT04_BASE || "./") + "script/tema-spa.js";
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
