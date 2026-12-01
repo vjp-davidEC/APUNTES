@@ -726,7 +726,214 @@ SELECT * FROM productos;</code></pre>
             </div>
         </section>
 
-        <!-- ==================== TAB 6: AUTOEVALUACIÓN ==================== -->
+        <!-- ==================== TAB 6: PARÁMETROS, VARIABLES, AGRUPACIONES Y GRÁFICOS ==================== -->
+        <section id="content-avanzado" class="tab-content hidden space-y-8">
+            <div class="bg-gradient-to-r from-indigo-900 via-brand-900 to-slate-900 text-white p-6 rounded-2xl shadow-xl border border-indigo-700">
+                <h2 class="text-2xl font-extrabold mb-2 flex items-center gap-3">
+                    <i class="fa-solid fa-sliders text-sky-400"></i> Filtrado Dinámico, Variables Estadísticas, Agrupaciones y Gráficos
+                </h2>
+                <p class="text-slate-300 text-sm max-w-3xl leading-relaxed">
+                    Guía práctica completa en <strong>Jaspersoft Studio</strong>: filtrado dinámico de consultas SQL con parámetros <code>$P{}</code>, cálculo de estadísticas con variables de usuario <code>$V{}</code> en <code>Summary</code>, agrupaciones con <code>Group Header/Footer</code> y creación de gráficos de barras (<code>Bar Chart</code>).
+                </p>
+            </div>
+
+            <!-- 6.1 Filtrado dinámico con parámetros $P{} -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-5">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">6.1</span>
+                    Filtrado dinámico con parámetros — <code>$P{}</code>
+                </h3>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs text-slate-600 leading-relaxed">
+                    <div class="space-y-3">
+                        <p><strong>Paso 1 · Crear el parámetro en Outline:</strong> Haz clic derecho en <code>Parameters</code> (panel <em>Outline</em>) y selecciona <strong>Create Parameter</strong>. Selecciona el parámetro recién creado y configura estos <strong>4 campos</strong>:</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700">
+                                        <th class="p-2 border border-slate-200">Propiedad</th>
+                                        <th class="p-2 border border-slate-200">Valor configurado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="p-2 border border-slate-200 font-bold">Name</td><td class="p-2 border border-slate-200"><code>precioMax</code></td></tr>
+                                    <tr><td class="p-2 border border-slate-200 font-bold">Class</td><td class="p-2 border border-slate-200"><code>Double</code></td></tr>
+                                    <tr><td class="p-2 border border-slate-200 font-bold">Is For Prompting</td><td class="p-2 border border-slate-200"><code>true</code></td></tr>
+                                    <tr><td class="p-2 border border-slate-200 font-bold">Default Value Expression</td><td class="p-2 border border-slate-200"><code>50</code> <em>(podemos modificarlo luego)</em></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <p><strong>Paso 2 · Conectar el parámetro a la consulta SQL:</strong> Ve a <strong>Dataset and Query editor Dialog</strong> y modifica la consulta actual añadiendo <code>WHERE</code> con la sintaxis <code>$P{nombre}</code>:</p>
+                        <pre><code>SELECT * FROM prueba_informes.productos
+WHERE precio &lt;= $P{precioMax}</code></pre>
+                        <p class="text-[11px] text-slate-500">No hace falta cambiar los campos porque en el ejemplo siguen siendo <code>id</code>, <code>nombre</code> y <code>precio</code>.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="p-4 bg-sky-50 rounded-xl border border-sky-200 space-y-2">
+                        <div class="font-bold text-sky-800 flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> Paso 3 · Opcional pero visual
+                        </div>
+                        <p class="text-slate-700">Añade un <code>TextField</code> debajo del título del informe con la siguiente expresión para mostrar el filtro aplicado:</p>
+                        <pre><code>"Productos hasta: " + $P{precioMax} + " €"</code></pre>
+                    </div>
+                    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 space-y-2">
+                        <div class="font-bold text-emerald-800 flex items-center gap-2">
+                            <i class="fa-solid fa-play"></i> Paso 4 · Comprobación en Preview
+                        </div>
+                        <ul class="space-y-1 text-slate-700">
+                            <li>&bull; Entra en la pestaña <strong>Preview</strong>.</li>
+                            <li>&bull; Aparecerá el panel <strong>Input Parameters</strong> con la casilla <code>precioMax</code> (valor inicial <code>50</code>).</li>
+                            <li>&bull; Cámbialo a <code>15</code>, <code>30</code>, <code>50</code>… y pulsa el botón verde de <strong>Play</strong>.</li>
+                            <li>&bull; Comprueba cómo la tabla reduce dinámicamente sus filas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6.2 Variables de usuario con estadísticas $V{} -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-5">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">6.2</span>
+                    Variables de usuario con estadísticas — <code>$V{}</code>
+                </h3>
+
+                <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+                    <p>Ampliamos el tamaño de la banda <strong>Summary</strong> para convertirla en un bloque de resumen de estadísticas de los datos:</p>
+                    <ul class="space-y-1.5">
+                        <li>&bull; Arrastra el campo (<em>field</em>) <code>precio</code> desde <code>Outline</code> hasta <code>Summary</code>. Al soltarlo, Jaspersoft Studio detecta que estás en <code>Summary</code> y pregunta qué cálculo realizar. Hazlo <strong>3 veces</strong> eligiendo: <strong><code>Average</code></strong>, <strong><code>Highest</code></strong> y <strong><code>Lowest</code></strong>.</li>
+                        <li>&bull; Para el total de productos, arrastra el campo <code>id</code> a <code>Summary</code> y elige <strong><code>Count</code></strong>.</li>
+                        <li>&bull; Añade un <code>StaticText</code> delante de cada variable para indicar qué significa cada valor mostrado.</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
+                    <div class="space-y-2">
+                        <strong class="text-slate-800 block">Propiedades clave de cada variable:</strong>
+                        <ul class="space-y-1.5 text-slate-600">
+                            <li>&bull; <strong><code>Value Class Name</code>:</strong> Tipo de dato que devuelve (<code>Integer</code>/<code>Int</code>, <code>BigDecimal</code>, etc.).</li>
+                            <li>&bull; <strong><code>Calculation</code>:</strong> Operación a realizar (<code>Average</code>, <code>Highest</code>, <code>Lowest</code>, <code>Count</code>, etc.).</li>
+                            <li>&bull; <strong><code>Expression</code>:</strong> Campo sobre el que se realiza el cálculo (ej. <code>$F{precio}</code> o <code>$F{id}</code>).</li>
+                            <li>&bull; <strong><code>Reset type</code>:</strong> Cuándo vuelve a <code>0</code>. Si indica <code>Report</code>, calcula sobre todo el informe completo.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5">
+                        <strong class="text-slate-800 block text-center uppercase tracking-wider text-[11px]">Diseño resultante en la banda Summary</strong>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-center border-collapse text-xs">
+                                <tbody>
+                                    <tr>
+                                        <td colspan="3" class="p-2 border border-slate-300 font-bold">Total de productos:</td>
+                                        <td colspan="3" class="p-2 border border-slate-300"><code>$V{id1}</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 border border-slate-300 font-bold">Precio medio:</td>
+                                        <td class="p-2 border border-slate-300"><code>$V{precio1}</code></td>
+                                        <td class="p-2 border border-slate-300 font-bold">Precio más alto:</td>
+                                        <td class="p-2 border border-slate-300"><code>$V{precio2}</code></td>
+                                        <td class="p-2 border border-slate-300 font-bold">Precio más bajo:</td>
+                                        <td class="p-2 border border-slate-300"><code>$V{precio3}</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-[11px] text-slate-500 text-center">Ve a <strong>Preview</strong> y comprueba cómo se recalculan automáticamente todas las estadísticas al cambiar <code>precioMax</code>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6.3 Agrupaciones y Variables por Grupo -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-5">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">6.3</span>
+                    Agrupaciones (<code>Group Header</code> / <code>Group Footer</code>) y Totales
+                </h3>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs text-slate-600 leading-relaxed">
+                    <div class="space-y-2.5">
+                        <p>Usando los datos de <code>tienda_gaming</code>, agrupamos los registros por plataforma. Al agrupar, Jaspersoft crea automáticamente <strong>dos bandas nuevas</strong>:</p>
+                        <ul class="space-y-1.5">
+                            <li>&bull; <strong><code>Group Header</code>:</strong> Actúa como cabecera de cada grupo.</li>
+                            <li>&bull; <strong><code>Group Footer</code>:</strong> Aparece al terminar cada grupo (ideal para subtotales).</li>
+                        </ul>
+                        <p><strong>Cómo crear el grupo:</strong> En <code>Outline</code>, haz clic derecho sobre el <strong>nodo raíz del informe</strong> → <strong>Create Group</strong> (ej. <code>GrupoPlataforma</code>) y asegúrate de dejar marcadas las casillas de las dos bandas.</p>
+                        <p><strong>Configuración visual:</strong> Arrastra el campo <code>plataforma</code> desde <code>Outline → Fields</code> al <code>Group Header 1</code> sin asignarle ningún cálculo. Personaliza texto, negrita, color de fondo y ancho. Después puedes <strong>borrar la columna y datos de "Plataforma"</strong> de la tabla porque ya estamos agrupando por ese campo. En <em>Preview</em> aparecerán <strong>4 bloques distinguidos</strong>.</p>
+                        <p><strong>Agrupaciones + Variables:</strong> Para calcular los totales de toda la tienda, arrastramos al <code>Summary</code> los mismos campos (por ejemplo, cantidad de juegos, stock total y precio medio).</p>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+                        <strong class="text-slate-800 block text-center uppercase tracking-wider text-[11px]">Esquema de bandas agrupado por Plataforma</strong>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-200 text-slate-800">
+                                        <th class="p-2 border border-slate-300">Título</th>
+                                        <th class="p-2 border border-slate-300">Género</th>
+                                        <th class="p-2 border border-slate-300">Stock</th>
+                                        <th class="p-2 border border-slate-300">Precio</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-emerald-100 text-emerald-900 font-bold text-center">
+                                        <td colspan="4" class="p-2 border border-slate-300">Group Header 1 → <code>$F{plataforma}</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 border border-slate-300"><code>$F{titulo}</code></td>
+                                        <td class="p-2 border border-slate-300"><code>$F{genero}</code></td>
+                                        <td class="p-2 border border-slate-300"><code>$F{stock}</code></td>
+                                        <td class="p-2 border border-slate-300"><code>$F{precio} + " €"</code></td>
+                                    </tr>
+                                    <tr class="bg-slate-100 text-slate-500 text-center italic">
+                                        <td colspan="4" class="p-1.5 border border-slate-300">GrupoPlataforma Group Footer 1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6.4 Gráficos (Bar Chart en Summary) -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-5">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span class="bg-brand-100 text-brand-700 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold">6.4</span>
+                    Creación de Gráficos (<code>Bar Chart</code> en Summary)
+                </h3>
+
+                <div class="p-4 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900">
+                    <i class="fa-solid fa-triangle-exclamation mr-1.5 text-amber-600"></i>
+                    <strong>Regla fundamental:</strong> Arrastra <code>Palette → Basic Elements → Chart</code> siempre a la banda <strong><code>Summary</code></strong>. <strong>Nunca lo pongas en <code>Detail</code></strong>, o Jaspersoft dibujará decenas de gráficos repetidos (uno por cada fila).
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-600 leading-relaxed">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                        <strong class="text-slate-900 block"><i class="fa-solid fa-chart-column text-brand-500 mr-1.5"></i> 1. Chart Data Configuration (Bar Chart)</strong>
+                        <p>Elige <strong>Bar Chart</strong> y pulsa <em>Next</em>. Configura los ejes y la serie:</p>
+                        <ul class="space-y-1">
+                            <li>&bull; <strong>Series:</strong> <code>"Stock"</code></li>
+                            <li>&bull; <strong>Category:</strong> <code>$F{plataforma}</code></li>
+                            <li>&bull; <strong>Value:</strong> <code>$V{stockPlataforma}</code></li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                        <strong class="text-slate-900 block"><i class="fa-solid fa-database text-emerald-500 mr-1.5"></i> 2. Subpestaña Dataset (clave del gráfico)</strong>
+                        <ul class="space-y-1">
+                            <li>&bull; <strong>Increment Type / Increment on:</strong> elige <code>Group</code> → <code>[Group] GrupoPlataforma</code>.</li>
+                            <li>&bull; <strong>Reset on:</strong> <code>Report</code>.</li>
+                        </ul>
+                        <p class="text-[11px] text-slate-500">Esto le indica al gráfico que añada una barra nueva <strong>una sola vez al terminar cada grupo</strong>, mostrando en <em>Summary</em> el resumen total (<em>Cantidad de juegos</em>, <em>Stock</em>, <em>Precio medio</em>) junto al gráfico comparativo de barras por plataforma (<em>Nintendo Switch, PC, PS5, Xbox Series</em>).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 7: AUTOEVALUACIÓN ==================== -->
         <section id="content-test" class="tab-content hidden space-y-8">
             <div class="bg-rose-900 text-white p-6 rounded-2xl shadow-xl border border-rose-800 flex justify-between items-center">
                 <div>
@@ -738,7 +945,7 @@ SELECT * FROM productos;</code></pre>
                     </p>
                 </div>
                 <div id="quiz-score" class="text-right hidden">
-                    <span class="text-2xl font-black text-rose-300" id="score-val">0/8</span>
+                    <span class="text-2xl font-black text-rose-300" id="score-val">0/12</span>
                     <span class="block text-[10px] text-rose-200 uppercase tracking-widest">Aciertos</span>
                 </div>
             </div>
@@ -820,6 +1027,46 @@ SELECT * FROM productos;</code></pre>
                         <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q8" value="A"> A) Se borra la banda completa del informe.</label>
                         <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q8" value="B"> B) La banda se reduce automáticamente hasta igualar el espacio que ocupa ese elemento.</label>
                         <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q8" value="C"> C) Se abre el editor de consultas SQL.</label>
+                    </div>
+                    <div class="exp-box hidden text-xs p-3 rounded-lg mt-2 bg-slate-50 border border-slate-200"></div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3" id="card-q9">
+                    <p class="font-bold text-xs text-slate-800">9. ¿Qué sintaxis se utiliza en la cláusula <code>WHERE</code> de Jaspersoft Studio para filtrar dinámicamente usando un parámetro llamado <code>precioMax</code>?</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q9" value="A"> A) <code>WHERE precio &lt;= $V{precioMax}</code></label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q9" value="B"> B) <code>WHERE precio &lt;= $P{precioMax}</code></label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q9" value="C"> C) <code>WHERE precio &lt;= $F{precioMax}</code></label>
+                    </div>
+                    <div class="exp-box hidden text-xs p-3 rounded-lg mt-2 bg-slate-50 border border-slate-200"></div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3" id="card-q10">
+                    <p class="font-bold text-xs text-slate-800">10. En una variable estadística de usuario (<code>$V{}</code>), ¿qué indica configurar la propiedad <code>Reset type</code> con el valor <code>Report</code>?</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q10" value="A"> A) Que la variable se reinicia en cada fila de la tabla.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q10" value="B"> B) Que la variable calcula su resultado acumulado sobre todo el informe completo.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q10" value="C"> C) Que borra la variable al pulsar Preview.</label>
+                    </div>
+                    <div class="exp-box hidden text-xs p-3 rounded-lg mt-2 bg-slate-50 border border-slate-200"></div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3" id="card-q11">
+                    <p class="font-bold text-xs text-slate-800">11. ¿Qué dos bandas crea automáticamente Jaspersoft Studio al añadir un grupo mediante <em>Create Group</em>?</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q11" value="A"> A) <code>Group Header</code> y <code>Group Footer</code>.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q11" value="B"> B) <code>Title</code> y <code>Summary</code>.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q11" value="C"> C) <code>Page Header</code> y <code>Column Footer</code>.</label>
+                    </div>
+                    <div class="exp-box hidden text-xs p-3 rounded-lg mt-2 bg-slate-50 border border-slate-200"></div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3" id="card-q12">
+                    <p class="font-bold text-xs text-slate-800">12. ¿En qué banda debe colocarse un gráfico (<code>Chart</code>) y qué <code>Increment Type</code> se usa para dibujar una sola barra por cada grupo?</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q12" value="A"> A) En <code>Detail</code> con <code>Increment Type: None</code>.</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q12" value="B"> B) En <code>Summary</code> con <code>Increment Type: Group</code> (y el grupo correspondiente).</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="q12" value="C"> C) En <code>Column Header</code> con <code>Increment Type: Page</code>.</label>
                     </div>
                     <div class="exp-box hidden text-xs p-3 rounded-lg mt-2 bg-slate-50 border border-slate-200"></div>
                 </div>

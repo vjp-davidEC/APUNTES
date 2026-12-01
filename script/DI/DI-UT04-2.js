@@ -2,7 +2,7 @@ window.TEMA_CONFIG = {
   mode: "tailwind",
   extraLinks: [],
   moduloHref: "../index.html",
-  subtitulo: "Desarrollo de Interfaces (2º DAM) · Creación de informes, Jaspersoft Studio, MySQL Connector/J, Bandas y Paso a Paso",
+  subtitulo: "Desarrollo de Interfaces (2º DAM) · Jaspersoft Studio, MySQL Connector/J, Bandas, Parámetros $P{}, Variables $V{}, Agrupaciones y Gráficos",
   defaultLang: "sql",
   moduloNombre: "Desarrollo de Interfaces",
   titulo: "UT4: Creación de Informes con Jaspersoft Studio",
@@ -13,7 +13,8 @@ window.TEMA_CONFIG = {
     { titulo: "3. Instalación, Connector/J e Interfaz", badge: "Entorno", id: "entorno" },
     { titulo: "4. Bandas del Informe", badge: "Estructura", id: "bandas" },
     { titulo: "5. Prácticas Paso a Paso", badge: "Guía Práctica", id: "pasoapaso" },
-    { titulo: "6. Evaluación", badge: "Test", id: "test" }
+    { titulo: "6. Parámetros, Variables, Grupos y Gráficos", badge: "Avanzado", id: "avanzado" },
+    { titulo: "7. Evaluación", badge: "Test", id: "test" }
   ]
 };
 
@@ -44,7 +45,11 @@ var quizAnswers = {
   q5: { correct: "B", exp: "Absolute Path in the filesystem depende de la ruta local de tu equipo; Jaspersoft advierte que solo debe usarse en pruebas rápidas y nunca en informes reales." },
   q6: { correct: "A", exp: "El DataAdapter guarda la ruta del Driver Classpath hacia el .jar; si se borra de Descargas, la conexión con MySQL dejará de funcionar." },
   q7: { correct: "B", exp: "Read Fields inspecciona la consulta SQL y carga las columnas y sus tipos Java en Outline → Fields para poder arrastrarlas al informe." },
-  q8: { correct: "B", exp: "Hacer doble clic en una banda con un elemento ajusta automáticamente la altura del sector al espacio que ocupa dicho elemento." }
+  q8: { correct: "B", exp: "Hacer doble clic en una banda con un elemento ajusta automáticamente la altura del sector al espacio que ocupa dicho elemento." },
+  q9: { correct: "B", exp: "Los parámetros definidos en Outline → Parameters se referencian en SQL y expresiones mediante la sintaxis $P{nombre}." },
+  q10: { correct: "B", exp: "Reset type define cuándo se reinicia a 0 la variable; con el valor Report calcula el acumulado sobre todo el informe." },
+  q11: { correct: "A", exp: "Al crear un grupo con Create Group, Jaspersoft Studio genera automáticamente las bandas Group Header (cabecera) y Group Footer (pie de grupo)." },
+  q12: { correct: "B", exp: "Un Chart debe colocarse en Summary (nunca en Detail) y con Increment Type: Group apuntando al grupo para añadir una barra única al terminar cada grupo." }
 };
 
 function evaluateQuiz() {
