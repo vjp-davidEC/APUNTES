@@ -1128,9 +1128,390 @@ public Set&lt;Videojuego&gt; getVideojuegos() {
 
   
 
+  <!-- SECCIÓN 22: CONSULTAS ORM - INTRODUCCIÓN Y BD COMPETICIONES -->
+  <div class="pdf-section">22. Consultas ORM: Introducción (JPQL y HQL)</div>
+  <p>JPA e Hibernate ofrecen un lenguaje de consulta orientado a objetos que opera sobre <strong>entidades</strong> y no directamente sobre tablas:</p>
+  <ul>
+    <li><strong>JPQL (Jakarta Persistence Query Language):</strong> Lenguaje estándar definido por JPA.</li>
+    <li><strong>HQL (Hibernate Query Language):</strong> Lenguaje de consultas de Hibernate, superconjunto de JPQL.</li>
+    <li><strong>Regla de compatibilidad:</strong> <em>Una consulta JPQL se considera una consulta HQL válida, pero no todas las consultas HQL son consultas JPQL válidas.</em></li>
+    <li><strong>Traducción a SQL:</strong> Las consultas HQL/JPQL son traducidas automáticamente por Hibernate a consultas SQL convencionales del SGBD configurado.</li>
+  </ul>
+
+  <h2>22.1. Base de Datos de Ejemplo: <code>ra3_competiciones</code></h2>
+  <p>Los ejemplos parten de la base de datos de competiciones deportivas <code>ra3_competiciones</code> (script <code>reveng/competiciones.sql</code>), donde los resultados unen torneos, pruebas y deportistas, y los premios unen torneos y deportistas:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Tabla / Entidad</th>
+        <th>Clave Primaria (PK)</th>
+        <th>Columnas y Claves Externas (FK)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>sedes</code> / <code>Sede</code></td>
+        <td><code>id</code> (BIGINT)</td>
+        <td><code>ciudad</code>, <code>pais</code>, <code>instalacion</code>, <code>aforo</code> (INT)</td>
+      </tr>
+      <tr>
+        <td><code>torneos</code> / <code>Torneo</code></td>
+        <td><code>id</code> (BIGINT)</td>
+        <td><code>nombre</code>, <code>nivel</code>, <code>fecha_inicio</code> (DATE), <code>fecha_fin</code> (DATE), <strong>FK</strong> <code>sede_id</code></td>
+      </tr>
+      <tr>
+        <td><code>deportes</code> / <code>Deporte</code></td>
+        <td><code>id</code> (BIGINT)</td>
+        <td><code>nombre</code>, <code>descripcion</code></td>
+      </tr>
+      <tr>
+        <td><code>pruebas</code> / <code>Prueba</code></td>
+        <td><code>id</code> (BIGINT)</td>
+        <td><code>nombre</code>, <code>categoria</code>, <code>unidad</code>, <strong>FK</strong> <code>deporte_id</code></td>
+      </tr>
+      <tr>
+        <td><code>entrenadores</code> / <code>Entrenador</code></td>
+        <td><code>id</code> (BIGINT)</td>
+        <td><code>nombre</code>, <code>apellidos</code>, <code>email</code>, <code>pais</code></td>
+      </tr>
+      <tr>
+        <td><code>deportistas</code> / <code>Deportista</code></td>
+        <td><code>id</code> (BIGINT)</td>
+        <td><code>nombre</code>, <code>apellidos</code>, <code>sexo</code>, <code>fecha_nacimiento</code> (DATE), <code>pais</code>, <strong>FK</strong> <code>deporte_id</code>, <strong>FK</strong> <code>entrenador_id</code></td>
+      </tr>
+      <tr>
+        <td><code>resultados</code> / <code>Resultado</code></td>
+        <td><code>id</code> (BIGINT)</td>
+        <td><strong>FK</strong> <code>torneo_id</code>, <strong>FK</strong> <code>prueba_id</code>, <strong>FK</strong> <code>deportista_id</code>, <code>fecha</code> (DATE), <code>marca</code> (DOUBLE), <code>posicion</code> (INT), <code>estado</code></td>
+      </tr>
+      <tr>
+        <td><code>premios</code> / <code>Premio</code></td>
+        <td><code>id</code> (BIGINT)</td>
+        <td><strong>FK</strong> <code>torneo_id</code>, <strong>FK</strong> <code>deportista_id</code>, <code>fecha_pago</code> (DATE), <code>importe</code> (DOUBLE), <code>concepto</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Preparación del Proyecto (plantilla-orm-05)</div>
+    <ul>
+      <li>Las entidades ya están generadas en el paquete <code>modelo</code>: <code>Deporte</code>, <code>Prueba</code>, <code>Sede</code>, <code>Torneo</code>, <code>Entrenador</code>, <code>Deportista</code>, <code>Resultado</code> y <code>Premio</code> (configuración en la carpeta <code>reveng</code>).</li>
+      <li>No existe tabla intermedia <code>N:M</code>, por lo que no ha hecho falta corregir ninguna asociación.</li>
+      <li><strong>Antes de ejecutar nada:</strong> ejecutar <code>reveng/competiciones.sql</code> en MySQL y configurar usuario y contraseña en <code>jpa.properties</code> (mantiene <code>schema-generation.database.action=none</code> para no borrar los datos precargados).</li>
+    </ul>
+  </div>
+
+  <!-- SECCIÓN 23: JPQL BÁSICO, PARÁMETROS Y ORDENACIÓN -->
+  <div class="pdf-section">23. JPQL Básico, Parámetros y Ordenación</div>
+  <p>Frente a <code>em.find()</code> (que solo recupera una entidad por su identificador), JPQL permite consultar en base a múltiples criterios y obtener colecciones o proyecciones de valores.</p>
+  <pre><code>-- Obtener todos los deportistas (lista de objetos Deportista)
+-- Deportista es el nombre de la CLASE Java, no de la tabla; "d" es el alias
+SELECT d FROM Deportista d
+
+-- Acceder a un atributo de la entidad mediante el alias
+SELECT d.apellidos FROM Deportista d
+
+-- Navegar entre entidades a través de sus asociaciones con notación de puntos
+SELECT t.sede.ciudad FROM Torneo t
+
+-- Obtener varias propiedades en la misma consulta
+SELECT d.nombre, d.apellidos, d.pais FROM Deportista d</code></pre>
+
+  <h2>23.1. Consultas con Parámetros</h2>
+  <p>JPQL permite parámetros <strong>con nombre</strong> (<code>:nombre</code>) y parámetros <strong>por posición</strong> (<code>?1</code>, <code>?2</code>, <code>?3</code>), cuyos valores se asignan antes de ejecutar la consulta:</p>
+  <pre><code>-- Parámetro con nombre (:nivel)
+SELECT t FROM Torneo t WHERE t.nivel = :nivel
+
+-- Parámetros por posición (?1, ?2, ?3)
+SELECT r FROM Resultado r
+WHERE r.fecha BETWEEN ?1 AND ?2 AND r.estado = ?3</code></pre>
+
+  <h2>23.2. Consultas con Salida Ordenada</h2>
+  <p>Se ordenan los resultados al estilo SQL con <code>ORDER BY</code> en sentido ascendente (<code>ASC</code>, por defecto) o descendente (<code>DESC</code>):</p>
+  <pre><code>SELECT t FROM Torneo t ORDER BY t.fechaInicio DESC
+SELECT d FROM Deportista d ORDER BY d.pais, d.apellidos</code></pre>
+
+  <!-- SECCIÓN 24: JPA QUERY Y TYPEDQUERY -->
+  <div class="pdf-section">24. Ejecución de Consultas con JPA Query y TypedQuery</div>
+  <p>Las consultas se crean a partir del <code>EntityManager</code>:</p>
+  <ul>
+    <li><code>createQuery(jpql, Clase.class)</code> devuelve un <strong><code>TypedQuery&lt;T&gt;</code></strong> (recomendado: devuelve listas tipadas sin conversiones manuales). Sin indicar la clase devuelve un <code>Query</code> sin tipo.</li>
+    <li><code>createNamedQuery(...)</code> ejecuta consultas con nombre predefinidas.</li>
+    <li><strong>Para consultar no hace falta abrir transacción.</strong></li>
+  </ul>
+  <pre><code>EntityManager em = JPAUtil.getEntityManager();
+try {
+    TypedQuery&lt;Deportista&gt; query = em.createQuery(
+        "SELECT d FROM Deportista d", Deportista.class);
+    List&lt;Deportista&gt; deportistas = query.getResultList();
+
+    System.out.println("LISTADO DE DEPORTISTAS");
+    for (Deportista d : deportistas) {
+        System.out.println(d.getNombre() + " " + d.getApellidos());
+    }
+} finally {
+    em.close();
+}</code></pre>
+
+  <h2>24.1. Métodos de Obtención y Límite de Resultados</h2>
+  <ul>
+    <li><code>getResultList()</code>: devuelve una lista con todos los resultados encontrados.</li>
+    <li><code>getSingleResult()</code>: devuelve un único resultado; lanza <code>NoResultException</code> si no hay ninguno y <code>NonUniqueResultException</code> si hay más de uno.</li>
+    <li><code>getSingleResultOrNull()</code>: devuelve el único resultado o <code>null</code> si no existe ninguno.</li>
+    <li><code>setMaxResults(n)</code>: limita el número máximo de resultados devueltos (funciona igual en JPQL y HQL).</li>
+  </ul>
+  <pre><code>// Torneo con la fecha de inicio más reciente
+Torneo ultimo = em.createQuery(
+    "SELECT t FROM Torneo t ORDER BY t.fechaInicio DESC", Torneo.class
+).setMaxResults(1)
+ .getSingleResult();</code></pre>
+
+  <h2>24.2. Asignación de Parámetros y Prevención de Inyección SQL</h2>
+  <p>Se utiliza <code>setParameter(...)</code> indicando el nombre o índice del parámetro y su valor. <strong>Nunca se deben concatenar valores directamente en el texto de la consulta</strong> (<code>"... WHERE t.nivel = '" + nivel + "'"</code>): igual que <code>PreparedStatement</code> en JDBC, los parámetros evitan la <strong>inyección SQL</strong>.</p>
+  <pre><code>TypedQuery&lt;Torneo&gt; q1 = em.createQuery(
+    "SELECT t FROM Torneo t WHERE t.nivel = :nivel", Torneo.class);
+q1.setParameter("nivel", "Mundial");
+
+TypedQuery&lt;Resultado&gt; q2 = em.createQuery(
+    "SELECT r FROM Resultado r WHERE r.fecha BETWEEN ?1 AND ?2 AND r.estado = ?3 ORDER BY r.fecha DESC",
+    Resultado.class);
+q2.setParameter(1, LocalDate.of(2025, 1, 1));
+q2.setParameter(2, LocalDate.of(2025, 6, 30));
+q2.setParameter(3, "Descalificado");</code></pre>
+
+  <!-- SECCIÓN 25: EXPRESIONES, FUNCIONES, GROUP BY Y SUBCONSULTAS -->
+  <div class="pdf-section">25. Expresiones, Funciones, Agrupación y Subconsultas</div>
+  <ul>
+    <li><strong>Sensibilidad a mayúsculas:</strong> Las palabras clave (<code>SELECT</code>, <code>select</code>, <code>Select</code>) no distinguen mayúsculas; <strong>los nombres de clases y atributos Java sí</strong> (<code>Deportista</code>, <code>fechaNacimiento</code>).</li>
+    <li><strong>Omisión de <code>SELECT</code>:</strong> Cuando se devuelve la entidad completa se puede omitir <code>SELECT</code> (<code>FROM Deportista d</code> equivale a <code>SELECT d FROM Deportista d</code>; admitido en HQL y en JPQL desde Jakarta Persistence 3.2).</li>
+    <li><strong>Alias con <code>AS</code>:</strong> <code>FROM Deportista AS d</code>.</li>
+    <li><strong>Proyecciones múltiples:</strong> Si el <code>SELECT</code> pide varios valores (<code>SELECT d.apellidos, d.pais FROM Deportista d</code>), cada fila del resultado llega como un <code>Object[]</code>.</li>
+  </ul>
+  <pre><code>FROM Deportista d WHERE d.deporte.id = 2 ORDER BY d.apellidos
+FROM Deportista d WHERE d.pais = 'España' ORDER BY d.fechaNacimiento DESC</code></pre>
+
+  <h2>25.1. Funciones de Grupo y Expresiones en SELECT / WHERE</h2>
+  <p>Se soportan las funciones de agregación clásicas: <code>avg(...)</code>, <code>sum(...)</code>, <code>min(...)</code>, <code>max(...)</code>, <code>count(*)</code>, <code>count(...)</code> y <code>count(distinct ...)</code>, junto con alias, operadores aritméticos y concatenación:</p>
+  <pre><code>-- La prueba 1 es 100 m masculina: la mejor marca es el mínimo (en segundos)
+SELECT AVG(r.marca) AS media, MIN(r.marca) AS mejor, COUNT(r) AS total
+FROM Resultado r WHERE r.prueba.id = 1 AND r.estado = 'Finalizado'
+
+SELECT d.apellidos || ', ' || d.nombre FROM Deportista d
+
+SELECT COUNT(DISTINCT t.sede.ciudad) FROM Torneo t</code></pre>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Categoría en <code>WHERE</code></th>
+        <th>Operadores y Funciones Admitidas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Matemáticos y comparación</strong></td>
+        <td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> · <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>LIKE</code></td>
+      </tr>
+      <tr>
+        <td><strong>Lógicos y conjuntos</strong></td>
+        <td><code>AND</code>, <code>OR</code>, <code>NOT</code>, paréntesis · <code>IN</code>, <code>NOT IN</code>, <code>BETWEEN</code>, <code>IS NULL</code>, <code>IS NOT NULL</code>, <code>IS EMPTY</code>, <code>IS NOT EMPTY</code> (para colecciones: <code>e.deportistas IS EMPTY</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>Cadenas y nulos</strong></td>
+        <td><code>||</code>, <code>CONCAT(...)</code>, <code>UPPER</code>, <code>LOWER</code>, <code>TRIM</code>, <code>LENGTH</code>, <code>SUBSTRING</code>, <code>COALESCE</code>, <code>NULLIF</code></td>
+      </tr>
+      <tr>
+        <td><strong>Numéricas y fechas</strong></td>
+        <td><code>ABS</code>, <code>SQRT</code>, <code>MOD</code>, <code>ROUND</code> · <code>CURRENT_DATE</code>, <code>CURRENT_TIME</code>, <code>CURRENT_TIMESTAMP</code> · <code>YEAR(...)</code>, <code>MONTH(...)</code>, <code>DAY(...)</code> (HQL) o <code>EXTRACT(YEAR FROM ...)</code> (JPQL)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Referencia oficial de HQL: <a href="https://docs.hibernate.org/orm/7.1/querylanguage/html_single/Hibernate_Query_Language.html" target="_blank">Documentación Hibernate Query Language (ORM 7.1)</a>.</p>
+
+  <h2>25.2. Ejemplos con IN, BETWEEN, GROUP BY, HAVING y Subconsultas</h2>
+  <pre><code>FROM Deportista d WHERE d.deporte.id IN (1, 2)
+FROM Deportista d WHERE d.deporte.id NOT IN (1, 2)
+FROM Premio p WHERE p.importe BETWEEN 1000 AND 3000
+SELECT LOWER(d.apellidos), COALESCE(r.posicion, 0) FROM Resultado r JOIN r.deportista d
+
+-- Agrupación con GROUP BY y HAVING
+SELECT p.deportista.apellidos, SUM(p.importe)
+FROM Premio p
+GROUP BY p.deportista.id, p.deportista.apellidos
+HAVING SUM(p.importe) &gt; 30000
+
+-- Subconsulta simple (entre paréntesis)
+FROM Premio p WHERE p.importe &gt;= (SELECT AVG(p2.importe) FROM Premio p2)
+
+-- Subconsulta correlacionada (usa el alias "d" de la consulta exterior)
+-- Devuelve los deportistas que han ganado alguna prueba
+FROM Deportista d
+WHERE EXISTS (SELECT r FROM Resultado r WHERE r.deportista = d AND r.posicion = 1)</code></pre>
+
+  <!-- SECCIÓN 26: JOINS CON JPQL -->
+  <div class="pdf-section">26. Joins con JPQL (Explícitos e Implícitos)</div>
+  <p>Mientras en SQL un <code>JOIN</code> requiere indicar la clave externa (<code>JOIN entrenadores e ON d.entrenador_id = e.id</code>), en <strong>JPQL no se escribe la condición</strong>: basta con recorrer la asociación de la entidad y Hibernate añade el <code>ON</code> automáticamente a partir del mapeo (<code>JOIN d.entrenador e</code>).</p>
+
+  <h2>26.1. Joins Explícitos (JOIN / INNER JOIN y LEFT JOIN)</h2>
+  <p>JPQL admite <code>JOIN</code> (o <code>INNER JOIN</code>) y <code>LEFT JOIN</code>. Con <code>LEFT JOIN</code> se incluyen también las entidades sin asociación (por ejemplo, deportistas sin entrenador, con <code>e</code> a <code>null</code>):</p>
+  <pre><code>SELECT r
+FROM Resultado r JOIN r.deportista d
+WHERE d.pais = 'España'
+
+SELECT d.apellidos, e.apellidos
+FROM Deportista d LEFT JOIN d.entrenador e</code></pre>
+  <p>Ejemplo encadenando varias entidades (entrenadores de las deportistas ganadoras de 100 m femenina) recuperando cada fila como <code>Object[]</code>:</p>
+  <pre><code>List&lt;Object[]&gt; filas = em.createQuery(
+      "SELECT DISTINCT e.nombre, e.apellidos, d.nombre, d.apellidos "
+    + "FROM Resultado r "
+    + "JOIN r.prueba p "
+    + "JOIN r.deportista d "
+    + "JOIN d.entrenador e "
+    + "WHERE p.nombre = '100 m' AND p.categoria = 'Femenina' AND r.posicion = 1",
+    Object[].class).getResultList();
+
+System.out.println("ENTRENADORES DE GANADORAS DE 100 m (entrenador · deportista)");
+for (Object[] fila : filas) {
+    System.out.println(fila[0] + " " + fila[1] + " · " + fila[2] + " " + fila[3]);
+}</code></pre>
+
+  <h2>26.2. Joins Implícitos</h2>
+  <p>Se realizan navegando directamente por las asociaciones con notación de puntos (por ejemplo, <code>r.deportista.entrenador.apellidos</code>), de modo que Hibernate añade los <code>JOIN</code> automáticamente sin escribirlos:</p>
+  <pre><code>TypedQuery&lt;Deportista&gt; q1 = em.createQuery(
+    "SELECT d FROM Deportista d WHERE d.entrenador = :entrenador", Deportista.class);
+q1.setParameter("entrenador", em.find(Entrenador.class, 3L));
+List&lt;Deportista&gt; deportistas = q1.getResultList();
+
+List&lt;Object[]&gt; totales = em.createQuery(
+      "SELECT p.deportista.nombre, p.deportista.apellidos, SUM(p.importe) "
+    + "FROM Premio p "
+    + "GROUP BY p.deportista.id, p.deportista.nombre, p.deportista.apellidos "
+    + "ORDER BY SUM(p.importe) DESC",
+    Object[].class).getResultList();
+
+System.out.println("TOTAL COBRADO EN PREMIOS POR DEPORTISTA");
+for (Object[] fila : totales) {
+    System.out.println(fila[0] + " " + fila[1] + " · " + fila[2] + " €");
+}</code></pre>
+
+  <!-- SECCIÓN 27: CONSULTAS DE ACTUALIZACIÓN -->
+  <div class="pdf-section">27. Consultas de Actualización (UPDATE, DELETE e INSERT)</div>
+  <p>JPQL permite lanzar operaciones masivas de modificación y borrado con sintaxis similar a SQL, ejecutándolas dentro de una <strong>transacción</strong> mediante <code>executeUpdate()</code> (devuelve el número de registros afectados):</p>
+  <pre><code>EntityTransaction tx = em.getTransaction();
+try {
+    tx.begin();
+
+    // Incremento del 10 % en todos los premios
+    int actualizados = em.createQuery("UPDATE Premio p SET p.importe = p.importe * 1.1")
+        .executeUpdate();
+    System.out.println("Premios actualizados: " + actualizados);
+
+    // Borrado de los premios pagados antes de 2024
+    int borrados = em.createQuery("DELETE FROM Premio p WHERE p.fechaPago &lt; :fecha")
+        .setParameter("fecha", LocalDate.of(2024, 1, 1))
+        .executeUpdate();
+    System.out.println("Premios borrados: " + borrados);
+
+    tx.commit();
+} catch (RuntimeException e) {
+    if (tx.isActive()) {
+        tx.rollback();
+    }
+    throw e;
+}</code></pre>
+
+  <div class="warning-box">
+    <div class="diagram-title">Restricciones Críticas de UPDATE, DELETE e INSERT</div>
+    <ul>
+      <li><strong>No pasan por el contexto de persistencia:</strong> Si antes de ejecutar un <code>UPDATE</code> ya se había cargado un <code>Premio</code> con <code>find()</code>, ese objeto en memoria seguirá manteniendo el importe antiguo.</li>
+      <li><strong><code>DELETE</code> no aplica cascadas del mapeo:</strong> Borrar un <code>Deportista</code> que tiene resultados asociados fallará por restricción de clave externa (FK).</li>
+      <li><strong>Sin <code>JOIN</code> en <code>UPDATE</code>:</strong> Solo puede nombrarse una única entidad (no se admiten joins implícitos ni explícitos), pero sí se pueden usar <strong>subconsultas en <code>WHERE</code></strong> (que sí pueden incluir joins).</li>
+      <li><strong><code>INSERT</code>:</strong> <strong>JPQL no permite <code>INSERT</code></strong>. HQL sí lo soporta mediante <code>em.createQuery(...).executeUpdate()</code>, pero no es estándar (solo funciona en Hibernate); para insertar entidades lo habitual sigue siendo <code>em.persist()</code>.</li>
+    </ul>
+  </div>
+
+  <pre><code>-- Subir un 10 % solo los premios de torneos mundiales (usando subconsulta en WHERE)
+UPDATE Premio p SET p.importe = p.importe * 1.1
+WHERE p.torneo IN
+    (SELECT t FROM Torneo t WHERE t.nivel = 'Mundial')
+
+-- INSERT exclusivo de HQL (no estándar JPQL)
+int insertados = em.createQuery(
+      "INSERT INTO Sede (ciudad, pais, instalacion, aforo) "
+    + "VALUES ('Cáceres', 'España', 'Pabellón Multiusos', 6000)"
+).executeUpdate();</code></pre>
+
+  <!-- SECCIÓN 28: NAMEDQUERIES -->
+  <div class="pdf-section">28. Consultas con Nombre (NamedQueries)</div>
+  <p>Las consultas con nombre se declaran una sola vez en la clase de la entidad mediante <code>@NamedQuery</code> (con argumentos <code>name</code> y <code>query</code>) y se invocan desde cualquier punto del programa con <code>em.createNamedQuery()</code>.</p>
+  <ul>
+    <li><strong>Validación temprana:</strong> Hibernate comprueba todas las <code>@NamedQuery</code> al crear el <code>EntityManagerFactory</code>; si hay un error de sintaxis, falla al arrancar y no en tiempo de ejecución.</li>
+    <li><strong>Convención de nombres:</strong> Se suele usar <code>Entidad.consulta</code> (ej. <code>Deportista.findAll</code>) para evitar colisiones entre entidades.</li>
+    <li><strong>Múltiples consultas:</strong> Pueden colocarse varias <code>@NamedQuery</code> seguidas sobre la clase sin necesidad de envolverlas en <code>@NamedQueries</code> (aunque esta última todavía aparece en código antiguo).</li>
+  </ul>
+  <pre><code>@Entity
+@Table(name = "deportistas")
+@NamedQuery(name = "Deportista.findAll", query = "SELECT d FROM Deportista d")
+@NamedQuery(name = "Deportista.findByPais",
+            query = "SELECT d FROM Deportista d WHERE d.pais = :pais")
+@NamedQuery(name = "Deportista.findByEntrenador",
+            query = "SELECT d FROM Deportista d WHERE d.entrenador = :entrenador")
+public class Deportista implements java.io.Serializable {
+    // Resto del código
+}
+
+// Ejecución con createNamedQuery()
+List&lt;Deportista&gt; deportistas =
+    em.createNamedQuery("Deportista.findAll", Deportista.class)
+      .getResultList();
+
+List&lt;Deportista&gt; espanoles =
+    em.createNamedQuery("Deportista.findByPais", Deportista.class)
+      .setParameter("pais", "España")
+      .getResultList();</code></pre>
+
+  <!-- SECCIÓN 29: CONSULTAS CON SQL NATIVO -->
+  <div class="pdf-section">29. Consultas con SQL Nativo</div>
+  <p>JPA e Hibernate permiten ejecutar SQL nativo en el dialecto propio del SGBD (MySQL). Es útil para funcionalidades específicas del motor u optimizaciones concretas, pero <strong>utiliza nombres de tablas y columnas reales</strong> (<code>deportistas</code>, <code>fecha_nacimiento</code>) y pierde portabilidad si se cambia de SGBD; por ello solo debe usarse cuando JPQL no basta.</p>
+
+  <h2>29.1. Consultas Escalares</h2>
+  <p><code>createNativeQuery(sql)</code> sin clase devuelve una lista sin tipo de <code>Object[]</code>, obligando a convertir cada elemento manualmente (una columna <code>BIGINT</code> llega como <code>Long</code>):</p>
+  <pre><code>List&lt;Object[]&gt; entrenadores = em.createNativeQuery(
+    "SELECT id, nombre, apellidos FROM entrenadores").getResultList();
+
+for (Object[] entrenador : entrenadores) {
+    Long id = (Long) entrenador[0];
+    String nombre = (String) entrenador[1];
+    String apellidos = (String) entrenador[2];
+    System.out.println(id + " · " + nombre + " " + apellidos);
+}</code></pre>
+
+  <h2>29.2. Consultas de Entidades</h2>
+  <p>Indicando la clase de entidad como segundo argumento, Hibernate mapea cada fila a un objeto gestionado cuyas asociaciones (<code>getEntrenador()</code>, <code>getResultados()</code>…) se cargan al usarse como en cualquier entidad:</p>
+  <pre><code>List&lt;Deportista&gt; deportistas = em.createNativeQuery(
+    "SELECT * FROM deportistas WHERE pais = 'España'",
+    Deportista.class
+).getResultList();</code></pre>
+
+  <h2>29.3. Consultas SQL Nativas con Nombre (<code>@NamedNativeQuery</code>)</h2>
+  <p>Al igual que en JPQL, las consultas SQL nativas pueden declararse sobre la entidad usando <code>@NamedNativeQuery</code> (indicando <code>resultClass</code>) y ejecutarse con <code>em.createNamedQuery()</code>:</p>
+  <pre><code>@Entity
+@Table(name = "entrenadores")
+@NamedNativeQuery(name = "Entrenador.nativeFindAll",
+                  query = "SELECT * FROM entrenadores",
+                  resultClass = Entrenador.class)
+public class Entrenador implements java.io.Serializable {
+    // Resto del código
+}
+
+// Invocación
+List&lt;Entrenador&gt; entrenadores = em.createNamedQuery(
+    "Entrenador.nativeFindAll", Entrenador.class
+).getResultList();</code></pre>
+
   </template>
   <script>
-    window.TEMA_CONFIG = {"moduloNombre":"Acceso a Datos","moduloHref":"../index.html","subtitulo":"Mapeo Objeto-Relacional: Arquitectura y Configuración con Hibernate y JPA","mode":"standard","defaultLang":"java","modulo":"AD","extraLinks":[],"titulo":"Acceso a Datos - RA3: Herramientas ORM"};
+    window.TEMA_CONFIG = {"moduloNombre":"Acceso a Datos","moduloHref":"../index.html","subtitulo":"Mapeo Objeto-Relacional: Arquitectura, Hibernate/JPA, Ingeniería Inversa y Consultas (JPQL, HQL y SQL Nativo)","mode":"standard","defaultLang":"java","modulo":"AD","extraLinks":[],"titulo":"Acceso a Datos - RA3: Herramientas ORM"};
   </script>
   <script src="../../../script/tema-spa.js"></script>
 </body>
