@@ -1258,6 +1258,176 @@
 }
 
 /* ==========================================================================
+   Utilidad Rápida: Gradle & Selector de Colores (teoria-kotlin.html)
+   ========================================================================== */
+.qt-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: .85rem;
+  margin: 1.1rem 0;
+}
+.qt-check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  cursor: pointer;
+  transition: border-color .18s, background-color .18s;
+}
+.qt-check-card:hover {
+  border-color: var(--accent);
+}
+.qt-check-card input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #2563eb;
+  cursor: pointer;
+  flex: none;
+}
+.qt-check-card strong {
+  display: block;
+  color: var(--txt);
+  font-size: .95rem;
+}
+.qt-check-card small {
+  display: block;
+  color: var(--txt2);
+  font-size: .82rem;
+  margin-top: .2rem;
+}
+.qt-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-bottom: 1.1rem;
+}
+.qt-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+}
+.qt-grid-2 .code {
+  margin: 0;
+}
+.qt-color-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.qt-color-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  margin-bottom: 1rem;
+}
+.qt-picker-wrap {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+}
+#qt-color-picker {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+}
+.qt-preview-chip {
+  min-width: 112px;
+  height: 64px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: .95rem;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+}
+.qt-inputs {
+  flex: 1;
+  min-width: 220px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: .8rem;
+}
+.qt-field {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  font-size: .82rem;
+  color: var(--txt2);
+}
+.qt-field input[type="text"] {
+  width: 100%;
+  padding: .52rem .75rem;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--txt);
+  font-size: .92rem;
+  outline: none;
+}
+.qt-field input[type="text"]:focus {
+  border-color: var(--accent);
+}
+.qt-field input[type="range"] {
+  width: 100%;
+  accent-color: #38bdf8;
+  margin-top: .35rem;
+}
+.qt-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1.1rem;
+}
+.qt-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem .65rem;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--txt);
+  font-size: .8rem;
+  transition: border-color .15s, transform .15s;
+}
+.qt-swatch:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.qt-swatch span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.qt-color-outputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: .9rem;
+}
+.qt-color-outputs .code {
+  margin: 0;
+}
+
+/* ==========================================================================
    Tipografía unificada: Times New Roman en toda la web
    ========================================================================== */
 html, body, button, input, select, textarea,

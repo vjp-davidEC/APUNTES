@@ -8,7 +8,9 @@
     const SVG = {
       kotlin: `<svg class="ic-svg" viewBox="0 0 24 24"><defs><linearGradient id="kt-g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#7F52FF"/><stop offset="50%" stop-color="#C711E1"/><stop offset="100%" stop-color="#F88909"/></linearGradient></defs><polygon fill="url(#kt-g2)" points="2,2 22,2 12,12 22,22 2,22"/></svg>`,
       android: `<svg class="ic-svg" viewBox="0 0 24 24"><path fill="#3DDC84" d="M17.6 11.48 L19.44 8.3 a0.63 0.63 0 0 0 -1.09 -0.63 l-1.88 3.24 a11.43 11.43 0 0 0 -8.94 0 L5.65 7.67 a0.63 0.63 0 0 0 -1.09 0.63 L6.4 11.48 A10.81 10.81 0 0 0 1 20 h22 A10.81 10.81 0 0 0 17.6 11.48 Z M7 17.25 A1.25 1.25 0 1 1 8.25 16 A1.25 1.25 0 0 1 7 17.25 Z M17 17.25 A1.25 1.25 0 1 1 18.25 16 A1.25 1.25 0 0 1 17 17.25 Z"/></svg>`,
-      compose: `<svg class="ic-svg" viewBox="0 0 24 24"><path fill="#4285F4" d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" opacity="0.24"/><path fill="none" stroke="#4285F4" stroke-width="1.8" d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z"/><path fill="#3DDC84" d="M12 6.2L17 9.1V14.9L12 17.8L7 14.9V9.1L12 6.2Z"/><circle cx="12" cy="12" r="2.3" fill="#073042"/></svg>`
+      compose: `<svg class="ic-svg" viewBox="0 0 24 24"><path fill="#4285F4" d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" opacity="0.24"/><path fill="none" stroke="#4285F4" stroke-width="1.8" d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z"/><path fill="#3DDC84" d="M12 6.2L17 9.1V14.9L12 17.8L7 14.9V9.1L12 6.2Z"/><circle cx="12" cy="12" r="2.3" fill="#073042"/></svg>`,
+      tools: `<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+      copy: `<svg class="ic-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`
     };
 
     /* ---------------- Tema Claro / Oscuro ---------------- */
@@ -58,6 +60,9 @@
       let h = `
         <a class="nav-home ${route.view === "inicio" ? "active" : ""}" href="#/inicio">
           ${SVG.kotlin}<span>Portada e Índice General</span>
+        </a>
+        <a class="nav-home ${route.view === "recursos" ? "active" : ""}" href="#/recursos">
+          ${SVG.tools}<span>Gradle &amp; Colores (Rápido)</span>
         </a>
         <a class="nav-home ${route.view === "todo" ? "active" : ""}" href="#/todo">
           ${SVG.android}<span>Toda la Teoría Continua</span>
@@ -114,6 +119,9 @@
               <div class="hero-actions">
                 <a class="btn primary" href="#/${TEMAS[0].id}/${TEMAS[0].secciones[0].id}">
                   ${SVG.kotlin}<span>Empezar por el Tema 3</span>
+                </a>
+                <a class="btn" href="#/recursos">
+                  ${SVG.tools}<span>Gradle &amp; Selector de Colores</span>
                 </a>
                 <a class="btn and-pill" href="#/todo">
                   ${SVG.android}<span>Leer los 6 Temas Seguidos</span>
@@ -263,10 +271,334 @@
       return out;
     }
 
+    /* ---------------- Vista Recursos Rápidos (Gradle & Colores) ---------------- */
+    const QUICK_SWATCHES = [
+      { name: "AzulPrimario", hex: "#2563EB" },
+      { name: "CianAcento", hex: "#38BDF8" },
+      { name: "VerdeAndroid", hex: "#3DDC84" },
+      { name: "MoradoKotlin", hex: "#7F52FF" },
+      { name: "NaranjaKotlin", hex: "#F88909" },
+      { name: "RojoError", hex: "#EF4444" },
+      { name: "AmarilloAviso", hex: "#FBBF24" },
+      { name: "GrisOscuro", hex: "#0F172A" }
+    ];
+
+    function viewRecursos() {
+      return `
+        <header class="sec-header" data-tech="compose">
+          <nav class="crumbs">
+            <a href="#/inicio">Inicio</a>
+            <span>›</span>
+            <span>Acceso Rápido · Gradle &amp; Colores</span>
+          </nav>
+          <div class="sec-title-row">
+            <h1>Importar Gradle &amp; Selector de Colores</h1>
+            <span class="tech-pill">${SVG.tools}<span>Utilidad Rápida Android Studio</span></span>
+          </div>
+          <div class="sub-toc">
+            <span class="sub-toc-label">Ir directamente a:</span>
+            <a class="sub-chip" href="javascript:void(0)" data-scroll="sec-gradle">Dependencias Gradle ([versions] · [libraries] · [plugins] · dependencies)</a>
+            <a class="sub-chip" href="javascript:void(0)" data-scroll="sec-colores">Selector de Color &amp; htmlcolorcodes.com</a>
+          </div>
+        </header>
+
+        <article class="section-card" id="sec-gradle">
+          <div class="section-body">
+            <div class="qt-head">
+              <div>
+                <h2 style="margin:0 0 .35rem;font-size:1.35rem">1. Importar Dependencias en Android Studio (Gradle)</h2>
+                <p style="margin:0;color:var(--txt2)">Marca lo que necesites en tu proyecto y copia directamente cada bloque en <code>gradle/libs.versions.toml</code> y <code>app/build.gradle.kts</code>. Luego pulsa <strong>Sync Now</strong>.</p>
+              </div>
+            </div>
+
+            <div class="qt-checks">
+              <label class="qt-check-card">
+                <input type="checkbox" id="chk-nav" checked>
+                <div>
+                  <strong>Navigation Compose + Kotlin Serialization</strong>
+                  <small>Rutas tipadas (<code>@Serializable</code>, <code>NavHost</code>, <code>rememberNavController</code>)</small>
+                </div>
+              </label>
+              <label class="qt-check-card">
+                <input type="checkbox" id="chk-icons" checked>
+                <div>
+                  <strong>Material Icons Extended</strong>
+                  <small>Catálogo completo de iconos (<code>Icons.Default.*</code>, <code>Icons.AutoMirrored.*</code>)</small>
+                </div>
+              </label>
+            </div>
+
+            <div class="qt-quick-actions">
+              <button type="button" class="btn primary" id="btn-copy-all-toml">${SVG.copy}<span>Copiar todo para libs.versions.toml</span></button>
+              <button type="button" class="btn and-pill" id="btn-copy-all-gradle">${SVG.copy}<span>Copiar todo para build.gradle.kts</span></button>
+            </div>
+
+            <div class="qt-grid-2">
+              <div class="code" data-lang="toml">
+                <div class="code-head">
+                  <div class="code-title"><span class="code-dots"><i></i><i></i><i></i></span>${SVG.kotlin}<span class="code-file">[versions] · libs.versions.toml</span><span class="code-lang-pill">TOML</span></div>
+                  <button class="copy" type="button">${SVG.copy}<span>Copiar</span></button>
+                </div>
+                <pre><code id="out-versions"></code></pre>
+              </div>
+
+              <div class="code" data-lang="toml">
+                <div class="code-head">
+                  <div class="code-title"><span class="code-dots"><i></i><i></i><i></i></span>${SVG.kotlin}<span class="code-file">[libraries] · libs.versions.toml</span><span class="code-lang-pill">TOML</span></div>
+                  <button class="copy" type="button">${SVG.copy}<span>Copiar</span></button>
+                </div>
+                <pre><code id="out-libraries"></code></pre>
+              </div>
+
+              <div class="code" data-lang="toml">
+                <div class="code-head">
+                  <div class="code-title"><span class="code-dots"><i></i><i></i><i></i></span>${SVG.kotlin}<span class="code-file">[plugins] · libs.versions.toml</span><span class="code-lang-pill">TOML</span></div>
+                  <button class="copy" type="button">${SVG.copy}<span>Copiar</span></button>
+                </div>
+                <pre><code id="out-plugins-toml"></code></pre>
+              </div>
+
+              <div class="code" data-lang="kotlin">
+                <div class="code-head">
+                  <div class="code-title"><span class="code-dots"><i></i><i></i><i></i></span>${SVG.android}<span class="code-file">plugins &amp; dependencies · build.gradle.kts (:app)</span><span class="code-lang-pill">GRADLE KTS</span></div>
+                  <button class="copy" type="button">${SVG.copy}<span>Copiar</span></button>
+                </div>
+                <pre><code id="out-dependencies"></code></pre>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="section-card" id="sec-colores">
+          <div class="section-body">
+            <div class="qt-color-header">
+              <div>
+                <h2 style="margin:0 0 .35rem;font-size:1.35rem">2. Selector y Conversor de Colores para Jetpack Compose</h2>
+                <p style="margin:0;color:var(--txt2)">Elige un color aquí mismo o pega el código <code>#HEX</code> que saques de <strong>HTML Color Codes</strong> para obtener directamente <code>Color(0xFF...)</code> listo para pegar en <code>Color.kt</code>.</p>
+              </div>
+              <a class="btn primary" href="https://htmlcolorcodes.com/es/" target="_blank" rel="noopener noreferrer" title="Abrir selector oficial HTML Color Codes en español">
+                <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                <span>Abrir htmlcolorcodes.com/es/</span>
+              </a>
+            </div>
+
+            <div class="qt-color-panel">
+              <div class="qt-color-controls">
+                <div class="qt-picker-wrap">
+                  <input type="color" id="qt-color-picker" value="#38BDF8" aria-label="Selector de color">
+                  <div class="qt-preview-chip" id="qt-color-preview" style="background:#38BDF8">
+                    <span id="qt-preview-label">#38BDF8</span>
+                  </div>
+                </div>
+
+                <div class="qt-inputs">
+                  <label class="qt-field">
+                    <span>Código HEX (pega aquí el de htmlcolorcodes.com)</span>
+                    <input type="text" id="qt-hex-input" value="#38BDF8" maxlength="9" placeholder="#38BDF8">
+                  </label>
+                  <label class="qt-field">
+                    <span>Nombre para Color.kt</span>
+                    <input type="text" id="qt-name-input" value="AzulAcento" placeholder="MiColor">
+                  </label>
+                  <label class="qt-field">
+                    <span>Opacidad (Alpha: <strong id="qt-alpha-val">100% · FF</strong>)</span>
+                    <input type="range" id="qt-alpha-range" min="0" max="255" value="255">
+                  </label>
+                </div>
+              </div>
+
+              <div class="qt-swatches">
+                ${QUICK_SWATCHES.map((sw) => `<button type="button" class="qt-swatch" data-hex="${sw.hex}" data-name="${sw.name}" title="${sw.name} (${sw.hex})"><span style="background:${sw.hex}"></span><small>${sw.name}</small></button>`).join("")}
+              </div>
+
+              <div class="qt-color-outputs">
+                <div class="code" data-lang="kotlin">
+                  <div class="code-head">
+                    <div class="code-title"><span class="code-dots"><i></i><i></i><i></i></span>${SVG.compose}<span class="code-file">Compose · Color(...)</span><span class="code-lang-pill">KOTLIN</span></div>
+                    <button class="copy" type="button">${SVG.copy}<span>Copiar</span></button>
+                  </div>
+                  <pre><code id="qt-out-compose">Color(0xFF38BDF8)</code></pre>
+                </div>
+
+                <div class="code" data-lang="kotlin">
+                  <div class="code-head">
+                    <div class="code-title"><span class="code-dots"><i></i><i></i><i></i></span>${SVG.kotlin}<span class="code-file">ui/theme/Color.kt</span><span class="code-lang-pill">KOTLIN</span></div>
+                    <button class="copy" type="button">${SVG.copy}<span>Copiar</span></button>
+                  </div>
+                  <pre><code id="qt-out-colorkt">val AzulAcento = Color(0xFF38BDF8)</code></pre>
+                </div>
+
+                <div class="code" data-lang="text">
+                  <div class="code-head">
+                    <div class="code-title"><span class="code-dots"><i></i><i></i><i></i></span>${SVG.android}<span class="code-file">HEX / RGB</span><span class="code-lang-pill">WEB</span></div>
+                    <button class="copy" type="button">${SVG.copy}<span>Copiar</span></button>
+                  </div>
+                  <pre><code id="qt-out-hexrgb">#38BDF8  ·  rgb(56, 189, 248)</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function initRecursos() {
+      const chkNav = $("#chk-nav");
+      const chkIcons = $("#chk-icons");
+      const outVer = $("#out-versions");
+      const outLib = $("#out-libraries");
+      const outPlugToml = $("#out-plugins-toml");
+      const outDeps = $("#out-dependencies");
+      if (!chkNav || !chkIcons) return;
+
+      let fullToml = "";
+      let fullGradle = "";
+
+      function updateGradle() {
+        const useNav = chkNav.checked;
+        const useIcons = chkIcons.checked;
+
+        const verLines = [];
+        const libLines = [];
+        const plugTomlLines = [];
+        const plugAppLines = [];
+        const depLines = [];
+
+        if (useNav) {
+          verLines.push("# Navigation Compose y Serialización");
+          verLines.push('navigationCompose = "2.8.8"');
+          verLines.push('kotlinxSerialization = "1.7.3"');
+
+          libLines.push("# Navigation Compose y Serialización");
+          libLines.push('androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }');
+          libLines.push('kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }');
+
+          plugTomlLines.push("# Plugin para la Serialización de objetos Kotlin");
+          plugTomlLines.push('kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }');
+
+          plugAppLines.push("    // Plugin para Serialización de objetos Kotlin");
+          plugAppLines.push("    alias(libs.plugins.kotlin.serialization)");
+
+          depLines.push("    // Navigation Compose y Serialización");
+          depLines.push("    implementation(libs.androidx.navigation.compose)");
+          depLines.push("    implementation(libs.kotlinx.serialization.json)");
+        }
+
+        if (useIcons) {
+          if (libLines.length) libLines.push("");
+          libLines.push("# Material Icons Extended");
+          libLines.push('androidx-compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }');
+
+          if (depLines.length) depLines.push("");
+          depLines.push("    // Material Icons Extended");
+          depLines.push("    implementation(libs.androidx.compose.material.icons.extended)");
+        }
+
+        outVer.textContent = verLines.length
+          ? "[versions]\n" + verLines.join("\n")
+          : "# No hace falta añadir nada en [versions] para las opciones seleccionadas";
+        outLib.textContent = libLines.length
+          ? "[libraries]\n" + libLines.join("\n")
+          : "# Selecciona al menos una librería arriba";
+        outPlugToml.textContent = plugTomlLines.length
+          ? "[plugins]\n" + plugTomlLines.join("\n")
+          : "# No hace falta añadir plugins en [plugins] para las opciones seleccionadas";
+
+        const gradleBlocks = [];
+        if (plugAppLines.length) gradleBlocks.push("plugins {\n" + plugAppLines.join("\n") + "\n}");
+        if (depLines.length) gradleBlocks.push("dependencies {\n" + depLines.join("\n") + "\n}");
+        outDeps.textContent = gradleBlocks.length
+          ? gradleBlocks.join("\n\n")
+          : "// Selecciona al menos una librería arriba";
+
+        const tomlBlocks = [];
+        if (verLines.length) tomlBlocks.push("[versions]\n" + verLines.join("\n"));
+        if (libLines.length) tomlBlocks.push("[libraries]\n" + libLines.join("\n"));
+        if (plugTomlLines.length) tomlBlocks.push("[plugins]\n" + plugTomlLines.join("\n"));
+        fullToml = tomlBlocks.join("\n\n");
+        fullGradle = gradleBlocks.join("\n\n");
+      }
+
+      chkNav.addEventListener("change", updateGradle);
+      chkIcons.addEventListener("change", updateGradle);
+      updateGradle();
+
+      function copyDirect(text, btn) {
+        if (!text) return;
+        const span = btn.querySelector("span");
+        const prev = span ? span.textContent : "";
+        const done = () => {
+          if (span) span.textContent = "¡Copiado!";
+          setTimeout(() => { if (span) span.textContent = prev; }, 1500);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      $("#btn-copy-all-toml").addEventListener("click", function () { copyDirect(fullToml, this); });
+      $("#btn-copy-all-gradle").addEventListener("click", function () { copyDirect(fullGradle, this); });
+
+      // Selector y conversor de colores
+      const picker = $("#qt-color-picker");
+      const hexIn = $("#qt-hex-input");
+      const nameIn = $("#qt-name-input");
+      const alphaRange = $("#qt-alpha-range");
+      const alphaVal = $("#qt-alpha-val");
+      const preview = $("#qt-color-preview");
+      const previewLabel = $("#qt-preview-label");
+      const outCompose = $("#qt-out-compose");
+      const outColorKt = $("#qt-out-colorkt");
+      const outHexRgb = $("#qt-out-hexrgb");
+
+      function updateColor(hexRaw) {
+        let h = String(hexRaw || picker.value).trim().replace(/^#/, "").replace(/^0x/i, "");
+        if (h.length === 8) h = h.slice(2);
+        if (!/^[0-9a-fA-F]{6}$/.test(h)) return;
+        h = h.toUpperCase();
+        const alphaInt = parseInt(alphaRange.value, 10);
+        const alphaHex = alphaInt.toString(16).padStart(2, "0").toUpperCase();
+        const alphaPct = Math.round((alphaInt / 255) * 100);
+        const r = parseInt(h.slice(0, 2), 16);
+        const g = parseInt(h.slice(2, 4), 16);
+        const b = parseInt(h.slice(4, 6), 16);
+        const varName = (nameIn.value.trim().replace(/[^A-Za-z0-9_]/g, "") || "MiColor");
+        const composeExpr = `Color(0x${alphaHex}${h})`;
+
+        picker.value = "#" + h;
+        if (document.activeElement !== hexIn) hexIn.value = "#" + h;
+        alphaVal.textContent = `${alphaPct}% · ${alphaHex}`;
+        preview.style.background = `rgba(${r}, ${g}, ${b}, ${(alphaInt / 255).toFixed(2)})`;
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b);
+        previewLabel.style.color = (alphaPct < 45 || lum > 155) ? "#0f172a" : "#ffffff";
+        previewLabel.textContent = `#${h}`;
+
+        outCompose.textContent = composeExpr;
+        outColorKt.textContent = `val ${varName} = ${composeExpr}`;
+        outHexRgb.textContent = `#${h}  ·  rgb(${r}, ${g}, ${b})`;
+      }
+
+      picker.addEventListener("input", () => updateColor(picker.value));
+      hexIn.addEventListener("input", () => updateColor(hexIn.value));
+      nameIn.addEventListener("input", () => updateColor(picker.value));
+      alphaRange.addEventListener("input", () => updateColor(picker.value));
+      $$(".qt-swatch").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          nameIn.value = btn.dataset.name;
+          alphaRange.value = 255;
+          updateColor(btn.dataset.hex);
+        });
+      });
+      updateColor("#38BDF8");
+    }
+
     /* ---------------- Router ---------------- */
     function parseRoute() {
       const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
       if (!parts.length || parts[0] === "inicio") return { view: "inicio" };
+      if (parts[0] === "recursos") return { view: "recursos" };
       if (parts[0] === "todo") return { view: "todo" };
       return { view: "seccion", tema: parts[0], sec: parts[1] };
     }
@@ -277,6 +609,8 @@
       let html = "";
       if (route.view === "todo") {
         html = viewTodo();
+      } else if (route.view === "recursos") {
+        html = viewRecursos();
       } else if (route.view === "seccion") {
         const tema = TEMAS.find((t) => t.id === route.tema) || TEMAS[0];
         const sec = tema.secciones.find((s) => s.id === route.sec) || tema.secciones[0];
@@ -288,6 +622,7 @@
       }
       renderSidebar(route);
       main.innerHTML = html;
+      if (route.view === "recursos") initRecursos();
       window.scrollTo(0, 0);
       $("#sidebar").classList.remove("open");
       $("#overlay").classList.remove("show");
