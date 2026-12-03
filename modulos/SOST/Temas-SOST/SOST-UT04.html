@@ -1,163 +1,16 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
   <title>UT4: Economía verde y circular</title>
-  <style>
-    @page {
-      size: A4;
-      margin: 1.8cm 1.5cm 2cm 1.5cm;
-      @bottom-right {
-        content: counter(page);
-        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-        font-size: 9pt;
-        color: #64748b;
-      }
-      @bottom-left {
-        content: "UT4: Economía verde y circular";
-        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-        font-size: 9pt;
-        color: #64748b;
-      }
-    }
-
-    body {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-size: 10pt;
-      line-height: 1.5;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    h1.doc-title {
-      font-size: 17pt;
-      font-weight: 700;
-      color: #0f172a;
-      text-align: center;
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    p.doc-subtitle {
-      text-align: center;
-      font-size: 10.5pt;
-      color: #15803d;
-      font-weight: 600;
-      margin-top: 0;
-      margin-bottom: 25px;
-      border-bottom: 2px solid #16a34a;
-      padding-bottom: 10px;
-    }
-
-    .pdf-section {
-      background-color: #0f172a;
-      color: #ffffff;
-      padding: 8px 14px;
-      font-size: 11.5pt;
-      font-weight: 700;
-      border-radius: 4px;
-      margin-top: 25px;
-      margin-bottom: 15px;
-      page-break-after: avoid;
-    }
-
-    .page-break {
-      page-break-before: always;
-    }
-
-    h2 {
-      font-size: 11.5pt;
-      color: #15803d;
-      border-bottom: 1.5px solid #e2e8f0;
-      padding-bottom: 4px;
-      margin-top: 18px;
-      margin-bottom: 10px;
-      page-break-after: avoid;
-    }
-
-    h3 {
-      font-size: 10pt;
-      color: #334155;
-      margin-top: 12px;
-      margin-bottom: 6px;
-      page-break-after: avoid;
-    }
-
-    p {
-      margin: 0 0 8px 0;
-      text-align: justify;
-    }
-
-    ul, ol {
-      margin: 0 0 10px 0;
-      padding-left: 20px;
-    }
-
-    li {
-      margin-bottom: 4px;
-    }
-
-    .diagram-box {
-      background-color: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-left: 4px solid #16a34a;
-      padding: 10px 14px;
-      margin: 10px 0;
-      font-size: 9pt;
-      border-radius: 2px;
-      page-break-inside: avoid;
-    }
-
-    .diagram-title {
-      font-weight: bold;
-      color: #0f172a;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      font-size: 8.5pt;
-      letter-spacing: 0.5px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0;
-      font-size: 8.5pt;
-      page-break-inside: avoid;
-    }
-
-    th, td {
-      border: 1px solid #cbd5e1;
-      padding: 6px 8px;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    th {
-      background-color: #f1f5f9;
-      color: #0f172a;
-      font-weight: 700;
-    }
-
-    tr:nth-child(even) td {
-      background-color: #f8fafc;
-    }
-
-    .math-formula {
-      text-align: center;
-      background-color: #f8fafc;
-      border: 1px dashed #94a3b8;
-      padding: 8px;
-      margin: 10px 0;
-      font-weight: bold;
-      color: #0f172a;
-      border-radius: 4px;
-      page-break-inside: avoid;
-    }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='1'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0%25'%20stop-color='%232563eb'/%3E%3Cstop%20offset='52%25'%20stop-color='%233b82f6'/%3E%3Cstop%20offset='100%25'%20stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%230f172a'%20stroke='url%28%23g%29'%20stroke-width='1.8'/%3E%3Cg%20transform=%22translate%286,6%29%20scale%280.833%29%22%20fill=%22none%22%20stroke=%22%233DDC84%22%20stroke-width=%222.2%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M11%2020A7%207%200%200%201%209.8%206.1C15.5%205%2017%204.48%2019%202c1%202%202%204.18%202%208%200%205.5-4.78%2010-10%2010Z%22/%3E%3Cpath%20d=%22M2%2021c0-3%201.85-5.36%205.08-6C9.5%2014.52%2012%2013%2013%2012%22/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../css/teoria-kotlin.css">
+  <link rel="stylesheet" href="../../../css/tema-spa-ext.css">
 </head>
 <body>
+  <template id="doc-source">
 
   <h1 class="doc-title">UT4: Economía verde y circular</h1>
   <p class="doc-subtitle">Sostenibilidad aplicada al sistema productivo: Modelos económicos, las 7R, nuevos negocios, ACV y ecodiseño</p>
@@ -166,8 +19,9 @@
   <div class="pdf-section">1. El modelo de producción y consumo actual: la economía lineal</div>
   <p>La <strong>economía lineal</strong> es un sistema cuyo proceso de producción y consumo sigue un flujo unidireccional consistente en extraer recursos, fabricar productos, consumirlos y desechar los residuos cuando ya no se utilizan.</p>
 
-  <div class="math-formula">
-    Extracción &rarr; Producción &rarr; Distribución y consumo &rarr; Desecho
+  <div class="diagram-box">
+    <div class="diagram-title">Flujo de la economía lineal</div>
+    <p><strong>Extracción &rarr; Producción &rarr; Distribución y consumo &rarr; Desecho</strong></p>
   </div>
 
   <ul>
@@ -392,8 +246,9 @@
   </table>
 
   <h2>6.3. Fases metodológicas del ACV</h2>
-  <div class="math-formula">
-    Fase 1: Definición de objetivos y alcance &rarr; Fase 2: Análisis del inventario &rarr; Fase 3: Evaluación del impacto &rarr; Fase 4: Interpretación de resultados
+  <div class="diagram-box">
+    <div class="diagram-title">Secuencia de fases del ACV</div>
+    <p><strong>Fase 1: Definición de objetivos y alcance &rarr; Fase 2: Análisis del inventario &rarr; Fase 3: Evaluación del impacto &rarr; Fase 4: Interpretación de resultados</strong></p>
   </div>
 
   <!-- SECCIÓN 7 -->
@@ -419,5 +274,8 @@
     <li><strong>Fase posterior al uso:</strong> Facilitar la reutilización, recuperación y reciclaje del producto y sus materiales una vez finalizada su vida útil.</li>
   </ul>
 
+  </template>
+  <script src="../../../script/SOST/SOST-UT04.js"></script>
+  <script src="../../../script/tema-spa.js"></script>
 </body>
 </html>
