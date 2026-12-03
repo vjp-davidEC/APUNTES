@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>UT4: Economía verde y circular</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1.8cm 1.5cm 2cm 1.5cm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 9pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "UT4: Economía verde y circular";
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 9pt;
+        color: #64748b;
+      }
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.5;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1.doc-title {
+      font-size: 17pt;
+      font-weight: 700;
+      color: #0f172a;
+      text-align: center;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    p.doc-subtitle {
+      text-align: center;
+      font-size: 10.5pt;
+      color: #15803d;
+      font-weight: 600;
+      margin-top: 0;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #16a34a;
+      padding-bottom: 10px;
+    }
+
+    .pdf-section {
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 8px 14px;
+      font-size: 11.5pt;
+      font-weight: 700;
+      border-radius: 4px;
+      margin-top: 25px;
+      margin-bottom: 15px;
+      page-break-after: avoid;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    h2 {
+      font-size: 11.5pt;
+      color: #15803d;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-top: 18px;
+      margin-bottom: 10px;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 10pt;
+      color: #334155;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 0 0 10px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    .diagram-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #16a34a;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 9pt;
+      border-radius: 2px;
+      page-break-inside: avoid;
+    }
+
+    .diagram-title {
+      font-weight: bold;
+      color: #0f172a;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      font-size: 8.5pt;
+      letter-spacing: 0.5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 8.5pt;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    .math-formula {
+      text-align: center;
+      background-color: #f8fafc;
+      border: 1px dashed #94a3b8;
+      padding: 8px;
+      margin: 10px 0;
+      font-weight: bold;
+      color: #0f172a;
+      border-radius: 4px;
+      page-break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="doc-title">UT4: Economía verde y circular</h1>
+  <p class="doc-subtitle">Sostenibilidad aplicada al sistema productivo: Modelos económicos, las 7R, nuevos negocios, ACV y ecodiseño</p>
+
+  <!-- SECCIÓN 1 -->
+  <div class="pdf-section">1. El modelo de producción y consumo actual: la economía lineal</div>
+  <p>La <strong>economía lineal</strong> es un sistema cuyo proceso de producción y consumo sigue un flujo unidireccional consistente en extraer recursos, fabricar productos, consumirlos y desechar los residuos cuando ya no se utilizan.</p>
+
+  <div class="math-formula">
+    Extracción &rarr; Producción &rarr; Distribución y consumo &rarr; Desecho
+  </div>
+
+  <ul>
+    <li><strong>Extracción:</strong> Se extraen los recursos naturales necesarios para la fabricación (minerales, metales, madera, etc.).</li>
+    <li><strong>Producción:</strong> Los recursos naturales extraídos se utilizan para fabricar productos.</li>
+    <li><strong>Distribución y consumo:</strong> Los productos se distribuyen y se ponen a disposición de los consumidores.</li>
+    <li><strong>Desecho:</strong> Cuando el producto llega al final de su vida útil, es desechado.</li>
+  </ul>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Metas ODS 12: Producción y consumo responsables</div>
+    <ol>
+      <li>Aplicar el marco de programas sobre consumo y producción sostenibles, teniendo en cuenta las capacidades de cada país.</li>
+      <li>Lograr un uso eficiente de los recursos naturales.</li>
+      <li>Reducir a la mitad el desperdicio mundial de alimentos.</li>
+      <li>Gestionar racionalmente los desechos y productos químicos.</li>
+      <li>Reducir la generación de residuos mediante actividades de prevención, reducción, reciclado y reutilización.</li>
+      <li>Animar a las empresas a que adopten medidas sostenibles.</li>
+      <li>Promover que las Administraciones públicas realicen compras sostenibles.</li>
+      <li>Asegurar la educación para el desarrollo sostenible en el mundo.</li>
+      <li>Ayudar a los países en desarrollo a fortalecer su capacidad científica y tecnológica para la sostenibilidad.</li>
+      <li>Lograr un turismo sostenible que cree puestos de trabajo y promueva la cultura y productos locales.</li>
+      <li>Regular y reducir los subsidios a combustibles fósiles.</li>
+    </ol>
+  </div>
+
+  <!-- SECCIÓN 2 -->
+  <div class="page-break"></div>
+  <div class="pdf-section">2. Economía verde</div>
+  <p>El Programa de la ONU para el Medio Ambiente (PNUMA) define la <strong>economía verde</strong> como <em>«aquella que mejora el bienestar humano y la equidad social a la vez que reduce los riesgos ambientales y la escasez ecológica»</em>. Busca equilibrar el <strong>beneficio económico</strong>, el <strong>beneficio social</strong> y el <strong>beneficio medioambiental</strong>.</p>
+
+  <h2>Principios de la economía verde</h2>
+  <ul>
+    <li><strong>Principio de bienestar:</strong> Se centra en las personas, permitiendo crear y disfrutar de la prosperidad. No se mide solo con el PIB, sino también por la calidad de vida (salud, seguridad, educación, calidad medioambiental). Prioriza el acceso a infraestructuras y ofrece empleos verdes decentes.</li>
+    <li><strong>Principio de justicia:</strong> Promueve la equidad dentro y entre generaciones. Es inclusiva, no discriminatoria, apoya el empoderamiento femenino, erradica la pobreza, defiende los derechos humanos y laborales, empodera a pymes y empresas sociales, y protege a los grupos vulnerables.</li>
+    <li><strong>Principio de los límites del planeta:</strong> Respeta los umbrales de habitabilidad de la Tierra (cambio climático, agua, deforestación, biodiversidad). Protege, restaura e invierte en la naturaleza minimizando el impacto negativo.</li>
+    <li><strong>Principio de eficiencia y suficiencia:</strong> Baja en carbono, conserva recursos, diversa y circular. Limita el consumo excesivo, establece subsidios para actividades respetuosas y aplica el principio de «quien contamina, paga».</li>
+    <li><strong>Principio de buena gobernanza:</strong> Guiada por instituciones integradas, responsables y resilientes, basadas en evidencia científica y económica. Exige transparencia, diálogo social, rendición de cuentas, participación pública y ausencia de conflictos de intereses.</li>
+  </ul>
+
+  <!-- SECCIÓN 3 -->
+  <div class="page-break"></div>
+  <div class="pdf-section">3. Economía circular y las 7R</div>
+  <p>La <strong>economía circular</strong> es un sistema económico donde el valor de los productos, materiales y recursos dura el mayor tiempo posible, potenciando su uso eficiente en la producción y el consumo, reduciendo al mínimo los residuos y la liberación de sustancias peligrosas en todas las fases del ciclo de vida (<em>Materias primas &rarr; Diseño sostenible &rarr; Producción &rarr; Distribución &rarr; Consumo/Reutilización/Reparación &rarr; Recogida &rarr; Gestión de residuos</em>).</p>
+
+  <h2>3.1. Principios de la economía circular</h2>
+  <ul>
+    <li><strong>Eliminación de los residuos y la contaminación:</strong> Diseñar los materiales para que vuelvan a entrar en la economía al final de su uso (compartiendo, reutilizando, reparando, reacondicionando, remanufacturando o reciclando) hasta eliminar el concepto de residuo.</li>
+    <li><strong>Circulación de los productos y materiales:</strong> Mantener los bienes en uso como productos, componentes o materias primas para que conserven su valor. El reciclaje es el último recurso, pero vital para evitar que terminen como residuos. Es esencial diseñar pensando en la circulación futura (evitando, por ejemplo, mezclas textiles difíciles de separar).</li>
+    <li><strong>Regeneración de la naturaleza:</strong> En lugar de sobreexplotar recursos y degradar el entorno, se permite la regeneración natural para afrontar el cambio climático, la escasez de recursos y la pérdida de biodiversidad.</li>
+  </ul>
+
+  <h2>3.2. Las 7R de la economía circular</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 15%;">Regla (R)</th>
+        <th style="width: 45%;">Definición</th>
+        <th style="width: 40%;">Ejemplo práctico</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Rediseñar</strong></td>
+        <td>Fabricar productos aplicando ecodiseño y criterios ambientales en su ciclo de vida, procesos, materiales y envases.</td>
+        <td>Diseñar productos desmontables para sustituir piezas o usar envases biodegradables/reciclables.</td>
+      </tr>
+      <tr>
+        <td><strong>Reducir</strong></td>
+        <td>Disminuir la cantidad de productos y materiales que consumimos y los residuos generados, ahorrando agua y energía.</td>
+        <td>Usar movilidad compartida en lugar de tener varios coches; promover la venta a granel sin envases.</td>
+      </tr>
+      <tr>
+        <td><strong>Reutilizar</strong></td>
+        <td>Volver a utilizar bienes para el mismo fin u otro diferente, alargando su vida útil y combatiendo la obsolescencia programada.</td>
+        <td>Ceder un móvil antiguo a un familiar que no necesite apps avanzadas; reutilizar bolsas de tela o botes de cristal.</td>
+      </tr>
+      <tr>
+        <td><strong>Reparar</strong></td>
+        <td>Realizar los cambios necesarios en un objeto estropeado para que vuelva a funcionar antes de tirarlo y comprar uno nuevo.</td>
+        <td>Cambiar únicamente la pieza averiada de una máquina para consumir menos materiales y generar menos residuos.</td>
+      </tr>
+      <tr>
+        <td><strong>Renovar</strong></td>
+        <td>Actualizar objetos antiguos o usados para que puedan volver a cumplir la función para la que fueron creados.</td>
+        <td>Sustituir la tarjeta gráfica, el microprocesador o el disco duro de un ordenador sin cambiar todo el equipo.</td>
+      </tr>
+      <tr>
+        <td><strong>Recuperar</strong></td>
+        <td>Extraer piezas de productos que ya no sirven para incorporarlas a un nuevo proceso productivo.</td>
+        <td>Una empresa de muebles que recoge muebles antiguos de clientes para desmontarlos y fabricar nuevos con sus partes.</td>
+      </tr>
+      <tr>
+        <td><strong>Reciclar</strong></td>
+        <td>Transformar desechos (plásticos, cartón, vidrio, etc.) en materias primas para fabricar otros productos.</td>
+        <td>Fabricar nuevos envases de plástico a partir de plástico reciclado.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECCIÓN 4 -->
+  <div class="page-break"></div>
+  <div class="pdf-section">4. Nuevos modelos de negocio y estrategias circulares</div>
+
+  <h2>4.1. Aumento de la vida útil de los productos</h2>
+  <p>Negocios destinados a alargar el ciclo de vida mediante reparación, actualización, remanufactura y nuevas comercializaciones:</p>
+  <ul>
+    <li><strong>Talleres de reparación:</strong> De dispositivos electrónicos o electrodomésticos.</li>
+    <li><strong>Empresas de <em>refurbishing</em>:</strong> Compran productos usados y los renuevan/reacondicionan para revenderlos (muy común en teléfonos móviles).</li>
+    <li><strong>Comercio de segunda mano:</strong> Venta directa de productos usados.</li>
+    <li><strong>ALARGASCENCIA:</strong> Iniciativa de <em>Amigos de la Tierra</em> con un directorio de establecimientos para reparar, alquilar, intercambiar y vender productos de segunda mano.</li>
+  </ul>
+
+  <h2>4.2. Economía colaborativa (P2P)</h2>
+  <p>Modelo basado en el intercambio de bienes y servicios entre individuos (<em>peer to peer</em>), facilitado por plataformas digitales, logrando un uso más eficiente de los recursos y reduciendo la fabricación de nuevos productos.</p>
+  <ul>
+    <li><strong>Ejemplos:</strong> Transporte compartido (<strong>BlaBlaCar</strong>) e intercambio/reventa de ropa y objetos (<strong>Wallapop</strong>, <strong>Vinted</strong>).</li>
+  </ul>
+
+  <h2>4.3. Servitización</h2>
+  <p>Modelo en el que los consumidores pagan por un servicio de uso en lugar de comprar el producto. La empresa conserva la propiedad y asume el mantenimiento, reparación y sustitución. Al finalizar el uso, el bien se reutiliza con otros clientes o se recicla.</p>
+  <ul>
+    <li><strong>Ejemplos:</strong> Alquiler de electrodomésticos, ordenadores, impresoras o iluminación. En España destaca <strong>ECODICTA</strong> (Madrid), servicio de alquiler de ropa de moda sostenible y circular.</li>
+  </ul>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Suministro de materiales reciclables, biodegradables y reciclados</div>
+    <p>Las empresas demandan cada vez más materiales renovables, reciclables o biodegradables para lograr sistemas de producción circulares:</p>
+    <ul>
+      <li><strong>ECOVATIVE (EE. UU.):</strong> Fabrica embalajes biodegradables a partir de hongos y desechos vegetales para sustituir al plástico.</li>
+      <li><strong>SORBOS (Cataluña):</strong> Creadores de las primeras pajitas comestibles y biodegradables del mundo.</li>
+      <li><strong>ECOALF (España):</strong> Moda sostenible fabricada con plásticos del océano, neumáticos reciclados y posos de café.</li>
+    </ul>
+  </div>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Upcycling o suprarreciclaje</div>
+    <p>El <strong>suprarreciclaje</strong> (o reciclaje creativo) transforma objetos o materiales desechados en productos de igual o mayor valor sin pasar por un proceso de descomposición, evitando degradar la calidad del material (a diferencia del reciclaje convencional).</p>
+    <p><strong>Ejemplos en España:</strong> Marcas de moda como <strong>Tania Marcial</strong>, <strong>Enneges</strong> o <strong>Saint Paradis</strong> (Claudia Abadía), que crean prendas a partir de excedentes textiles y materiales en desuso.</p>
+  </div>
+
+  <!-- SECCIÓN 5 -->
+  <div class="page-break"></div>
+  <div class="pdf-section">5. Beneficios de la economía verde y circular</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Dimensión</th>
+        <th style="width: 78%;">Beneficios clave</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Beneficios ambientales</strong></td>
+        <td>
+          &bull; <strong>Conservación de recursos naturales:</strong> Mejor aprovechamiento de agua, energía y materiales evitando su agotamiento.<br>
+          &bull; <strong>Minimización de residuos:</strong> Reducción directa de la generación de desechos.<br>
+          &bull; <strong>Disminución de la contaminación:</strong> Menor impacto sobre el suelo, agua y aire.<br>
+          &bull; <strong>Conservación de la biodiversidad:</strong> Protección de ecosistemas al reducir explotación y contaminación.<br>
+          &bull; <strong>Mitigación del cambio climático:</strong> Reducción de emisiones de gases de efecto invernadero mediante prácticas sostenibles y renovables.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Beneficios económicos</strong></td>
+        <td>
+          &bull; <strong>Generación de empleo:</strong> Nuevos puestos en gestión de residuos, renovables, ecodiseño y producción sostenible.<br>
+          &bull; <strong>Innovación y competitividad:</strong> Impulso a tecnologías y prácticas sostenibles que hacen más competitivas a las empresas.<br>
+          &bull; <strong>Eficiencia y ahorro económico:</strong> Optimización de recursos que reduce costes tanto a empresas como a consumidores.<br>
+          &bull; <strong>Nuevos modelos de negocio:</strong> Oportunidades en recuperación, reciclaje, alquiler y reparación.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Beneficios sociales</strong></td>
+        <td>
+          &bull; <strong>Erradicación de la pobreza y desigualdades:</strong> Inclusión de colectivos marginados, mayor disponibilidad de recursos y salarios dignos.<br>
+          &bull; <strong>Salud y calidad de vida:</strong> Menos contaminación, mejor acceso a agua y electricidad, y estilos de vida más saludables.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECCIÓN 6 -->
+  <div class="pdf-section">6. Análisis del Ciclo de Vida (ACV)</div>
+  <p>El <strong>Análisis del Ciclo de Vida (ACV)</strong> es una metodología que analiza y evalúa los impactos ambientales asociados a un proceso, producto o servicio durante todas sus etapas para implementar estrategias de reducción.</p>
+
+  <h2>6.1. Etapas del ciclo de vida</h2>
+  <ol>
+    <li><strong>Obtención de materias primas:</strong> Extracción y adquisición de materias primas, incluyendo el transporte previo a la producción.</li>
+    <li><strong>Producción:</strong> Actividades necesarias para transformar materias primas y energías en el producto final.</li>
+    <li><strong>Distribución:</strong> Comercialización, logística y transporte del producto final al cliente.</li>
+    <li><strong>Uso y mantenimiento:</strong> Utilización, reparación, reutilización y mantenimiento del producto durante su vida útil.</li>
+    <li><strong>Final de vida útil:</strong> Cuando ya no sirve, el usuario se desprende de él y acaba reciclándose o en vertederos/incineradoras.</li>
+  </ol>
+
+  <h2>6.2. Tipos de análisis ACV</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 30%;">Tipo de análisis</th>
+        <th style="width: 70%;">Alcance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>De puerta a puerta</strong><br><em>(Gate to gate)</em></td>
+        <td>Solo analiza lo que ocurre dentro de la fábrica, desde que llegan las materias primas hasta el fin de la fabricación. Es un análisis insuficiente.</td>
+      </tr>
+      <tr>
+        <td><strong>De la cuna a la puerta</strong><br><em>(Cradle to gate)</em></td>
+        <td>Abarca desde la fase de extracción de materiales hasta el final del proceso productivo.</td>
+      </tr>
+      <tr>
+        <td><strong>De la cuna a la tumba</strong><br><em>(Cradle to grave)</em></td>
+        <td>Contempla el ciclo completo, desde la extracción de materias primas hasta el final de la vida útil (pudiendo incluir la gestión de residuos).</td>
+      </tr>
+      <tr>
+        <td><strong>De la cuna a la cuna</strong><br><em>(Cradle to cradle)</em></td>
+        <td>Basado en la economía circular: desde la extracción hasta que, al final de su vida útil, los productos y materiales se recuperan o reciclan y vuelven al proceso productivo.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6.3. Fases metodológicas del ACV</h2>
+  <div class="math-formula">
+    Fase 1: Definición de objetivos y alcance &rarr; Fase 2: Análisis del inventario &rarr; Fase 3: Evaluación del impacto &rarr; Fase 4: Interpretación de resultados
+  </div>
+
+  <!-- SECCIÓN 7 -->
+  <div class="page-break"></div>
+  <div class="pdf-section">7. Ecodiseño (Norma ISO 14006)</div>
+  <p>La norma <strong>ISO 14006</strong> define el <strong>ecodiseño</strong> (o diseño verde) como un enfoque que integra aspectos ambientales en el diseño y desarrollo del producto para reducir sus impactos adversos a lo largo de todo su ciclo de vida.</p>
+
+  <h2>7.1. Principios del ecodiseño</h2>
+  <ul>
+    <li>Diseño orientado al ciclo de vida y a la economía circular.</li>
+    <li>Eficiencia en el uso de recursos y empleo de energías renovables.</li>
+    <li>Durabilidad del producto.</li>
+    <li>Diseño modular y desmontable.</li>
+    <li>Utilización de un solo material y de materiales biodegradables.</li>
+  </ul>
+
+  <h2>7.2. Aplicación del ecodiseño por fases</h2>
+  <ul>
+    <li><strong>Fase de obtención de materias primas:</strong> Analizar toxicidad, durabilidad, biodegradabilidad y reparabilidad de materiales; usar procesos eficientes, no contaminantes y con condiciones laborales dignas; reducir la distancia de transporte para bajar emisiones de GEI.</li>
+    <li><strong>Fase de producción:</strong> Uso eficiente de materias primas y reducción de residuos; eficiencia energética e hídrica; uso de energías renovables; buenas condiciones laborales; estrategias para reutilizar desechos productivos e innovación tecnológica sostenible.</li>
+    <li><strong>Fase de comercialización y distribución:</strong> Diseñar optimizando espacio y peso para reducir el consumo energético en transporte; minimizar embalajes y usar materiales reciclables; maximizar la eficiencia logística; aplicar marketing ecológico.</li>
+    <li><strong>Fase de uso y consumo:</strong> Cumplir requisitos de calidad, seguridad, durabilidad y salud; minimizar el consumo de agua y energía durante el uso; facilitar la reparación, mantenimiento y actualización.</li>
+    <li><strong>Fase posterior al uso:</strong> Facilitar la reutilización, recuperación y reciclaje del producto y sus materiales una vez finalizada su vida útil.</li>
+  </ul>
+
+</body>
+</html>
