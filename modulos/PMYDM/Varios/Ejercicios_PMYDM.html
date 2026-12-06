@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ejercicios Seleccionados — Android & Jetpack Compose (Temas 03-07)</title>
+  <title>Ejercicios Resueltos — Android & Jetpack Compose (Temas 03-08)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='1'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0%25'%20stop-color='%232563eb'/%3E%3Cstop%20offset='52%25'%20stop-color='%233b82f6'/%3E%3Cstop%20offset='100%25'%20stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%230f172a'%20stroke='url%28%23g%29'%20stroke-width='1.8'/%3E%3Cg%20transform=%22translate%286,6%29%20scale%280.833%29%22%3E%3Cpath%20fill=%22%233DDC84%22%20d=%22M17.6%2011.48%20L19.44%208.3%20a0.63%200.63%200%200%200%20-1.09%20-0.63%20l-1.88%203.24%20a11.43%2011.43%200%200%200%20-8.94%200%20L5.65%207.67%20a0.63%200.63%200%200%200%20-1.09%200.63%20L6.4%2011.48%20A10.81%2010.81%200%200%200%201%2020%20h22%20A10.81%2010.81%200%200%200%2017.6%2011.48%20Z%20M7%2017.25%20A1.25%201.25%200%201%201%208.25%2016%20A1.25%201.25%200%200%201%207%2017.25%20Z%20M17%2017.25%20A1.25%201.25%200%201%201%2018.25%2016%20A1.25%201.25%200%200%201%2017%2017.25%20Z%22/%3E%3C/g%3E%3C/svg%3E">
 
   <!-- Google Fonts: Inter y JetBrains Mono -->
@@ -47,7 +47,7 @@
         <svg class="w-6 h-6 text-android" viewBox="0 0 24 24" fill="currentColor">
           <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.08 10.94 2.5 13.3 2.5 16h19c0-2.7-1.58-5.06-3.9-6.52zM8.5 13.75a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
         </svg>
-        <span class="font-bold text-sm tracking-tight text-slate-900 dark:text-white">PMYDM · Temas 03–07</span>
+        <span class="font-bold text-sm tracking-tight text-slate-900 dark:text-white">PMYDM · Temas 03–08</span>
       </div>
     </div>
     <div class="flex items-center gap-2">
@@ -105,7 +105,7 @@
           </div>
           <div class="truncate">
             <div class="text-sm font-bold text-slate-900 dark:text-white leading-tight truncate">Android Studio Docs</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">45 archivos · Temas 03–07</div>
+            <div id="sidebar-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">40 proyectos · 158 archivos</div>
           </div>
         </a>
         <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-ideCard" aria-label="Cerrar índice">
@@ -117,15 +117,21 @@
       </div>
 
       <!-- Leyenda rápida -->
-      <div class="px-4 py-2.5 border-b border-slate-200 dark:border-ideBorder bg-slate-50/70 dark:bg-ideBg/50 flex items-center justify-between text-[11px] font-medium">
-        <span class="flex items-center gap-1.5 text-emerald-600 dark:text-android">
-          <span class="w-2 h-2 rounded-full bg-android"></span>MainActivity
+      <div class="px-4 py-2.5 border-b border-slate-200 dark:border-ideBorder bg-slate-50/70 dark:bg-ideBg/50 flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-medium">
+        <span class="flex items-center gap-1 text-emerald-600 dark:text-android">
+          <span class="w-2 h-2 rounded-full bg-android"></span>Main
         </span>
-        <span class="flex items-center gap-1.5 text-violet-600 dark:text-kotlin">
+        <span class="flex items-center gap-1 text-blue-600 dark:text-blue-300">
+          <span class="w-2 h-2 rounded-full bg-compose"></span>Nav/UI
+        </span>
+        <span class="flex items-center gap-1 text-amber-600 dark:text-amberData">
+          <span class="w-2 h-2 rounded-full bg-amberData"></span>Clases
+        </span>
+        <span class="flex items-center gap-1 text-violet-600 dark:text-kotlin">
           <span class="w-2 h-2 rounded-full bg-kotlin"></span>Color.kt
         </span>
-        <span class="flex items-center gap-1.5 text-amber-600 dark:text-amberData">
-          <span class="w-2 h-2 rounded-full bg-amberData"></span>data class
+        <span class="flex items-center gap-1 text-cyan-600 dark:text-cyan-400">
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>XML
         </span>
       </div>
 
@@ -192,10 +198,10 @@
                   </span>
                 </div>
                 <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-lightText dark:text-ideText">
-                  Ejercicios Seleccionados — <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7F52FF] via-[#C711E1] to-[#F88909]">Kotlin</span> & <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#3DDC84] to-[#4285F4]">Android</span>
+                  Ejercicios Resueltos — <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7F52FF] via-[#C711E1] to-[#F88909]">Kotlin</span> & <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#3DDC84] to-[#4285F4]">Android</span>
                 </h1>
                 <p class="mt-1.5 text-sm sm:text-base font-medium text-lightMuted dark:text-ideMuted">
-                  Temas 03, 04, 05, 06 y 07 (PMYDM)
+                  Temas 03, 04, 05, 06, 07 y 08 (PMYDM) · Todos los proyectos <code>.kt</code> y <code>strings.xml</code>
                 </p>
               </div>
             </div>
@@ -212,7 +218,7 @@
             </div>
           </div>
 
-          <!-- Nota explicativa fiel al PDF -->
+          <!-- Nota explicativa -->
           <div class="mt-6 p-4 rounded-xl bg-white/80 dark:bg-ideCard/80 border border-slate-200 dark:border-ideBorder flex items-start gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             <svg class="w-5 h-5 text-compose shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
@@ -220,12 +226,12 @@
               <line x1="12" y1="8" x2="12.01" y2="8"></line>
             </svg>
             <p>
-              Incluye únicamente <strong class="text-slate-900 dark:text-white font-semibold">MainActivity</strong>, <strong class="text-slate-900 dark:text-white font-semibold">Color.kt</strong> cuando contiene colores añadidos y archivos que declaran <strong class="text-slate-900 dark:text-white font-semibold">class</strong> o <strong class="text-slate-900 dark:text-white font-semibold">data class</strong>. Se excluyen <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-ideBg">ExampleInstrumentedTest.kt</code>, <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-ideBg">ExampleUnitTest.kt</code> y los <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-ideBg">Color.kt</code> estándar.
+              Incluye todos los archivos <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-ideBg">.kt</code> de cada proyecto (<strong class="text-slate-900 dark:text-white font-semibold">MainActivity</strong>, pantallas, navegación <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-ideBg">NavGraph/Routes</code>, modelos/clases y únicamente <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-ideBg">Color.kt</code> de la carpeta de temas) junto con el <strong class="text-slate-900 dark:text-white font-semibold">strings.xml</strong> de todos los ejercicios resueltos de los Temas 03 al 08, con todos los <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-ideBg">import</code> completos.
             </p>
           </div>
 
           <!-- Tarjetas de estadísticas -->
-          <div id="stats-grid" class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div id="stats-grid" class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <!-- Rellenadas dinámicamente para precisión exacta -->
           </div>
         </div>
@@ -255,7 +261,7 @@
             <!-- Controles globales -->
             <div class="flex items-center justify-between md:justify-end gap-2">
               <span id="results-counter" class="text-xs font-medium text-slate-500 dark:text-slate-400 px-2">
-                Mostrando 45 de 45
+                Mostrando 158 de 158
               </span>
               <button id="toggle-all-btn" onclick="toggleAllCards()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-ideCard border border-slate-200 dark:border-ideBorder hover:border-android/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
                 <svg id="toggle-all-icon" class="w-4 h-4 text-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -276,8 +282,10 @@
               <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mr-1">Tipo:</span>
               <button data-type="all" onclick="setTypeFilter('all')" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Todos</button>
               <button data-type="main" onclick="setTypeFilter('main')" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">MainActivity</button>
+              <button data-type="screen" onclick="setTypeFilter('screen')" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Pantallas / Nav</button>
+              <button data-type="class" onclick="setTypeFilter('class')" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Clases</button>
               <button data-type="color" onclick="setTypeFilter('color')" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Color.kt</button>
-              <button data-type="class" onclick="setTypeFilter('class')" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">data class</button>
+              <button data-type="strings" onclick="setTypeFilter('strings')" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">strings.xml</button>
             </div>
 
             <!-- Filtros por Tema -->
@@ -289,6 +297,7 @@
               <button data-topic="Tema 05" onclick="setTopicFilter('Tema 05')" class="topic-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Tema 05</button>
               <button data-topic="Tema 06" onclick="setTopicFilter('Tema 06')" class="topic-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Tema 06</button>
               <button data-topic="Tema 07" onclick="setTopicFilter('Tema 07')" class="topic-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Tema 07</button>
+              <button data-topic="Tema 08" onclick="setTopicFilter('Tema 08')" class="topic-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Tema 08</button>
             </div>
           </div>
         </div>
@@ -321,22 +330,22 @@
             <svg class="w-4 h-4 text-android" viewBox="0 0 24 24" fill="currentColor">
               <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.08 10.94 2.5 13.3 2.5 16h19c0-2.7-1.58-5.06-3.9-6.52zM8.5 13.75a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
             </svg>
-            <span>Ejercicios Seleccionados · PMYDM (Temas 03, 04, 05, 06 y 07)</span>
+            <span>Ejercicios Resueltos · PMYDM (Temas 03, 04, 05, 06, 07 y 08)</span>
           </div>
-          <span>45 archivos Kotlin · Jetpack Compose & Material 3</span>
+          <span id="footer-count">40 proyectos · 158 archivos (.kt y strings.xml)</span>
         </div>
       </footer>
     </main>
   </div>
 
-  <!-- BOTÓN FLOTANTE VOLVER ARRIBA -->
-  <button id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btn-top-kotlin-gradient fixed bottom-6 right-6 z-30 p-3 rounded-2xl text-white shadow-lg shadow-kotlin/30 hover:scale-105 active:scale-95 transition-all duration-300 opacity-0 pointer-events-none translate-y-4" aria-label="Volver arriba">
+  <!-- BOTÓN FLOTANTE VOLVER ARRIBA (encima del botón flotante de tema) -->
+  <button id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btn-top-kotlin-gradient fixed bottom-20 right-6 z-30 p-3 rounded-2xl text-white shadow-lg shadow-kotlin/30 hover:scale-105 active:scale-95 transition-all duration-300 opacity-0 pointer-events-none translate-y-4" aria-label="Volver arriba">
     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </button>
 
-  <!-- DATOS COMPLETOS DE LOS 45 ARCHIVOS Y LÓGICA INTERACTIVA -->
+  <!-- DATOS COMPLETOS DE TODOS LOS ARCHIVOS Y LÓGICA INTERACTIVA -->
   <script src="../../../script/PMYDM/Ejercicios_PMYDM-2.js"></script>
 </body>
 </html>
