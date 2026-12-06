@@ -167,9 +167,219 @@
             document.title = `${fileName} · ${modKey} · Apuntes 2º DAM`;
         }
 
+        let currentFileUrl = '';
+        let currentFileName = '';
+        let currentIsHtml = false;
+        let themeObserver = null;
+        let isDownloading = false;
+
+        function stripQueryAndHash(url) {
+            return (url || '').split('#')[0].split('?')[0];
+        }
+
+        function isHtmlPath(url) {
+            return /\.(html|htm)$/i.test(stripQueryAndHash(url));
+        }
+
+        function isPdfPath(url) {
+            return /\.pdf$/i.test(stripQueryAndHash(url));
+        }
+
+        function extractFileName(url) {
+            const clean = stripQueryAndHash(url);
+            const raw = clean.split('/').pop() || 'documento';
+            try {
+                return decodeURIComponent(raw);
+            } catch (_) {
+                return raw;
+            }
+        }
+
+        function getDownloadLabel(url) {
+            if (isHtmlPath(url)) return 'Descargar HTML';
+            if (isPdfPath(url)) return 'Descargar PDF';
+            return 'Descargar archivo';
+        }
+
+        function triggerBlobDownload(blob, fileName) {
+            const blobUrl = URL.createObjectURL(blob);
+            const tempLink = document.createElement('a');
+            tempLink.href = blobUrl;
+            tempLink.download = fileName;
+            tempLink.style.display = 'none';
+            document.body.appendChild(tempLink);
+            tempLink.click();
+            tempLink.remove();
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+        }
+
+        function triggerNativeDownload(url, fileName) {
+            const tempLink = document.createElement('a');
+            tempLink.href = url;
+            tempLink.setAttribute('download', fileName);
+            tempLink.style.display = 'none';
+            document.body.appendChild(tempLink);
+            tempLink.click();
+            tempLink.remove();
+        }
+
+        function setCurrentDocument(rawUrl) {
+            if (!rawUrl) return;
+            const cleanUrl = stripQueryAndHash(rawUrl);
+            const fileName = extractFileName(cleanUrl);
+            const htmlDoc = isHtmlPath(cleanUrl);
+
+            currentFileUrl = rawUrl;
+            currentFileName = fileName;
+            currentIsHtml = htmlDoc;
+
+            if (fileTitle) fileTitle.textContent = fileName;
+            if (downloadBtn) {
+                downloadBtn.href = cleanUrl;
+                downloadBtn.setAttribute('download', fileName);
+            }
+            if (downloadText) {
+                downloadText.textContent = getDownloadLabel(cleanUrl);
+            }
+
+            const detectedMod = detectModuleFromPath(cleanUrl, fileName);
+            if (detectedMod) {
+                applyModuleBranding(detectedMod, fileName);
+            } else {
+                document.title = fileName + ' · Apuntes 2º DAM';
+            }
+            return { cleanUrl, fileName, htmlDoc, detectedMod };
+        }
+
+        function syncCurrentFromFrame() {
+            try {
+                const frameHref = fallbackFrame.contentWindow && fallbackFrame.contentWindow.location
+                    ? fallbackFrame.contentWindow.location.href
+                    : '';
+                if (!frameHref || frameHref === 'about:blank') return null;
+                if (!/^(https?|file):\/\//i.test(frameHref)) return null;
+                if (window.location.protocol !== 'file:' && new URL(frameHref).origin !== window.location.origin) {
+                    return null;
+                }
+
+                const cleanPath = stripQueryAndHash(frameHref);
+                // Si el iframe navega a otro visor, al inicio o al índice de un módulo, salir del iframe
+                if (/\/visor\.html$/i.test(cleanPath) || /\/index\.html$/i.test(cleanPath) || /\/admin\.html$/i.test(cleanPath)) {
+                    window.location.href = frameHref;
+                    return { redirected: true };
+                }
+
+                const info = setCurrentDocument(frameHref);
+                if (info && info.htmlDoc) {
+                    document.body.classList.add('html-mode');
+                } else {
+                    document.body.classList.remove('html-mode');
+                }
+
+                try {
+                    const baseDir = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+                    let relPath = cleanPath;
+                    if (cleanPath.startsWith(baseDir)) {
+                        relPath = './' + cleanPath.slice(baseDir.length);
+                    }
+                    const nextParams = new URLSearchParams(window.location.search);
+                    nextParams.set('file', relPath);
+                    if (info && info.detectedMod) nextParams.set('modulo', info.detectedMod);
+                    window.history.replaceState(null, '', window.location.pathname + '?' + nextParams.toString());
+                } catch (_) {}
+
+                return info;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function syncIframeThemeAndOverrides() {
+            if (!currentIsHtml) return;
+            try {
+                const doc = fallbackFrame.contentDocument || fallbackFrame.contentWindow.document;
+                if (!doc) return;
+
+                const syncTheme = () => {
+                    const curTheme = document.documentElement.getAttribute('data-theme');
+                    const isLight = curTheme === 'light' || (!curTheme && localStorage.getItem('tema_apuntes') === 'light');
+                    const targetTheme = isLight ? 'light' : 'dark';
+
+                    if (isLight) {
+                        doc.documentElement.setAttribute('data-theme', 'light');
+                        doc.documentElement.dataset.theme = 'light';
+                        doc.documentElement.classList.remove('dark');
+                        doc.documentElement.classList.add('light');
+                    } else {
+                        doc.documentElement.setAttribute('data-theme', 'dark');
+                        doc.documentElement.dataset.theme = 'dark';
+                        doc.documentElement.classList.add('dark');
+                        doc.documentElement.classList.remove('light');
+                    }
+
+                    try {
+                        if (typeof fallbackFrame.contentWindow.applyTheme === 'function') {
+                            fallbackFrame.contentWindow.applyTheme(targetTheme);
+                        }
+                    } catch (_) {}
+                };
+                syncTheme();
+
+                // Inyectar estilos para ocultar botones redundantes de volver y temas
+                let overrideStyle = doc.getElementById('visor-injected-overrides');
+                if (!overrideStyle) {
+                    overrideStyle = doc.createElement('style');
+                    overrideStyle.id = 'visor-injected-overrides';
+                    overrideStyle.textContent = `
+                        #ut-floating-theme-btn,
+                        .ut-floating-theme-btn,
+                        #btn-tema,
+                        #theme-toggle,
+                        button[onclick*="toggleTheme"],
+                        .ut-top-bar,
+                        .top-bar {
+                            display: none !important;
+                        }
+                    `;
+                    (doc.head || doc.documentElement).appendChild(overrideStyle);
+                }
+
+                // Ocultar botones y barras directamente en el DOM
+                const hideElements = [
+                    '#ut-floating-theme-btn',
+                    '.ut-floating-theme-btn',
+                    '#btn-tema',
+                    '#theme-toggle',
+                    'button[onclick*="toggleTheme"]',
+                    '.ut-top-bar',
+                    '.top-bar'
+                ];
+                hideElements.forEach(selector => {
+                    doc.querySelectorAll(selector).forEach(el => {
+                        el.style.setProperty('display', 'none', 'important');
+                    });
+                });
+
+                if (themeObserver) {
+                    themeObserver.disconnect();
+                }
+                themeObserver = new MutationObserver(syncTheme);
+                themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+            } catch (_) {
+                // Ignorar si hay restricción cross-origin
+            }
+        }
+
+        fallbackFrame.addEventListener('load', () => {
+            const res = syncCurrentFromFrame();
+            if (res && res.redirected) return;
+            syncIframeThemeAndOverrides();
+        });
+
         function showFallback(url) {
             statusEl.style.display = 'none';
             if (container) container.style.display = 'none';
+            document.body.classList.remove('html-mode');
             fallbackFrame.src = url;
             fallbackFrame.style.display = 'block';
         }
@@ -180,127 +390,10 @@
             document.body.classList.add('html-mode');
             fallbackFrame.src = url;
             fallbackFrame.style.display = 'block';
-
-            fallbackFrame.addEventListener('load', () => {
-                try {
-                    let frameHref = '';
-                    try {
-                        frameHref = fallbackFrame.contentWindow.location.href;
-                    } catch (_) {}
-
-                    if (frameHref && frameHref !== 'about:blank') {
-                        const cleanPath = frameHref.split('#')[0].split('?')[0];
-                        const newFileName = decodeURIComponent(cleanPath.split('/').pop() || '');
-
-                        // Si el iframe navega a otro visor, al inicio o al índice de un módulo, salir del iframe
-                        if (/\/visor\.html$/i.test(cleanPath) || /\/index\.html$/i.test(cleanPath) || /\/admin\.html$/i.test(cleanPath)) {
-                            window.location.href = frameHref;
-                            return;
-                        }
-
-                        // Si navega a otro documento dentro del visor, actualizar título, icono y URL sin anidar visores
-                        if (newFileName) {
-                            fileTitle.textContent = newFileName;
-                            downloadBtn.href = cleanPath;
-                            downloadBtn.setAttribute('download', newFileName);
-                            const isNewHtml = /\.(html|htm)$/i.test(newFileName);
-                            if (downloadText) {
-                                downloadText.textContent = isNewHtml ? 'Descargar HTML' : 'Descargar PDF';
-                            }
-                            const newMod = detectModuleFromPath(cleanPath, newFileName);
-                            if (newMod) {
-                                applyModuleBranding(newMod, newFileName);
-                            } else {
-                                document.title = newFileName + ' · Apuntes 2º DAM';
-                            }
-
-                            try {
-                                const baseDir = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
-                                let relPath = cleanPath;
-                                if (cleanPath.startsWith(baseDir)) {
-                                    relPath = './' + cleanPath.slice(baseDir.length);
-                                }
-                                const nextParams = new URLSearchParams(window.location.search);
-                                nextParams.set('file', relPath);
-                                if (newMod) nextParams.set('modulo', newMod);
-                                window.history.replaceState(null, '', window.location.pathname + '?' + nextParams.toString());
-                            } catch (_) {}
-                        }
-                    }
-
-                    const doc = fallbackFrame.contentDocument || fallbackFrame.contentWindow.document;
-                    if (doc) {
-                        const syncTheme = () => {
-                            const curTheme = document.documentElement.getAttribute('data-theme');
-                            const isLight = curTheme === 'light' || (!curTheme && localStorage.getItem('tema_apuntes') === 'light');
-                            const targetTheme = isLight ? 'light' : 'dark';
-
-                            if (isLight) {
-                                doc.documentElement.setAttribute('data-theme', 'light');
-                                doc.documentElement.dataset.theme = 'light';
-                                doc.documentElement.classList.remove('dark');
-                                doc.documentElement.classList.add('light');
-                            } else {
-                                doc.documentElement.setAttribute('data-theme', 'dark');
-                                doc.documentElement.dataset.theme = 'dark';
-                                doc.documentElement.classList.add('dark');
-                                doc.documentElement.classList.remove('light');
-                            }
-
-                            try {
-                                if (typeof fallbackFrame.contentWindow.applyTheme === 'function') {
-                                    fallbackFrame.contentWindow.applyTheme(targetTheme);
-                                }
-                            } catch (_) {}
-                        };
-                        syncTheme();
-
-                        // Inyectar estilos para ocultar botones redundantes de volver y temas
-                        let overrideStyle = doc.getElementById('visor-injected-overrides');
-                        if (!overrideStyle) {
-                            overrideStyle = doc.createElement('style');
-                            overrideStyle.id = 'visor-injected-overrides';
-                            overrideStyle.textContent = `
-                                #ut-floating-theme-btn,
-                                .ut-floating-theme-btn,
-                                #btn-tema,
-                                #theme-toggle,
-                                button[onclick*="toggleTheme"],
-                                .ut-top-bar,
-                                .top-bar {
-                                    display: none !important;
-                                }
-                            `;
-                            (doc.head || doc.documentElement).appendChild(overrideStyle);
-                        }
-
-                        // Ocultar botones y barras directamente en el DOM
-                        const hideElements = [
-                            '#ut-floating-theme-btn',
-                            '.ut-floating-theme-btn',
-                            '#btn-tema',
-                            '#theme-toggle',
-                            'button[onclick*="toggleTheme"]',
-                            '.ut-top-bar',
-                            '.top-bar'
-                        ];
-                        hideElements.forEach(selector => {
-                            doc.querySelectorAll(selector).forEach(el => {
-                                el.style.setProperty('display', 'none', 'important');
-                            });
-                        });
-
-                        const observer = new MutationObserver(syncTheme);
-                        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
-                    }
-                } catch (e) {
-                    // Ignorar si hay restricción cross-origin
-                }
-            });
         }
 
         async function buildStandaloneHtml(htmlUrl) {
-            const absHtmlUrl = new URL(htmlUrl, window.location.href).href;
+            const absHtmlUrl = new URL(stripQueryAndHash(htmlUrl), window.location.href).href;
             const res = await fetch(absHtmlUrl);
             if (!res.ok) throw new Error('No se pudo obtener el HTML');
             const rawHtml = await res.text();
@@ -387,86 +480,105 @@
             return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
         }
 
-        function setupHtmlDownload(url, fileName) {
+        async function downloadCurrentHtml(url, fileName) {
+            try {
+                const standaloneHtml = await buildStandaloneHtml(url);
+                const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
+                triggerBlobDownload(blob, fileName);
+                return;
+            } catch (_) {
+                // Fallback: clonar desde el iframe si fetch falla (p. ej. protocolo file://)
+                try {
+                    const iframeDoc = fallbackFrame.contentDocument || (fallbackFrame.contentWindow && fallbackFrame.contentWindow.document);
+                    if (iframeDoc) {
+                        const clone = iframeDoc.documentElement.cloneNode(true);
+                        const injected = clone.querySelector('#visor-injected-overrides');
+                        if (injected) injected.remove();
+                        clone.querySelectorAll('#ut-floating-theme-btn, .ut-floating-theme-btn, #btn-tema, #theme-toggle, button[onclick*="toggleTheme"]').forEach(el => {
+                            el.style.removeProperty('display');
+                        });
+                        let cssDump = '';
+                        for (const sheet of Array.from(iframeDoc.styleSheets)) {
+                            try {
+                                for (const rule of Array.from(sheet.cssRules)) {
+                                    cssDump += rule.cssText + '\n';
+                                }
+                            } catch (_) {}
+                        }
+                        if (cssDump) {
+                            const st = document.createElement('style');
+                            st.textContent = cssDump;
+                            const head = clone.querySelector('head');
+                            if (head) head.appendChild(st);
+                        }
+                        const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+                        triggerBlobDownload(blob, fileName);
+                        return;
+                    }
+                } catch (__) {}
+
+                // Último recurso: descarga nativa del archivo HTML actual
+                triggerNativeDownload(stripQueryAndHash(url), fileName);
+            }
+        }
+
+        async function downloadCurrentBinary(url, fileName) {
+            const cleanUrl = stripQueryAndHash(url);
+            try {
+                const absUrl = new URL(cleanUrl, window.location.href).href;
+                const res = await fetch(absUrl);
+                if (!res.ok) throw new Error('Error al descargar el archivo');
+                const blob = await res.blob();
+                const typedBlob = (!blob.type && isPdfPath(cleanUrl))
+                    ? new Blob([blob], { type: 'application/pdf' })
+                    : blob;
+                triggerBlobDownload(typedBlob, fileName);
+            } catch (_) {
+                // Fallback en file:// o cross-origin sin CORS
+                triggerNativeDownload(cleanUrl, fileName);
+            }
+        }
+
+        function setupUnifiedDownload() {
             if (!downloadBtn) return;
             downloadBtn.addEventListener('click', async (e) => {
                 e.preventDefault();
-                const originalLabel = downloadText ? downloadText.textContent : 'Descargar HTML';
+                if (isDownloading) return;
+
+                // Asegurarnos de tener el archivo exacto que está abierto en este momento
+                syncCurrentFromFrame();
+                const targetUrl = currentFileUrl || downloadBtn.getAttribute('href') || '';
+                if (!targetUrl || targetUrl === '#') return;
+
+                const targetName = currentFileName || extractFileName(targetUrl);
+                const targetIsHtml = isHtmlPath(targetUrl);
+                const originalLabel = getDownloadLabel(targetUrl);
+
+                isDownloading = true;
                 try {
-                    if (downloadText) downloadText.textContent = 'Preparando HTML...';
-                    const standaloneHtml = await buildStandaloneHtml(url);
-                    const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
-                    const blobUrl = URL.createObjectURL(blob);
-                    const tempLink = document.createElement('a');
-                    tempLink.href = blobUrl;
-                    tempLink.download = fileName;
-                    document.body.appendChild(tempLink);
-                    tempLink.click();
-                    tempLink.remove();
-                    setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
-                } catch (_) {
-                    // Fallback: si falla fetch en protocolo file:// y tampoco hay acceso al DOM, clonar desde el iframe si está disponible
-                    try {
-                        const iframeDoc = fallbackFrame.contentDocument || fallbackFrame.contentWindow?.document;
-                        if (iframeDoc) {
-                            const clone = iframeDoc.documentElement.cloneNode(true);
-                            clone.querySelector('#visor-injected-overrides')?.remove();
-                            let cssDump = '';
-                            for (const sheet of Array.from(iframeDoc.styleSheets)) {
-                                try {
-                                    for (const rule of Array.from(sheet.cssRules)) {
-                                        cssDump += rule.cssText + '\n';
-                                    }
-                                } catch (_) {}
-                            }
-                            if (cssDump) {
-                                const st = document.createElement('style');
-                                st.textContent = cssDump;
-                                clone.querySelector('head')?.appendChild(st);
-                            }
-                            const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
-                            const blobUrl = URL.createObjectURL(blob);
-                            const tempLink = document.createElement('a');
-                            tempLink.href = blobUrl;
-                            tempLink.download = fileName;
-                            document.body.appendChild(tempLink);
-                            tempLink.click();
-                            tempLink.remove();
-                            setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
-                            return;
-                        }
-                    } catch (__) {}
-                    window.location.href = url;
+                    if (downloadText) {
+                        downloadText.textContent = targetIsHtml ? 'Preparando HTML...' : 'Descargando PDF...';
+                    }
+                    if (targetIsHtml) {
+                        await downloadCurrentHtml(targetUrl, targetName);
+                    } else {
+                        await downloadCurrentBinary(targetUrl, targetName);
+                    }
                 } finally {
+                    isDownloading = false;
                     if (downloadText) downloadText.textContent = originalLabel;
                 }
             });
         }
 
+        setupUnifiedDownload();
+
         if (!fileUrl) {
             statusEl.textContent = 'No se ha especificado ningún archivo para visualizar.';
         } else {
-            const fileName = decodeURIComponent(fileUrl.split('/').pop().split('?')[0]);
-            fileTitle.textContent = fileName;
-            downloadBtn.href = fileUrl;
-            downloadBtn.setAttribute('download', fileName);
+            const docInfo = setCurrentDocument(fileUrl);
 
-            const isHtml = /\.(html|htm)($|\?)/i.test(fileUrl);
-            if (downloadText) {
-                downloadText.textContent = isHtml ? 'Descargar HTML' : 'Descargar PDF';
-            }
-            if (isHtml) {
-                setupHtmlDownload(fileUrl, fileName);
-            }
-
-            const detectedMod = detectModuleFromPath(fileUrl, fileName);
-            if (detectedMod) {
-                applyModuleBranding(detectedMod, fileName);
-            } else {
-                document.title = fileName + ' · Apuntes 2º DAM';
-            }
-
-            if (isHtml) {
+            if (docInfo && docInfo.htmlDoc) {
                 // Modo HTML: Mostrar directamente en el iframe integrado con toolbar y branding
                 showHtmlDocument(fileUrl);
             } else {
