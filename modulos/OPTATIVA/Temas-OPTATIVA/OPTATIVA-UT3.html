@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <title>ABS - UT 3: Control de versiones. Markdown + Git + GitHub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='1'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0%25'%20stop-color='%232563eb'/%3E%3Cstop%20offset='52%25'%20stop-color='%233b82f6'/%3E%3Cstop%20offset='100%25'%20stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%230f172a'%20stroke='url%28%23g%29'%20stroke-width='1.8'/%3E%3Cg%20transform=%22translate%286,6%29%20scale%280.833%29%22%20fill=%22none%22%20stroke=%22%23fb923c%22%20stroke-width=%222.2%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%222%22%20y=%224%22%20width=%2220%22%20height=%2216%22%20rx=%222.5%22/%3E%3Cpolyline%20points=%227%209%2010%2012%207%2015%22/%3E%3Cline%20x1=%2212%22%20y1=%2215%22%20x2=%2217%22%20y2=%2215%22/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../css/teoria-kotlin.css">
+  <link rel="stylesheet" href="../../../css/tema-spa-ext.css">
+</head>
+<body>
+  <template id="doc-source">
+
+  <h1 class="doc-title">Administración Básica de Sistemas (DAM / DAW)</h1>
+  <p class="doc-subtitle">Resumen Completo: UT 3 - Control de versiones. Markdown + Git + GitHub | IES Valle del Jerte</p>
+
+  <!-- ========================================================================= -->
+  <!-- SECCIÓN 1: HISTORIA DEL CONTROL DE VERSIONES                              -->
+  <!-- ========================================================================= -->
+  <div class="pdf-section">1. Historia del Control de Versiones</div>
+
+  <h2>1.1. El problema que nadie quiere volver a tener</h2>
+  <p>Sin un sistema de control de versiones, la gestión manual de documentos y código deriva rápidamente en copias duplicadas con nombres caóticos imposibles de rastrear:</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">El caos del versionado manual de archivos</div>
+    <pre><code>informe_final.doc
+informe_final_v2.doc
+informe_final_v2_REVISADO_marta.doc
+informe_final_v2_REVISADO_marta_DEFINITIVO.doc
+informe_final_v2_REVISADO_marta_DEFINITIVO_este_si.doc</code></pre>
+  </div>
+
+  <h3>Preguntas que ese sistema manual no puede responder</h3>
+  <ul>
+    <li>¿Qué cambió exactamente entre dos versiones, y quién lo cambió?</li>
+    <li>¿Por qué se cambió? ¿Quién lo autorizó?</li>
+    <li>¿Cómo vuelvo al estado del martes a las 17:00 sin perder lo de hoy?</li>
+    <li>¿Cómo trabajamos dos personas sobre el mismo archivo a la vez?</li>
+    <li>¿Qué versión se entregó al cliente o se ejecutó en producción?</li>
+  </ul>
+
+  <div class="note-box">
+    <div class="diagram-title">Nota clave</div>
+    <p>El control de versiones <strong>no es «guardar copias»</strong>: es una <strong>base de datos de la historia de un proyecto</strong> con autoría, causalidad y reconciliación de cambios concurrentes. Es la infraestructura de la colaboración, no un backup.</p>
+  </div>
+
+  <h2>1.2. Vocabulario mínimo y ejes de clasificación</h2>
+
+  <h3>Tabla: Vocabulario mínimo del control de versiones</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">Término</th>
+        <th style="width: 72%;">Qué es</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Repositorio</strong></td>
+        <td>Almacén del proyecto y de toda su historia.</td>
+      </tr>
+      <tr>
+        <td><strong>Revisión / commit</strong></td>
+        <td>Foto del proyecto en un instante, con autor, fecha y mensaje.</td>
+      </tr>
+      <tr>
+        <td><strong>Diff / patch</strong></td>
+        <td>Diferencia entre dos estados.</td>
+      </tr>
+      <tr>
+        <td><strong>Rama (branch)</strong></td>
+        <td>Línea de desarrollo con nombre.</td>
+      </tr>
+      <tr>
+        <td><strong>Merge</strong></td>
+        <td>Reconciliación de dos líneas de desarrollo.</td>
+      </tr>
+      <tr>
+        <td><strong>Conflicto</strong></td>
+        <td>Cambios incompatibles que un humano debe decidir.</td>
+      </tr>
+      <tr>
+        <td><strong>Checkout</strong></td>
+        <td>Materializar un estado en el directorio de trabajo.</td>
+      </tr>
+      <tr>
+        <td><strong>Tag</strong></td>
+        <td>Nombre permanente para una revisión (p. ej. <code>v1.0.0</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Remote</strong></td>
+        <td>Repositorio gemelo en otra máquina.</td>
+      </tr>
+      <tr>
+        <td><strong>Trazabilidad</strong></td>
+        <td>Poder ir de un requisito &rarr; commit &rarr; línea &rarr; despliegue.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Dos ejes que clasifican todos los sistemas</h3>
+  <ol>
+    <li><strong>Topología:</strong> local &rarr; centralizado (cliente/servidor) &rarr; distribuido.</li>
+    <li><strong>Concurrencia:</strong> <em>pesimista</em> (bloqueo exclusivo, <em>lock</em>) &rarr; <em>optimista</em> (todos editan, luego se fusiona).</li>
+  </ol>
+
+  <h2>1.3. Generación 0: Local y archivo a archivo (1972–1982)</h2>
+
+  <h3>SCCS (1972, Bell Labs, Marc Rochkind)</h3>
+  <ul>
+    <li>Primer sistema ampliamente documentado. Escrito originalmente en SNOBOL y posteriormente en C.</li>
+    <li>Guarda un archivo cada vez, almacenando <em>deltas</em> (diferencias) entre versiones.</li>
+    <li><strong>Bloqueo pesimista:</strong> si tú editas, yo espero.</li>
+  </ul>
+
+  <h3>RCS (1982, Walter Tichy, Purdue)</h3>
+  <ul>
+    <li>Sigue siendo parte de GNU y aún se instala en muchos sistemas Unix.</li>
+    <li>Genera archivos <code>,v</code> junto al fichero fuente empleando <strong>deltas hacia atrás</strong> (la última versión se lee rápido).</li>
+    <li>Introdujo el vocabulario que aún utilizamos: <em>revision</em>, <em>lock</em>, <em>checkout</em>, <em>checkin</em>.</li>
+    <li>Ramas rudimentarias, sin noción de «proyecto».</li>
+  </ul>
+
+  <div class="warning-box">
+    <div class="diagram-title">Limitación estructural de la Generación 0</div>
+    <p>No existe concepto de <strong>cambio atómico</strong> sobre varios archivos. Una refactorización que modifica 12 ficheros se convierte en 12 historias independientes e inconexas.</p>
+  </div>
+
+  <div class="note-box">
+    <div class="diagram-title">Nota práctica: Observar el modelo mental de «delta» en RCS</div>
+    <p>RCS todavía resulta útil para comprender el concepto de delta. Ejercicio rápido de 2 minutos en terminal Unix/Linux:</p>
+    <pre><code>ci -l archivo.txt
+co -l archivo.txt
+# Observar el fichero archivo.txt,v generado junto al archivo fuente</code></pre>
+  </div>
+
+  <h2>1.4. Generación 1: Centralizado y a nivel de proyecto (1986–2004)</h2>
+
+  <h3>CVS (1986 scripts de Dick Grune; 1989–90 reescritura en C de Brian Berliner)</h3>
+  <ul>
+    <li>Capa construida sobre RCS: por fin el <strong>proyecto completo</strong> tiene historia.</li>
+    <li>Arquitectura cliente/servidor, con <em>commits</em> no atómicos y soporte deficiente para renombrados y directorios.</li>
+    <li><strong>Fusiones optimistas:</strong> nació la cultura del <em>merge</em>.</li>
+  </ul>
+
+  <h3>Sistemas comerciales potentes</h3>
+  <ul>
+    <li><strong>Rational ClearCase (1992):</strong> enfoque corporativo avanzado.</li>
+    <li><strong>Microsoft Visual SourceSafe (1994):</strong> procedente de la compra de One Tree Software; utilizaba bloqueo pesimista y adquirió fama por su corrupción legendaria de repositorios.</li>
+    <li><strong>Perforce (1995):</strong> sigue siendo referencia en la industria de los videojuegos y en monorepos gigantes con grandes archivos binarios.</li>
+  </ul>
+
+  <h3>Subversion / SVN (2000, CollabNet; 1.0 en 2004)</h3>
+  <ul>
+    <li>Concebido como «CVS hecho bien»: <strong>commits atómicos</strong>, numeración global de revisiones (<code>r1234</code> representa el estado del repositorio entero), versionado de directorios, renombrados y propiedades, y soporte binario decente.</li>
+    <li>Modelo <em>copy-modify-merge</em>, con ramas implementadas como copias baratas de directorios (<code>/trunk</code>, <code>/branches</code>, <code>/tags</code>).</li>
+  </ul>
+
+  <div class="warning-box">
+    <div class="diagram-title">El precio del centralismo</div>
+    <p>Casi todas las operaciones (<code>log</code>, <code>diff</code>, <code>commit</code>, creación de ramas) requieren acceso a la red y al servidor central. <strong>Sin conexión, no trabajas.</strong></p>
+  </div>
+
+  <h2>1.5. Generación 2: Distribuido (1998–2005)</h2>
+  <p><strong>Idea clave:</strong> cada clon es un <strong>repositorio completo</strong>, con toda la historia del proyecto. El servidor deja de ser una necesidad técnica y pasa a ser una simple <em>convención social</em>.</p>
+
+  <h3>Tabla: Principales sistemas de control de versiones distribuidos (DVCS)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">Sistema</th>
+        <th style="width: 14%;">Año</th>
+        <th style="width: 58%;">Aportación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>BitKeeper</strong> (Larry McVoy)</td>
+        <td>1998–2000</td>
+        <td>DVCS comercial que usó el kernel Linux (2002–2005).</td>
+      </tr>
+      <tr>
+        <td><strong>Monotone</strong> (Graydon Hoare)</td>
+        <td>2003</td>
+        <td>Identidad criptográfica de revisiones (<code>SHA-1</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Darcs</strong> (David Roundy)</td>
+        <td>2003</td>
+        <td><em>Teoría de parches</em>: conmutación e interacción de parches.</td>
+      </tr>
+      <tr>
+        <td><strong>Bazaar</strong> (Canonical)</td>
+        <td>2005</td>
+        <td>DVCS ergonómico, compatible con flujos centralizados <em>o</em> distribuidos.</td>
+      </tr>
+      <tr>
+        <td><strong>Mercurial (<code>hg</code>)</strong> (Matt Mackall)</td>
+        <td>abr. 2005</td>
+        <td>DVCS limpio, rápido y multiplataforma; gran competidor de Git.</td>
+      </tr>
+      <tr>
+        <td><strong>Git</strong> (Linus Torvalds)</td>
+        <td>abr. 2005</td>
+        <td>Velocidad, ramas desechables, integridad y contenido direccionable.</td>
+      </tr>
+      <tr>
+        <td><strong>Fossil</strong> (D. Richard Hipp)</td>
+        <td>2007</td>
+        <td>Repo + wiki + tickets + foro integrados en un solo fichero SQLite.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>1.6. El accidente histórico que creó Git</h2>
+  <ul>
+    <li><strong>2002:</strong> el kernel Linux (con miles de parches al mes) adopta <strong>BitKeeper</strong>, software propietario pero con licencia gratuita para la comunidad.</li>
+    <li><strong>2005:</strong> ruptura entre la comunidad y BitMover tras los intentos de ingeniería inversa del protocolo (episodio de Andrew Tridgell). Se retira la licencia gratuita.</li>
+    <li><strong>Abril de 2005:</strong> Linus Torvalds desaparece unos días y escribe un prototipo con requisitos brutalmente claros:
+      <ul>
+        <li>velocidad extrema y operaciones locales;</li>
+        <li>ramas baratas y fusiones frecuentes (desarrollo no lineal);</li>
+        <li>integridad criptográfica y no repudio;</li>
+        <li>nunca corromper datos; diseño distribuido de verdad.</li>
+      </ul>
+    </li>
+    <li><strong>Hitos iniciales:</strong> el <strong>7 de abril de 2005</strong> Git se aloja en sí mismo; en <strong>julio de 2005</strong> Junio C. Hamano asume el mantenimiento (cargo que continúa desempeñando hoy); el <strong>21 de diciembre de 2005</strong> se lanza <strong>Git 1.0</strong>.</li>
+    <li><strong>El nombre:</strong> broma de Linus («git» = persona desagradable en jerga británica; también interpretado como <em>Global Information Tracker</em>).</li>
+  </ul>
+
+  <div class="note-box">
+    <div class="diagram-title">Fuente primaria recomendada</div>
+    <p>La charla de Linus Torvalds en Google (2007) es la mejor fuente primaria para entender el <em>por qué</em> del diseño de Git: <a href="https://www.youtube.com/watch?v=4XpnKHJAok8" target="_blank" rel="noopener noreferrer">Tech Talk: Linus Torvalds on Git (YouTube)</a>.</p>
+  </div>
+
+  <h2>1.7. Línea temporal de referencia</h2>
+  <p>Recorrido cronológico desde los primeros sistemas locales basados en deltas hasta las forjas modernas y la nueva generación de herramientas sobre Git:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 14%;">Año</th>
+        <th style="width: 48%;">Hito</th>
+        <th style="width: 38%;">Modelo / Categoría</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1972</strong></td>
+        <td>SCCS</td>
+        <td>Local, lock, deltas</td>
+      </tr>
+      <tr>
+        <td><strong>1982</strong></td>
+        <td>RCS</td>
+        <td>Local, lock, deltas</td>
+      </tr>
+      <tr>
+        <td><strong>1986/90</strong></td>
+        <td>CVS</td>
+        <td>Centralizado, merge</td>
+      </tr>
+      <tr>
+        <td><strong>1992</strong></td>
+        <td>ClearCase</td>
+        <td>Centralizado, corporativo</td>
+      </tr>
+      <tr>
+        <td><strong>1994</strong></td>
+        <td>Visual SourceSafe</td>
+        <td>Centralizado, lock</td>
+      </tr>
+      <tr>
+        <td><strong>1995</strong></td>
+        <td>Perforce</td>
+        <td>Centralizado, alto rendimiento</td>
+      </tr>
+      <tr>
+        <td><strong>1999</strong></td>
+        <td>SourceForge</td>
+        <td>Primera forja web masiva (CVS/SVN)</td>
+      </tr>
+      <tr>
+        <td><strong>2000</strong></td>
+        <td>Subversion</td>
+        <td>Centralizado atómico</td>
+      </tr>
+      <tr>
+        <td><strong>2003</strong></td>
+        <td>Monotone, Darcs</td>
+        <td>Distribuido experimental</td>
+      </tr>
+      <tr>
+        <td><strong>2004</strong></td>
+        <td>Markdown (Gruber + Swartz)</td>
+        <td>&mdash;</td>
+      </tr>
+      <tr>
+        <td><strong>2005</strong></td>
+        <td>Bazaar, Mercurial, Git</td>
+        <td>Distribuido</td>
+      </tr>
+      <tr>
+        <td><strong>2006</strong></td>
+        <td>Google Code (&dagger;2016), CodePlex (&dagger;2017)</td>
+        <td>Forjas</td>
+      </tr>
+      <tr>
+        <td><strong>2007</strong></td>
+        <td>Fossil</td>
+        <td>Distribuido «todo en uno»</td>
+      </tr>
+      <tr>
+        <td><strong>2008</strong></td>
+        <td>GitHub, Bitbucket</td>
+        <td>Forja social sobre DVCS</td>
+      </tr>
+      <tr>
+        <td><strong>2010</strong></td>
+        <td>Atlassian compra Bitbucket</td>
+        <td>Consolidación</td>
+      </tr>
+      <tr>
+        <td><strong>2011</strong></td>
+        <td>GitLab (Zaporozhets y Sizov)</td>
+        <td>Forja autoalojable</td>
+      </tr>
+      <tr>
+        <td><strong>2014</strong></td>
+        <td>CommonMark; Gogs</td>
+        <td>Estandarización / forjas ligeras</td>
+      </tr>
+      <tr>
+        <td><strong>2016</strong></td>
+        <td>Gitea (fork de Gogs)</td>
+        <td>Forja comunitaria</td>
+      </tr>
+      <tr>
+        <td><strong>2018</strong></td>
+        <td>Microsoft compra GitHub (7.500 M$); SourceHut</td>
+        <td>&mdash;</td>
+      </tr>
+      <tr>
+        <td><strong>2019</strong></td>
+        <td>Codeberg (asociación sin ánimo de lucro)</td>
+        <td>Forja sin ánimo de lucro</td>
+      </tr>
+      <tr>
+        <td><strong>2022</strong></td>
+        <td>Forgejo (fork de Gitea); Sapling (Meta)</td>
+        <td>Gobernanza / nuevos DVCS</td>
+      </tr>
+      <tr>
+        <td><strong>2024</strong></td>
+        <td>AWS CodeCommit cierra el alta de clientes</td>
+        <td>Retracción comercial</td>
+      </tr>
+      <tr>
+        <td><strong>2020s</strong></td>
+        <td>Jujutsu (<code>jj</code>), GitButler, Radicle</td>
+        <td>Nuevos modelos sobre Git</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>1.8. Generación 3: La forja social («social coding»)</h2>
+  <p>Antes de Git ya existían forjas web (como SourceForge en 1999). Lo que cambió radicalmente en 2008 con la llegada de <strong>GitHub</strong> fue reducir drásticamente el coste de <strong>colaborar</strong> con un desconocido:</p>
+  <ul>
+    <li><strong>Fork con un clic:</strong> cualquiera puede copiar un repositorio y proponer cambios sin necesitar permisos previos.</li>
+    <li><strong>Pull Request (PR):</strong> conversación + diff + revisión de código + integración continua (CI) + fusión, todo unificado en un único objeto.</li>
+    <li><strong>Estrellas, seguidores, feed y perfil:</strong> mecanismos sociales de reputación y descubrimiento de proyectos.</li>
+    <li><strong>README renderizado en la portada:</strong> la documentación se convierte directamente en el escaparate del proyecto.</li>
+  </ul>
+
+  <p><strong>Consecuencia cultural:</strong> la documentación pasa a ser parte del producto, se escribe dentro del propio repositorio, se revisa como código (<em>docs-as-code</em>) y se versiona junto a él. Ese texto se escribe, casi siempre, en <strong>Markdown</strong>.</p>
+
+  <div class="note-box">
+    <div class="diagram-title">Conexión entre módulos y herramientas</div>
+    <p>Sin Pull Requests no hay revisión colaborativa de documentación; sin Markdown no hay documentación legible y versionable en la web; y sin control de versiones nada de esto sería posible.</p>
+  </div>
+
+  <h2>1.9. Comparativa de modelos (para el examen)</h2>
+
+  <h3>Tabla: Centralizado (SVN) vs. Distribuido (Git)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">Criterio</th>
+        <th style="width: 34%;">Centralizado (SVN)</th>
+        <th style="width: 38%;">Distribuido (Git)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Historia local</strong></td>
+        <td>No</td>
+        <td>Sí, completa</td>
+      </tr>
+      <tr>
+        <td><strong>Commit sin red</strong></td>
+        <td>No</td>
+        <td>Sí</td>
+      </tr>
+      <tr>
+        <td><strong>Crear rama</strong></td>
+        <td>Copia en servidor, «cara» socialmente</td>
+        <td>Puntero de 41 bytes, instantánea</td>
+      </tr>
+      <tr>
+        <td><strong>Identidad de revisión</strong></td>
+        <td>Número global secuencial</td>
+        <td>Hash del contenido (<code>SHA-1</code> / <code>SHA-256</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>Integridad verificable</strong></td>
+        <td>Débil</td>
+        <td>Criptográfica</td>
+      </tr>
+      <tr>
+        <td><strong>Punto único de fallo</strong></td>
+        <td>Sí</td>
+        <td>No (cada clon es un backup)</td>
+      </tr>
+      <tr>
+        <td><strong>Binarios enormes</strong></td>
+        <td>Buen soporte</td>
+        <td>Requiere LFS / Perforce</td>
+      </tr>
+      <tr>
+        <td><strong>Permisos por subdirectorio</strong></td>
+        <td>Natural</td>
+        <td>No nativo</td>
+      </tr>
+      <tr>
+        <td><strong>Curva de aprendizaje</strong></td>
+        <td>Suave</td>
+        <td>Empinada (por el modelo mental, no por los comandos)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warning-box">
+    <div class="diagram-title">Cuándo NO usar Git puro</div>
+    <p>Para proyectos con <strong>activos binarios gigantes</strong> (<em>assets</em> de videojuegos, ficheros CAD, edición de vídeo) conviene optar por <strong>Perforce</strong>, <strong>Plastic SCM</strong> o <strong>Git + LFS</strong> usado con precaución.</p>
+  </div>
+
+  <h2>1.10. El presente: Git no es el final de la historia</h2>
+  <p>El ecosistema del control de versiones sigue evolucionando tanto en herramientas alternativas como dentro del propio núcleo de Git:</p>
+  <ul>
+    <li><strong>Jujutsu (<code>jj</code>):</strong> nacido en Google (Martin von Zweigbergk). Todo es un commit, no existe <em>staging area</em>, el rebase automático es la norma y los conflictos están versionados. Puede utilizar repositorios Git como backend.</li>
+    <li><strong>Sapling</strong> (Meta, código abierto desde 2022) y <strong>Pijul</strong> (basado en teoría de parches): orientados a grandes monorepos y semántica de parches.</li>
+    <li><strong>Radicle:</strong> forja <em>peer-to-peer</em> construida sobre Git, sin servidor central.</li>
+    <li><strong>GitButler, Gerrit y Phorge:</strong> capas de flujo de trabajo y revisión de código construidas sobre Git.</li>
+    <li><strong>El propio Git evoluciona:</strong> transición a <code>SHA-256</code>, <code>scalar</code> / mantenimiento automático, <em>sparse checkout</em>, <em>partial clone</em>, <code>git worktree</code>, <code>commit-graph</code> y <code>reftable</code>.</li>
+  </ul>
+
+  <h3>Material recomendado para saber más</h3>
+  <ul>
+    <li><strong><em>Pro Git</em></strong>, libro oficial y gratuito en español (recomendados capítulos 1–3 y 10): <a href="https://git-scm.com/book/es/v2" target="_blank" rel="noopener noreferrer">https://git-scm.com/book/es/v2</a></li>
+    <li><strong>Linus Torvalds</strong>, «Tech Talk: Linux and Git», Google, 2007 (vídeo): <a href="https://www.youtube.com/watch?v=4XpnKHJAok8" target="_blank" rel="noopener noreferrer">Ver en YouTube</a></li>
+    <li><strong>Comparativa técnica de sistemas VCS:</strong> <a href="https://en.wikipedia.org/wiki/Comparison_of_version-control_software" target="_blank" rel="noopener noreferrer">Wikipedia — Comparison of version-control software</a></li>
+    <li><strong>Artículos fundacionales:</strong> Marc Rochkind, <em>The Source Code Control System</em> (1975); Walter Tichy, <em>RCS — A System for Version Control</em> (1985).</li>
+    <li><strong>Práctica interactiva:</strong> <a href="https://learngitbranching.js.org/" target="_blank" rel="noopener noreferrer">Learn Git Branching</a> y <a href="https://ohmygit.org/" target="_blank" rel="noopener noreferrer">Oh My Git!</a></li>
+  </ul>
+
+  <!-- ========================================================================= -->
+  <!-- SECCIÓN 2: GIT - MODELO MENTAL Y COMANDOS                                 -->
+  <!-- ========================================================================= -->
+  <div class="page-break"></div>
+  <div class="pdf-section">2. Git: Modelo Mental y Comandos</div>
+
+  <h2>2.1. La idea que lo explica todo: fotos, no deltas</h2>
+  <p>Mientras los sistemas clásicos pensaban la historia como una cadena de diferencias (<em>deltas</em>) aplicadas archivo a archivo, el modelo mental de Git se basa en <strong>instantáneas (fotos) completas</strong> del proyecto identificadas criptográficamente por su hash, sobre las cuales las ramas son simples punteros ligeros.</p>
+
+  <h3>Los 10 conceptos esenciales de Git y GitHub</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 10%;">N.º</th>
+        <th style="width: 22%;">Concepto</th>
+        <th style="width: 30%;">Resumen visual</th>
+        <th style="width: 38%;">Qué hace en el flujo de trabajo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>01</strong></td>
+        <td><code>COMMIT</code></td>
+        <td>Guarda una foto (p. ej. <code>a3f921a</code>)</td>
+        <td>Registra una instantánea inmutable del estado del proyecto en un momento dado.</td>
+      </tr>
+      <tr>
+        <td><strong>02</strong></td>
+        <td><code>BRANCH</code></td>
+        <td>Trabajo en paralelo</td>
+        <td>Crea una línea de desarrollo independiente mediante un puntero ligero a un commit.</td>
+      </tr>
+      <tr>
+        <td><strong>03</strong></td>
+        <td><code>MERGE</code></td>
+        <td>Une dos ramas</td>
+        <td>Reconcilia los historiales de dos ramas creando (o avanzando) un punto de unión.</td>
+      </tr>
+      <tr>
+        <td><strong>04</strong></td>
+        <td><code>REBASE</code></td>
+        <td>Reaplica sobre <code>main</code></td>
+        <td>Recoloca los commits de una rama sobre otra base para mantener un historial lineal.</td>
+      </tr>
+      <tr>
+        <td><strong>05</strong></td>
+        <td><code>CHERRY-PICK</code></td>
+        <td>Copia un commit</td>
+        <td>Aplica los cambios de un commit específico de otra rama directamente en la rama actual.</td>
+      </tr>
+      <tr>
+        <td><strong>06</strong></td>
+        <td><code>STASH</code></td>
+        <td>Aparta tus cambios</td>
+        <td>Guarda temporalmente modificaciones sin confirmar para limpiar el directorio de trabajo.</td>
+      </tr>
+      <tr>
+        <td><strong>07</strong></td>
+        <td><code>TAG</code></td>
+        <td>Marca una versión (p. ej. <code>v1.0.0</code>)</td>
+        <td>Etiqueta de forma permanente un commit relevante, habitualmente un lanzamiento (<em>release</em>).</td>
+      </tr>
+      <tr>
+        <td><strong>08</strong></td>
+        <td><code>FORK</code></td>
+        <td>Copia un repo</td>
+        <td>Genera un clon remoto propio del repositorio en la forja para desarrollar cambios sin permisos en el original.</td>
+      </tr>
+      <tr>
+        <td><strong>09</strong></td>
+        <td><code>PULL REQUEST</code></td>
+        <td>Pide revisión (p. ej. <code>+12 -3</code>)</td>
+        <td>Propone fusionar una rama o fork en el repositorio destino con revisión de diff, comentarios y CI.</td>
+      </tr>
+      <tr>
+        <td><strong>10</strong></td>
+        <td><code>STACKED PRs</code></td>
+        <td>PRs pequeños en cadena</td>
+        <td>Divide una funcionalidad grande en varios Pull Requests pequeños y dependientes para facilitar la revisión.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ========================================================================= -->
+  <!-- SECCIÓN 3: MARKDOWN                                                       -->
+  <!-- ========================================================================= -->
+  <div class="page-break"></div>
+  <div class="pdf-section">3. Markdown</div>
+
+  <h2>3.1. Qué es Markdown y por qué usarlo en proyectos software</h2>
+  <p>Markdown (creado en 2004 por John Gruber y Aaron Swartz) es un lenguaje de marcado ligero diseñado para escribir documentación técnica que pueda leerse fácilmente tal cual y convertirse sin esfuerzo a HTML.</p>
+  <ul>
+    <li><strong>Ventajas frente a procesadores de texto:</strong> es <strong>texto plano</strong>, completamente <strong>versionable</strong> con Git (diffs limpios línea a línea) y perfectamente <strong>legible sin renderizar</strong>.</li>
+    <li><strong>Diferencia entre Markdown estándar y GitHub Flavored Markdown (GFM):</strong> GFM es un superconjunto de la especificación estándar <strong>CommonMark</strong> que añade funcionalidades muy útiles en desarrollo software: tablas con alineación, bloques de código con resaltado de sintaxis, listas de tareas, tachado, alertas, etc.</li>
+  </ul>
+
+  <h2>3.2. Sintaxis Básica</h2>
+  <p>La sintaxis fundamental de Markdown cubre todos los elementos estructurales de un documento técnico: encabezados, énfasis, listas, enlaces, imágenes, citas, reglas horizontales y saltos de línea.</p>
+
+  <h3>Encabezados</h3>
+  <p>Se crean anteponiendo entre una y seis almohadillas (<code>#</code>) seguidas de un espacio:</p>
+  <pre><code># Título de nivel 1
+## Título de nivel 2
+### Título de nivel 3
+#### Título de nivel 4
+##### Título de nivel 5
+###### Título de nivel 6</code></pre>
+
+  <h3>Énfasis: negrita, cursiva, tachado y código en línea</h3>
+  <pre><code>**Texto en negrita**
+*Texto en cursiva*
+***Texto en negrita y cursiva***
+~~Texto tachado~~
+`texto en código en línea`</code></pre>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 45%;">Sintaxis Markdown</th>
+        <th style="width: 55%;">Resultado renderizado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>**Texto en negrita**</code></td>
+        <td><strong>Texto en negrita</strong></td>
+      </tr>
+      <tr>
+        <td><code>*Texto en cursiva*</code></td>
+        <td><em>Texto en cursiva</em></td>
+      </tr>
+      <tr>
+        <td><code>***Texto en negrita y cursiva***</code></td>
+        <td><strong><em>Texto en negrita y cursiva</em></strong></td>
+      </tr>
+      <tr>
+        <td><code>~~Texto tachado~~</code></td>
+        <td><del>Texto tachado</del></td>
+      </tr>
+      <tr>
+        <td><code>`texto en código en línea`</code></td>
+        <td><code>texto en código en línea</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Listas: no ordenadas, ordenadas y anidadas</h3>
+  <p>Para <strong>listas no ordenadas</strong> se usa <code>-</code> (también se puede usar <code>*</code> o <code>+</code>). Para <strong>listas ordenadas</strong> se utilizan números seguidos de punto. La <strong>anidación</strong> se consigue aplicando una sangría de <strong>2 o 4 espacios</strong>.</p>
+  <pre><code># Listas no ordenadas (también se puede usar * o +)
+- Elemento uno
+- Elemento dos
+- Elemento tres
+
+# Listas ordenadas
+1. Primer paso
+2. Segundo paso
+3. Tercer paso
+
+# Listas anidadas (sangría de 2 o 4 espacios)
+- Elemento principal 1
+  - Subelemento 1.1
+  - Subelemento 1.2
+    - Subelemento 1.2.1
+- Elemento principal 2</code></pre>
+
+  <h3>Enlaces e Imágenes</h3>
+  <p>Los enlaces siguen el formato <code>[texto](destino)</code> y las imágenes añaden un signo de exclamación delante: <code>![texto alternativo](ruta_o_url)</code>.</p>
+  <pre><code>[Documentación oficial de Git](https://git-scm.com/doc)
+[Ir a la sección Uso](#Uso)
+
+![Logotipo de Git](https://git-scm.com/images/logo@2x.png)</code></pre>
+  <ul>
+    <li><strong>Enlace externo:</strong> <code>[Documentación oficial de Git](https://git-scm.com/doc)</code> apunta a una URL externa.</li>
+    <li><strong>Enlace interno:</strong> <code>[Ir a la sección Uso](#Uso)</code> salta dentro del mismo documento al encabezado <code>## Uso</code>.</li>
+    <li><strong>Texto alternativo en imágenes:</strong> es fundamental por accesibilidad y se muestra en caso de que la imagen no pueda cargarse.</li>
+  </ul>
+
+  <h3>Citas en bloque y regla horizontal</h3>
+  <p>Las citas se construyen con el símbolo <code>&gt;</code> al inicio de cada línea. El resultado es un bloque de cita con una barra vertical a la izquierda. Las <strong>reglas horizontales</strong> se dibujan con <code>---</code>, <code>***</code> o <code>___</code>.</p>
+  <pre><code>&gt; Esto es una cita.
+&gt;
+&gt; Puede tener varios párrafos.
+&gt;
+&gt; &gt; Y también se puede anidar otra cita.
+
+---
+***
+___</code></pre>
+
+  <h3>Saltos de línea y párrafos</h3>
+  <p>Para separar párrafos se deja una <strong>línea en blanco</strong>. Para forzar un salto de línea dentro del mismo párrafo se añaden <strong>dos espacios</strong> al final de la línea o una <strong>barra invertida (<code>\</code>)</strong>:</p>
+  <pre><code>Este es el primer párrafo.
+
+Este es el segundo párrafo, separado por una línea en blanco.
+
+Esta línea termina con dos espacios.  
+Y esta es la siguiente línea del mismo párrafo.
+
+Esta línea termina con barra invertida.\
+Y esta también sigue en la misma línea visual.</code></pre>
+
+  <h2>3.3. Sintaxis Extendida (GFM)</h2>
+
+  <h3>Tablas con alineación</h3>
+  <p>En GitHub Flavored Markdown las tablas se construyen con barras verticales (<code>|</code>) y una segunda línea separadora de guiones donde la posición de los dos puntos (<code>:</code>) fija la alineación de cada columna:</p>
+  <ul>
+    <li><code>:---</code> &rarr; alineado a la izquierda.</li>
+    <li><code>:---:</code> &rarr; centrado.</li>
+    <li><code>---:</code> &rarr; alineado a la derecha.</li>
+  </ul>
+
+  <pre><code>| Comando | Descripción              |          Ejemplo |
+|:--------|:------------------------:|-----------------:|
+| `add`   | Añade cambios al staging |      `git add .` |
+| `commit`| Registra los cambios     | `git commit -m`  |
+| `push`  | Sube cambios al remoto   |       `git push` |</code></pre>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Resultado renderizado de la tabla</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align: left;">Comando</th>
+          <th style="text-align: center;">Descripción</th>
+          <th style="text-align: right;">Ejemplo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align: left;"><code>add</code></td>
+          <td style="text-align: center;">Añade cambios al staging</td>
+          <td style="text-align: right;"><code>git add .</code></td>
+        </tr>
+        <tr>
+          <td style="text-align: left;"><code>commit</code></td>
+          <td style="text-align: center;">Registra los cambios</td>
+          <td style="text-align: right;"><code>git commit -m</code></td>
+        </tr>
+        <tr>
+          <td style="text-align: left;"><code>push</code></td>
+          <td style="text-align: center;">Sube cambios al remoto</td>
+          <td style="text-align: right;"><code>git push</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Bloques de código con lenguaje</h3>
+  <p>Se delimitan con tres comillas invertidas (<code>```</code>). El identificador de lenguaje situado justo tras las comillas de apertura activa el resaltado de sintaxis:</p>
+  <pre><code>```bash
+git status
+git add .
+git commit -m "docs: actualiza README"
+```</code></pre>
+
+  <!-- ========================================================================= -->
+  <!-- SECCIÓN 3 ½: MERMAID EN MARKDOWN                                          -->
+  <!-- ========================================================================= -->
+  <div class="page-break"></div>
+  <div class="pdf-section">3 ½. Mermaid en Markdown</div>
+
+  <h2>3 ½.1. Qué es Mermaid y cómo incorporarlo en un archivo .md</h2>
+  <p><strong>Mermaid</strong> es una herramienta que permite generar diagramas a partir de <strong>texto plano</strong>, lo que resulta ideal para incorporar documentación visual directamente en archivos Markdown (<code>.md</code>) sin necesidad de herramientas externas de diseño. Su sintaxis es intuitiva y se renderiza automáticamente en plataformas como <strong>GitHub</strong>, <strong>GitLab</strong>, <strong>Obsidian</strong> y <strong>Visual Studio Code</strong> (con la extensión adecuada).</p>
+
+  <h3>Cómo incluir un diagrama Mermaid</h3>
+  <p>Basta con escribir un bloque de código delimitado por tres acentos graves (<code>```</code>) e indicar el lenguaje <code>mermaid</code>. El contenido interno seguirá la sintaxis específica del tipo de diagrama deseado:</p>
+  <pre><code>```mermaid
+flowchart TD
+    A[Inicio] --&gt; B[Proceso]
+    B --&gt; C[Fin]
+```</code></pre>
+
+  <h2>3 ½.2. Diagrama de flujo (Flowchart) – Lógica de un programa</h2>
+  <p>Permite modelar algoritmos, ramificaciones condicionales y flujos de ejecución con distintas formas de nodo (<code>([...])</code> para inicio/fin, <code>[/.../]</code> para entrada/salida, <code>{...}</code> para decisión y <code>[...]</code> para procesos):</p>
+
+  <pre><code>flowchart TD
+    A([Inicio]) --&gt; B[/Leer número/]
+    B --&gt; C{¿Es par?}
+    C --&gt;|Sí| D[Mostrar "Par"]
+    C --&gt;|No| E[Mostrar "Impar"]
+    D --&gt; F([Fin])
+    E --&gt; F</code></pre>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Renderizado visual del Flowchart</div>
+    <div style="display:flex;justify-content:center;padding:0.5rem 0;overflow-x:auto;">
+      <svg viewBox="0 0 380 410" width="380" height="410" role="img" aria-label="Diagrama de flujo: comprobar si un número es par o impar" style="max-width:100%;height:auto;">
+        <defs>
+          <marker id="arrow-fc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--txt2, #94a3b8)" />
+          </marker>
+        </defs>
+        <!-- Inicio -->
+        <rect x="145" y="10" width="90" height="36" rx="18" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.6"/>
+        <text x="190" y="33" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13" font-weight="600">Inicio</text>
+        <!-- Flecha 1 -->
+        <line x1="190" y1="46" x2="190" y2="80" stroke="var(--txt2, #94a3b8)" stroke-width="1.5" marker-end="url(#arrow-fc)"/>
+        <!-- Leer número -->
+        <polygon points="122,82 272,82 258,124 108,124" fill="var(--panel, #0f172a)" stroke="var(--line, #1e3a5f)" stroke-width="1.6"/>
+        <text x="190" y="108" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13">/Leer número/</text>
+        <!-- Flecha 2 -->
+        <line x1="190" y1="124" x2="190" y2="154" stroke="var(--txt2, #94a3b8)" stroke-width="1.5" marker-end="url(#arrow-fc)"/>
+        <!-- Decisión ¿Es par? -->
+        <polygon points="190,156 244,200 190,244 136,200" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.6"/>
+        <text x="190" y="204" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="12.5" font-weight="600">¿Es par?</text>
+        <!-- Rama Sí -->
+        <path d="M 156 218 Q 100 242 96 286" fill="none" stroke="var(--txt2, #94a3b8)" stroke-width="1.5" marker-end="url(#arrow-fc)"/>
+        <rect x="97" y="242" width="26" height="20" rx="4" fill="var(--panel2, #1e293b)" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <text x="110" y="256" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="11.5">Sí</text>
+        <!-- Rama No -->
+        <path d="M 224 218 Q 280 242 284 286" fill="none" stroke="var(--txt2, #94a3b8)" stroke-width="1.5" marker-end="url(#arrow-fc)"/>
+        <rect x="256" y="242" width="28" height="20" rx="4" fill="var(--panel2, #1e293b)" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <text x="270" y="256" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="11.5">No</text>
+        <!-- Mostrar Par -->
+        <rect x="24" y="288" width="144" height="40" rx="4" fill="var(--panel, #0f172a)" stroke="var(--line, #1e3a5f)" stroke-width="1.6"/>
+        <text x="96" y="313" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13">Mostrar Par</text>
+        <!-- Mostrar Impar -->
+        <rect x="212" y="288" width="144" height="40" rx="4" fill="var(--panel, #0f172a)" stroke="var(--line, #1e3a5f)" stroke-width="1.6"/>
+        <text x="284" y="313" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13">Mostrar Impar</text>
+        <!-- Flechas a Fin -->
+        <path d="M 96 328 Q 98 370 154 380" fill="none" stroke="var(--txt2, #94a3b8)" stroke-width="1.5" marker-end="url(#arrow-fc)"/>
+        <path d="M 284 328 Q 282 370 226 380" fill="none" stroke="var(--txt2, #94a3b8)" stroke-width="1.5" marker-end="url(#arrow-fc)"/>
+        <!-- Fin -->
+        <rect x="156" y="362" width="68" height="36" rx="18" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.6"/>
+        <text x="190" y="385" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13" font-weight="600">Fin</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2>3 ½.3. Diagrama de secuencia (Sequence Diagram) – Comunicación en una pila de red</h2>
+  <p>Representa el intercambio cronológico de mensajes entre participantes. Las flechas sólidas (<code>-&gt;&gt;</code>) indican peticiones y las discontinuas (<code>--&gt;&gt;</code>) respuestas:</p>
+
+  <pre><code>sequenceDiagram
+    participant Cliente
+    participant Servidor
+    participant BD as Base de Datos
+
+    Cliente-&gt;&gt;Servidor: GET /usuarios/1
+    Servidor-&gt;&gt;BD: SELECT * FROM usuarios WHERE id=1
+    BD--&gt;&gt;Servidor: Datos del usuario
+    Servidor--&gt;&gt;Cliente: 200 OK (JSON)</code></pre>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Renderizado visual del Sequence Diagram</div>
+    <div style="display:flex;justify-content:center;padding:0.5rem 0;overflow-x:auto;">
+      <svg viewBox="0 0 640 310" width="640" height="310" role="img" aria-label="Diagrama de secuencia entre Cliente, Servidor y Base de Datos" style="max-width:100%;height:auto;">
+        <defs>
+          <marker id="arrow-seq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--txt2, #94a3b8)" />
+          </marker>
+        </defs>
+        <!-- Líneas de vida -->
+        <line x1="90" y1="54" x2="90" y2="254" stroke="var(--line, #1e3a5f)" stroke-width="1.6"/>
+        <line x1="280" y1="54" x2="280" y2="254" stroke="var(--line, #1e3a5f)" stroke-width="1.6"/>
+        <line x1="545" y1="54" x2="545" y2="254" stroke="var(--line, #1e3a5f)" stroke-width="1.6"/>
+        <!-- Cajas superiores -->
+        <rect x="25" y="14" width="130" height="40" rx="5" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.5"/>
+        <text x="90" y="39" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13" font-weight="600">Cliente</text>
+        <rect x="215" y="14" width="130" height="40" rx="5" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.5"/>
+        <text x="280" y="39" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13" font-weight="600">Servidor</text>
+        <rect x="475" y="14" width="140" height="40" rx="5" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.5"/>
+        <text x="545" y="39" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13" font-weight="600">Base de Datos</text>
+        <!-- Mensaje 1 -->
+        <text x="185" y="92" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="12">GET /usuarios/1</text>
+        <line x1="90" y1="100" x2="278" y2="100" stroke="var(--txt2, #94a3b8)" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+        <!-- Mensaje 2 -->
+        <text x="412" y="136" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="11.5">SELECT * FROM usuarios WHERE id=1</text>
+        <line x1="280" y1="144" x2="543" y2="144" stroke="var(--txt2, #94a3b8)" stroke-width="1.6" marker-end="url(#arrow-seq)"/>
+        <!-- Mensaje 3 -->
+        <text x="412" y="180" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="12">Datos del usuario</text>
+        <line x1="545" y1="188" x2="282" y2="188" stroke="var(--txt2, #94a3b8)" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-seq)"/>
+        <!-- Mensaje 4 -->
+        <text x="185" y="222" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="12">200 OK (JSON)</text>
+        <line x1="280" y1="230" x2="92" y2="230" stroke="var(--txt2, #94a3b8)" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-seq)"/>
+        <!-- Cajas inferiores -->
+        <rect x="25" y="254" width="130" height="40" rx="5" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.5"/>
+        <text x="90" y="279" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13" font-weight="600">Cliente</text>
+        <rect x="215" y="254" width="130" height="40" rx="5" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.5"/>
+        <text x="280" y="279" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13" font-weight="600">Servidor</text>
+        <rect x="475" y="254" width="140" height="40" rx="5" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.5"/>
+        <text x="545" y="279" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13" font-weight="600">Base de Datos</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2>3 ½.4. Diagrama entidad-relación (ER) – Esquema de base de datos</h2>
+  <p>Define entidades, atributos (con claves <code>PK</code> y <code>FK</code>) y cardinalidades mediante notación de pata de gallo (<code>||--o{</code> uno a cero o muchos; <code>||--|{</code> uno a uno o muchos):</p>
+
+  <pre><code>erDiagram
+    CLIENTE ||--o{ PEDIDO : realiza
+    PEDIDO ||--|{ LINEA_PEDIDO : contiene
+    PRODUCTO ||--o{ LINEA_PEDIDO : aparece_en
+
+    CLIENTE {
+        int id_cliente PK
+        string nombre
+        string email
+    }
+    PEDIDO {
+        int id_pedido PK
+        date fecha
+        int id_cliente FK
+    }
+    PRODUCTO {
+        int id_producto PK
+        string nombre
+        float precio
+    }</code></pre>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Renderizado visual del Diagrama ER</div>
+    <div style="display:flex;justify-content:center;padding:0.5rem 0;overflow-x:auto;">
+      <svg viewBox="0 0 540 430" width="540" height="430" role="img" aria-label="Diagrama entidad-relación de CLIENTE, PEDIDO, PRODUCTO y LINEA_PEDIDO" style="max-width:100%;height:auto;">
+        <!-- CLIENTE -->
+        <rect x="30" y="14" width="190" height="114" rx="4" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.5"/>
+        <text x="125" y="36" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13" font-weight="700">CLIENTE</text>
+        <line x1="30" y1="44" x2="220" y2="44" stroke="var(--line, #1e3a5f)" stroke-width="1.2"/>
+        <line x1="30" y1="72" x2="220" y2="72" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <line x1="30" y1="100" x2="220" y2="100" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <line x1="84" y1="44" x2="84" y2="128" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <line x1="178" y1="44" x2="178" y2="128" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <text x="40" y="63" fill="var(--txt2, #94a3b8)" font-size="11.5">int</text>
+        <text x="92" y="63" fill="var(--txt, #f0f6ff)" font-size="11.5">id_cliente</text>
+        <text x="188" y="63" fill="var(--accent, #38bdf8)" font-size="11.5" font-weight="700">PK</text>
+        <text x="40" y="91" fill="var(--txt2, #94a3b8)" font-size="11.5">string</text>
+        <text x="92" y="91" fill="var(--txt, #f0f6ff)" font-size="11.5">nombre</text>
+        <text x="40" y="119" fill="var(--txt2, #94a3b8)" font-size="11.5">string</text>
+        <text x="92" y="119" fill="var(--txt, #f0f6ff)" font-size="11.5">email</text>
+
+        <!-- Relación CLIENTE ||--o{ PEDIDO -->
+        <line x1="125" y1="128" x2="125" y2="196" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <line x1="118" y1="136" x2="132" y2="136" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <line x1="118" y1="142" x2="132" y2="142" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <circle cx="125" cy="180" r="4.5" fill="var(--panel, #0f172a)" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <line x1="125" y1="185" x2="115" y2="196" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <line x1="125" y1="185" x2="135" y2="196" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <rect x="98" y="152" width="54" height="18" rx="4" fill="var(--panel2, #1e293b)"/>
+        <text x="125" y="165" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="11">realiza</text>
+
+        <!-- PEDIDO -->
+        <rect x="30" y="196" width="190" height="114" rx="4" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.5"/>
+        <text x="125" y="218" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13" font-weight="700">PEDIDO</text>
+        <line x1="30" y1="226" x2="220" y2="226" stroke="var(--line, #1e3a5f)" stroke-width="1.2"/>
+        <line x1="30" y1="254" x2="220" y2="254" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <line x1="30" y1="282" x2="220" y2="282" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <line x1="84" y1="226" x2="84" y2="310" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <line x1="178" y1="226" x2="178" y2="310" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <text x="40" y="245" fill="var(--txt2, #94a3b8)" font-size="11.5">int</text>
+        <text x="92" y="245" fill="var(--txt, #f0f6ff)" font-size="11.5">id_pedido</text>
+        <text x="188" y="245" fill="var(--accent, #38bdf8)" font-size="11.5" font-weight="700">PK</text>
+        <text x="40" y="273" fill="var(--txt2, #94a3b8)" font-size="11.5">date</text>
+        <text x="92" y="273" fill="var(--txt, #f0f6ff)" font-size="11.5">fecha</text>
+        <text x="40" y="301" fill="var(--txt2, #94a3b8)" font-size="11.5">int</text>
+        <text x="92" y="301" fill="var(--txt, #f0f6ff)" font-size="11.5">id_cliente</text>
+        <text x="188" y="301" fill="var(--warn, #fb923c)" font-size="11.5" font-weight="700">FK</text>
+
+        <!-- PRODUCTO -->
+        <rect x="315" y="196" width="195" height="114" rx="4" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.5"/>
+        <text x="412" y="218" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="13" font-weight="700">PRODUCTO</text>
+        <line x1="315" y1="226" x2="510" y2="226" stroke="var(--line, #1e3a5f)" stroke-width="1.2"/>
+        <line x1="315" y1="254" x2="510" y2="254" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <line x1="315" y1="282" x2="510" y2="282" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <line x1="369" y1="226" x2="369" y2="310" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <line x1="468" y1="226" x2="468" y2="310" stroke="var(--line, #1e3a5f)" stroke-width="1"/>
+        <text x="325" y="245" fill="var(--txt2, #94a3b8)" font-size="11.5">int</text>
+        <text x="377" y="245" fill="var(--txt, #f0f6ff)" font-size="11.5">id_producto</text>
+        <text x="478" y="245" fill="var(--accent, #38bdf8)" font-size="11.5" font-weight="700">PK</text>
+        <text x="325" y="273" fill="var(--txt2, #94a3b8)" font-size="11.5">string</text>
+        <text x="377" y="273" fill="var(--txt, #f0f6ff)" font-size="11.5">nombre</text>
+        <text x="325" y="301" fill="var(--txt2, #94a3b8)" font-size="11.5">float</text>
+        <text x="377" y="301" fill="var(--txt, #f0f6ff)" font-size="11.5">precio</text>
+
+        <!-- Relaciones hacia LINEA_PEDIDO -->
+        <path d="M 125 310 Q 130 358 205 384" fill="none" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <line x1="118" y1="319" x2="132" y2="319" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <line x1="118" y1="325" x2="132" y2="325" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <line x1="186" y1="370" x2="180" y2="386" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <line x1="191" y1="379" x2="205" y2="375" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <line x1="191" y1="379" x2="205" y2="393" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <rect x="108" y="335" width="60" height="18" rx="4" fill="var(--panel2, #1e293b)"/>
+        <text x="138" y="348" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="11">contiene</text>
+
+        <path d="M 412 310 Q 406 358 335 384" fill="none" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <line x1="405" y1="319" x2="419" y2="319" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <line x1="405" y1="325" x2="419" y2="325" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <circle cx="355" cy="375" r="4.5" fill="var(--panel, #0f172a)" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <line x1="349" y1="378" x2="335" y2="374" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <line x1="349" y1="378" x2="335" y2="392" stroke="var(--txt2, #94a3b8)" stroke-width="1.5"/>
+        <rect x="364" y="335" width="76" height="18" rx="4" fill="var(--panel2, #1e293b)"/>
+        <text x="402" y="348" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="11">aparece_en</text>
+
+        <!-- LINEA_PEDIDO -->
+        <rect x="205" y="362" width="130" height="52" rx="4" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.5"/>
+        <text x="270" y="393" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="12.5" font-weight="700">LINEA_PEDIDO</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2>3 ½.5. Diagrama de clases (Class Diagram) – Diseño orientado a objetos</h2>
+  <p>Modela clases con sus atributos, métodos, visibilidad (<code>+</code> público) y relaciones de herencia (<code>&lt;|--</code>):</p>
+
+  <pre><code>classDiagram
+    class Animal {
+        +String nombre
+        +int edad
+        +comer()
+        +dormir()
+    }
+    class Perro {
+        +String raza
+        +ladrar()
+    }
+    class Gato {
+        +bool esIndependiente
+        +maullar()
+    }
+
+    Animal &lt;|-- Perro
+    Animal &lt;|-- Gato</code></pre>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Renderizado visual del Class Diagram</div>
+    <div style="display:flex;justify-content:center;padding:0.5rem 0;overflow-x:auto;">
+      <svg viewBox="0 0 460 355" width="460" height="355" role="img" aria-label="Diagrama de clases: Animal con subclases Perro y Gato" style="max-width:100%;height:auto;">
+        <defs>
+          <marker id="arrow-cls" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+            <path d="M 1 1 L 13 7 L 1 13 z" fill="var(--panel, #0f172a)" stroke="var(--txt2, #94a3b8)" stroke-width="1.5" />
+          </marker>
+        </defs>
+        <!-- Clase Animal -->
+        <rect x="145" y="14" width="170" height="148" rx="4" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.6"/>
+        <text x="230" y="38" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="14" font-weight="700">Animal</text>
+        <line x1="145" y1="48" x2="315" y2="48" stroke="var(--line, #1e3a5f)" stroke-width="1.2"/>
+        <text x="158" y="70" fill="var(--txt, #f0f6ff)" font-size="12.5">+String nombre</text>
+        <text x="158" y="92" fill="var(--txt, #f0f6ff)" font-size="12.5">+int edad</text>
+        <line x1="145" y1="104" x2="315" y2="104" stroke="var(--line, #1e3a5f)" stroke-width="1.2"/>
+        <text x="158" y="126" fill="var(--txt, #f0f6ff)" font-size="12.5">+comer()</text>
+        <text x="158" y="148" fill="var(--txt, #f0f6ff)" font-size="12.5">+dormir()</text>
+
+        <!-- Flechas de herencia -->
+        <path d="M 110 222 Q 112 184 145 162" fill="none" stroke="var(--txt2, #94a3b8)" stroke-width="1.5" marker-end="url(#arrow-cls)"/>
+        <path d="M 350 222 Q 348 184 315 162" fill="none" stroke="var(--txt2, #94a3b8)" stroke-width="1.5" marker-end="url(#arrow-cls)"/>
+
+        <!-- Clase Perro -->
+        <rect x="25" y="222" width="170" height="118" rx="4" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.6"/>
+        <text x="110" y="246" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="14" font-weight="700">Perro</text>
+        <line x1="25" y1="256" x2="195" y2="256" stroke="var(--line, #1e3a5f)" stroke-width="1.2"/>
+        <text x="38" y="280" fill="var(--txt, #f0f6ff)" font-size="12.5">+String raza</text>
+        <line x1="25" y1="296" x2="195" y2="296" stroke="var(--line, #1e3a5f)" stroke-width="1.2"/>
+        <text x="38" y="322" fill="var(--txt, #f0f6ff)" font-size="12.5">+ladrar()</text>
+
+        <!-- Clase Gato -->
+        <rect x="245" y="222" width="190" height="118" rx="4" fill="var(--panel, #0f172a)" stroke="var(--accent, #38bdf8)" stroke-width="1.6"/>
+        <text x="340" y="246" text-anchor="middle" fill="var(--txt, #f0f6ff)" font-size="14" font-weight="700">Gato</text>
+        <line x1="245" y1="256" x2="435" y2="256" stroke="var(--line, #1e3a5f)" stroke-width="1.2"/>
+        <text x="258" y="280" fill="var(--txt, #f0f6ff)" font-size="12.5">+bool esIndependiente</text>
+        <line x1="245" y1="296" x2="435" y2="296" stroke="var(--line, #1e3a5f)" stroke-width="1.2"/>
+        <text x="258" y="322" fill="var(--txt, #f0f6ff)" font-size="12.5">+maullar()</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- APÉNDICE: MATERIAL GRÁFICO ORIGINAL                                       -->
+  <!-- ========================================================================= -->
+  <div class="page-break"></div>
+  <div class="pdf-section">Apéndice: Registro y Descripción de Contenido Gráfico Original</div>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Contenido Visual e Infografías de la Presentación</div>
+    <ul>
+      <li><strong>Diapositiva 14 (Infografía «10 Conceptos de Git y GitHub»):</strong> Tarjeta visual oscura con diez mini-diagramas de nodos y ramas que resumen <code>COMMIT</code>, <code>BRANCH</code>, <code>MERGE</code>, <code>REBASE</code>, <code>CHERRY-PICK</code>, <code>STASH</code>, <code>TAG</code>, <code>FORK</code>, <code>PULL REQUEST</code> y <code>STACKED PRs</code>.</li>
+      <li><strong>Diapositiva 27 (Renderizado Flowchart Mermaid):</strong> Esquema de flujo vertical que ilustra la comprobación de paridad de un número (<code>Inicio</code> &rarr; <code>/Leer número/</code> &rarr; <code>¿Es par?</code> &rarr; <code>Mostrar Par</code> / <code>Mostrar Impar</code> &rarr; <code>Fin</code>), reproducido en SVG en el apartado 3 ½.2.</li>
+      <li><strong>Diapositiva 28 (Renderizado Sequence Diagram Mermaid):</strong> Diagrama de secuencia entre <code>Cliente</code>, <code>Servidor</code> y <code>Base de Datos</code> para la petición <code>GET /usuarios/1</code> y respuesta <code>200 OK (JSON)</code>, reproducido en SVG en el apartado 3 ½.3.</li>
+      <li><strong>Diapositiva 29 (Renderizado ER Diagram Mermaid):</strong> Esquema entidad-relación de las tablas <code>CLIENTE</code>, <code>PEDIDO</code>, <code>PRODUCTO</code> y <code>LINEA_PEDIDO</code> con claves <code>PK</code>/<code>FK</code> y cardinalidades, reproducido en SVG en el apartado 3 ½.4.</li>
+      <li><strong>Diapositiva 30 (Renderizado Class Diagram Mermaid):</strong> Diagrama UML de clases con la superclase <code>Animal</code> y las subclases <code>Perro</code> y <code>Gato</code>, reproducido en SVG en el apartado 3 ½.5.</li>
+    </ul>
+  </div>
+
+  </template>
+  <script>
+    window.TEMA_CONFIG = {"moduloNombre":"Administración de Sistemas (Optativa)","moduloHref":"../index.html","subtitulo":"Resumen Completo: UT 3 - Control de versiones. Markdown + Git + GitHub | IES Valle del Jerte","mode":"standard","defaultLang":"code","modulo":"OPTATIVA","extraLinks":[],"titulo":"Administración Básica de Sistemas (DAM / DAW)"};
+  </script>
+  <script src="../../../script/tema-spa.js"></script>
+</body>
+</html>
