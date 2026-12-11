@@ -1,6 +1,12 @@
 window.TEMA_CONFIG = {
   mode: "tailwind",
-  extraLinks: [],
+  extraLinks: [
+    {
+      label: "Ejercicios UT4",
+      href: "Ejercicios_DI_UT04.html",
+      title: "Abrir Ejercicios Resueltos y Guías Paso a Paso de UT 4 (Jaspersoft Studio)"
+    }
+  ],
   moduloHref: "../index.html",
   subtitulo: "Desarrollo de Interfaces (2º DAM) · Jaspersoft Studio, MySQL Connector/J, Bandas, Parámetros $P{}, Variables $V{}, Agrupaciones y Gráficos",
   defaultLang: "sql",

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios Resueltos — Creación de Informes con Jaspersoft Studio (DI · UT 04)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='1'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0%25'%20stop-color='%232563eb'/%3E%3Cstop%20offset='52%25'%20stop-color='%233b82f6'/%3E%3Cstop%20offset='100%25'%20stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%230f172a'%20stroke='url%28%23g%29'%20stroke-width='1.8'/%3E%3Cg%20transform=%22translate%286,6%29%20scale%280.833%29%22%20fill=%22none%22%20stroke=%22%23e879f9%22%20stroke-width=%222.2%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%223%22%20y=%223%22%20width=%2218%22%20height=%2218%22%20rx=%222.5%22/%3E%3Cline%20x1=%223%22%20y1=%229%22%20x2=%2221%22%20y2=%229%22/%3E%3Cline%20x1=%229%22%20y1=%2221%22%20x2=%229%22%20y2=%229%22/%3E%3C/g%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Inter y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../../script/DI/Ejercicios_DI_UT04-1.js"></script>
+  <link rel="stylesheet" href="../../../css/DI/Ejercicios_DI_UT04.css" />
+</head>
+
+<body class="bg-lightBg text-lightText dark:bg-ideBg dark:text-ideText font-sans antialiased selection:bg-kotlin/30 transition-colors duration-200 overflow-x-hidden">
+
+  <!-- Toast de notificación (sin alert) -->
+  <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-950 text-white border border-android/40 shadow-2xl text-sm font-medium">
+      <svg class="w-4 h-4 text-android shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span id="toast-text">Código copiado al portapapeles</span>
+    </div>
+  </div>
+
+  <!-- Overlay móvil para Sidebar -->
+  <div id="mobile-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+  <!-- Barra superior móvil -->
+  <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-white/90 dark:bg-ideSurface/95 backdrop-blur-md border-b border-slate-200 dark:border-ideBorder">
+    <div class="flex items-center gap-2.5">
+      <button onclick="toggleMobileSidebar(true)" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-ideCard transition" aria-label="Abrir índice">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="flex items-center gap-2">
+        <svg class="w-6 h-6 text-diPink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2.5"/>
+          <line x1="3" y1="9" x2="21" y2="9"/>
+          <line x1="9" y1="21" x2="9" y2="9"/>
+        </svg>
+        <span class="font-bold text-sm tracking-tight text-slate-900 dark:text-white">DI · UT 04 Informes</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="DI-UT04.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 dark:bg-ideCard border border-slate-200 dark:border-ideBorder hover:border-kotlin text-xs font-semibold text-slate-700 dark:text-slate-200 transition" title="Volver a Teoría UT 04">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Teoría UT4</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Botón flotante de cambio de tema abajo a la derecha (solo icono) -->
+  <button id="theme-toggle" type="button" onclick="toggleTheme()" class="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full bg-white dark:bg-ideCard border border-slate-200 dark:border-ideBorder hover:border-diPink text-slate-700 dark:text-slate-300 shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95" aria-label="Cambiar tema" title="Cambiar modo claro / oscuro">
+    <svg class="w-5 h-5 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg class="w-5 h-5 block dark:hidden text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+
+  <div class="flex min-h-screen">
+    <!-- GATILLO FLOTANTE DE DI (visible cuando el menú lateral está escondido) -->
+    <button
+      id="sidebar-di-trigger"
+      type="button"
+      onmouseenter="showSidebarFromHover()"
+      onclick="toggleDesktopSidebar(false)"
+      title="Pasa el ratón o haz clic para mostrar el índice"
+      aria-label="Mostrar índice de ejercicios"
+      class="hidden fixed top-4 left-4 z-40 w-11 h-11 rounded-xl bg-lightCard/95 dark:bg-ideSurface/95 backdrop-blur-md border border-diPink/40 shadow-lg shadow-diPink/15 items-center justify-center hover:scale-105 hover:border-diPink transition-all duration-200 cursor-pointer"
+    >
+      <svg class="w-6 h-6 text-diPink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2.5"/>
+        <line x1="3" y1="9" x2="21" y2="9"/>
+        <line x1="9" y1="21" x2="9" y2="9"/>
+      </svg>
+    </button>
+
+    <!-- BARRA LATERAL (Índice completo) -->
+    <aside
+      id="sidebar"
+      onmouseleave="handleSidebarMouseLeave()"
+      class="fixed lg:sticky top-0 left-0 z-50 lg:z-30 h-screen w-72 xl:w-80 shrink-0 bg-white dark:bg-ideSurface border-r border-slate-200 dark:border-ideBorder flex flex-col -translate-x-full lg:translate-x-0 transition-all duration-300 ease-out"
+    >
+      <!-- Cabecera Sidebar -->
+      <div class="p-4 border-b border-slate-200 dark:border-ideBorder flex items-center justify-between gap-2">
+        <a href="#top" onclick="toggleMobileSidebar(false)" class="flex items-center gap-3 group min-w-0">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-diPink/15 border border-diPink/30 flex items-center justify-center group-hover:scale-105 transition">
+            <svg class="w-6 h-6 text-diPink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2.5"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="text-sm font-bold text-slate-900 dark:text-white leading-tight truncate">Jaspersoft Docs</div>
+            <div id="sidebar-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">3 actividades · 12 recursos</div>
+          </div>
+        </a>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-ideCard" aria-label="Cerrar índice">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Leyenda rápida -->
+      <div class="px-4 py-2.5 border-b border-slate-200 dark:border-ideBorder bg-slate-50/70 dark:bg-ideBg/50 flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-medium">
+        <span class="flex items-center gap-1 text-emerald-600 dark:text-android">
+          <span class="w-2 h-2 rounded-full bg-android"></span>Guía
+        </span>
+        <span class="flex items-center gap-1 text-blue-600 dark:text-blue-300">
+          <span class="w-2 h-2 rounded-full bg-compose"></span>SQL
+        </span>
+        <span class="flex items-center gap-1 text-amber-600 dark:text-amberData">
+          <span class="w-2 h-2 rounded-full bg-amberData"></span>$P/$V
+        </span>
+        <span class="flex items-center gap-1 text-fuchsia-600 dark:text-diPink">
+          <span class="w-2 h-2 rounded-full bg-diPink"></span>.jrxml
+        </span>
+      </div>
+
+      <!-- Índice navegable generado por JS -->
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-4">
+        <!-- Se rellena dinámicamente -->
+      </nav>
+
+      <!-- Pie del Sidebar -->
+      <div class="p-3 border-t border-slate-200 dark:border-ideBorder text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
+        <span class="flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-diPink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          Jaspersoft Studio 7
+        </span>
+        <span class="px-2 py-0.5 rounded-md bg-diPink/15 text-fuchsia-700 dark:text-diPink font-semibold">DI · UT 04</span>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="top" class="flex-1 min-w-0">
+      <!-- HERO SECTION -->
+      <section class="hero-di-gradient relative overflow-hidden border-b border-lightBorder dark:border-ideBorder bg-lightCard dark:bg-ideCard">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-diPink/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-kotlin/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex items-start sm:items-center gap-5">
+              <!-- Icono animado de DI / Informes -->
+              <div class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-lightCard/90 dark:bg-ideCard/90 border border-lightBorder dark:border-ideBorder flex items-center justify-center shadow-lg shadow-diPink/15 animate-floatSlow">
+                <svg class="w-10 h-10 sm:w-12 sm:h-12 text-diPink drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                  <polyline points="10 9 9 9 8 9"/>
+                </svg>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-diPink/15 text-fuchsia-700 dark:text-diPink border border-diPink/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-diPink"></span>
+                    Jaspersoft Studio 7
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-compose/15 text-blue-700 dark:text-blue-300 border border-compose/30">
+                    MySQL · SQL
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-android/15 text-emerald-700 dark:text-android border border-android/30">
+                    JasperReports (.jrxml)
+                  </span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-lightText dark:text-ideText">
+                  Ejercicios Resueltos — <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#e879f9] via-[#3b82f6] to-[#06b6d4]">Informes UT 04</span>
+                </h1>
+                <p class="mt-1.5 text-sm sm:text-base font-medium text-lightMuted dark:text-ideMuted">
+                  Desarrollo de Interfaces (2º DAM) · Guías paso a paso, consultas SQL, expresiones <code>$P{}/$V{}</code> y plantillas <code>.jrxml</code>
+                </p>
+              </div>
+            </div>
+
+            <!-- Botón de Volver a Teoría en escritorio -->
+            <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+              <a href="DI-UT04.html" class="btn-top-di-gradient inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white shadow-md shadow-kotlin/25 hover:brightness-110 transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Volver a la teoría (UT 04)</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Nota explicativa -->
+          <div class="mt-6 p-4 rounded-xl bg-white/80 dark:bg-ideCard/80 border border-slate-200 dark:border-ideBorder flex items-start gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <svg class="w-5 h-5 text-compose shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <p>
+              Incluye la resolución explicada paso a paso de las 3 actividades prácticas de <strong class="text-slate-900 dark:text-white font-semibold">UNIDAD04</strong> (<strong class="text-slate-900 dark:text-white font-semibold">Catálogo de juegos</strong>, <strong class="text-slate-900 dark:text-white font-semibold">Grupos en el catálogo</strong> y <strong class="text-slate-900 dark:text-white font-semibold">Spotify Wrapped</strong>): checklist de requisitos del PDF, pasos exactos en Jaspersoft Studio, consultas <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-ideBg">SQL</code>, expresiones <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-ideBg">$P{} / $V{}</code>, configuración de gráficos y código completo <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-ideBg">.jrxml</code> listo para copiar.
+            </p>
+          </div>
+
+          <!-- Tarjetas de estadísticas -->
+          <div id="stats-grid" class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <!-- Rellenadas dinámicamente -->
+          </div>
+        </div>
+      </section>
+
+      <!-- BARRA DE BÚSQUEDA Y FILTROS (Sticky) -->
+      <section class="sticky top-[57px] lg:top-0 z-20 bg-white/90 dark:bg-ideBg/90 backdrop-blur-md border-b border-slate-200 dark:border-ideBorder">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-3">
+          <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <!-- Buscador -->
+            <div class="relative flex-1 max-w-xl">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Buscar por actividad, paso, SQL, parámetro o código (ej. precioMax, GrupoGenero, chart, JOIN)..."
+                class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-100 dark:bg-ideCard border border-slate-200 dark:border-ideBorder focus:outline-none focus:ring-2 focus:ring-diPink/50 focus:border-diPink text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 transition"
+              />
+              <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="Limpiar búsqueda">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+
+            <!-- Controles globales -->
+            <div class="flex items-center justify-between md:justify-end gap-2">
+              <span id="results-counter" class="text-xs font-medium text-slate-500 dark:text-slate-400 px-2">
+                Mostrando 12 de 12
+              </span>
+              <button id="toggle-all-btn" onclick="toggleAllCards()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-ideCard border border-slate-200 dark:border-ideBorder hover:border-android/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
+                <svg id="toggle-all-icon" class="w-4 h-4 text-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 14 10 14 10 20"></polyline>
+                  <polyline points="20 10 14 10 14 4"></polyline>
+                  <line x1="14" y1="10" x2="21" y2="3"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+                <span id="toggle-all-text">Colapsar todo</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Fila de filtros por Tipo y por Actividad -->
+          <div class="flex flex-col sm:flex-row gap-2.5 sm:items-center justify-between">
+            <!-- Filtros por Tipo -->
+            <div class="flex flex-wrap items-center gap-1.5" id="type-filters">
+              <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mr-1">Tipo:</span>
+              <button data-type="all" onclick="setTypeFilter('all')" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Todos</button>
+              <button data-type="guide" onclick="setTypeFilter('guide')" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Guía paso a paso</button>
+              <button data-type="sql" onclick="setTypeFilter('sql')" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Consulta SQL</button>
+              <button data-type="expr" onclick="setTypeFilter('expr')" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Expresiones $P/$V</button>
+              <button data-type="jrxml" onclick="setTypeFilter('jrxml')" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Plantilla .jrxml</button>
+            </div>
+
+            <!-- Filtros por Actividad -->
+            <div class="flex flex-wrap items-center gap-1.5" id="topic-filters">
+              <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mr-1">Actividad:</span>
+              <button data-topic="all" onclick="setTopicFilter('all')" class="topic-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Todas</button>
+              <button data-topic="Actividad 01" onclick="setTopicFilter('Actividad 01')" class="topic-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Act. 01 · Catálogo</button>
+              <button data-topic="Actividad 02" onclick="setTopicFilter('Actividad 02')" class="topic-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Act. 02 · Grupos</button>
+              <button data-topic="Actividad 03" onclick="setTopicFilter('Actividad 03')" class="topic-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Act. 03 · Spotify</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTENEDOR DE RECURSOS Y ARCHIVOS -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div id="files-container" class="space-y-10">
+          <!-- Generado dinámicamente -->
+        </div>
+
+        <!-- Estado vacío -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 rounded-2xl border border-dashed border-slate-300 dark:border-ideBorder bg-white/50 dark:bg-ideCard/40">
+          <svg class="w-12 h-12 mx-auto text-slate-400 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <h3 class="text-base font-bold text-slate-800 dark:text-white">No se encontraron recursos</h3>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Prueba con otro término de búsqueda o restablece los filtros.</p>
+          <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-android text-slate-950 font-semibold text-xs hover:brightness-110 transition">
+            Restablecer filtros
+          </button>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="border-t border-slate-200 dark:border-ideBorder py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-diPink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2.5"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+            <span>Ejercicios Resueltos · DI UT 04 (Jaspersoft Studio &amp; JasperReports)</span>
+          </div>
+          <span id="footer-count">3 actividades · 12 recursos (Guías, SQL, $P/$V y .jrxml)</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- BOTÓN FLOTANTE VOLVER ARRIBA (encima del botón flotante de tema) -->
+  <button id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btn-top-di-gradient fixed bottom-20 right-6 z-30 p-3 rounded-2xl text-white shadow-lg shadow-kotlin/30 hover:scale-105 active:scale-95 transition-all duration-300 opacity-0 pointer-events-none translate-y-4" aria-label="Volver arriba">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- DATOS COMPLETOS DE TODOS LOS EJERCICIOS Y LÓGICA INTERACTIVA -->
+  <script src="../../../script/DI/Ejercicios_DI_UT04-2.js"></script>
+</body>
+</html>
