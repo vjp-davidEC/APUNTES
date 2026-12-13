@@ -8,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='1'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0%25'%20stop-color='%232563eb'/%3E%3Cstop%20offset='52%25'%20stop-color='%233b82f6'/%3E%3Cstop%20offset='100%25'%20stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%230f172a'%20stroke='url%28%23g%29'%20stroke-width='1.8'/%3E%3Cg%20transform=%22translate%286,6%29%20scale%280.833%29%22%20fill=%22none%22%20stroke=%22%23a485ff%22%20stroke-width=%222.2%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cellipse%20cx=%2212%22%20cy=%225%22%20rx=%228%22%20ry=%223%22/%3E%3Cpath%20d=%22M4%205v14c0%201.66%203.58%203%208%203s8-1.34%208-3V5%22/%3E%3Cpath%20d=%22M4%2012c0%201.66%203.58%203%208%203s8-1.34%208-3%22/%3E%3C/g%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../../css/teoria-kotlin.css">
   <link rel="stylesheet" href="../../../css/tema-spa-ext.css">
+  <link rel="stylesheet" href="../../../css/moodle-quiz.css">
 </head>
 <body>
   <template id="doc-source">
@@ -1509,10 +1510,16 @@ List&lt;Entrenador&gt; entrenadores = em.createNamedQuery(
     "Entrenador.nativeFindAll", Entrenador.class
 ).getResultList();</code></pre>
 
+  <!-- SECCIÓN 30: REPASO TIPO TEST (FORMATO MOODLE) -->
+  <div class="pdf-section">30. Repaso tipo test</div>
+  <p>Cuestionario de repaso en <strong>formato Moodle</strong> con un <strong>banco rotativo de 90 preguntas</strong> (30 por intento, renovándose al entregar) elaborado a partir de las 15 prácticas de Hibernate 7 y JPA 3.2 (P1 a P5). Puntuación: <strong>+1</strong> acierto, <strong>−1/3</strong> fallo y <strong>0</strong> en blanco.</p>
+  <div id="quiz-container" class="moodle-quiz-root"></div>
+
   </template>
   <script>
-    window.TEMA_CONFIG = {"moduloNombre":"Acceso a Datos","moduloHref":"../index.html","subtitulo":"Mapeo Objeto-Relacional: Arquitectura, Hibernate/JPA, Ingeniería Inversa y Consultas (JPQL, HQL y SQL Nativo)","mode":"standard","defaultLang":"java","modulo":"AD","extraLinks":[],"titulo":"Acceso a Datos - RA3: Herramientas ORM"};
+    window.TEMA_CONFIG = {"moduloNombre":"Acceso a Datos","moduloHref":"../index.html","subtitulo":"Mapeo Objeto-Relacional: Arquitectura, Hibernate/JPA, Ingeniería Inversa y Consultas (JPQL, HQL y SQL Nativo)","mode":"standard","defaultLang":"java","modulo":"AD","extraLinks":[{"label":"Repaso tipo test","href":"#/parte6/p6-s5","title":"Abrir Repaso tipo test (Formato Moodle)"}],"titulo":"Acceso a Datos - RA3: Herramientas ORM"};
   </script>
+  <script src="../../../script/AD/ad-ut4-quiz.js"></script>
   <script src="../../../script/tema-spa.js"></script>
 </body>
 </html>

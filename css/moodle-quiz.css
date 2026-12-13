@@ -1,0 +1,748 @@
+/* ==========================================================================
+   Estilos de Cuestionario en Formato Moodle para Apuntes 2º DAM
+   Compatible con modo oscuro y modo claro de teoria-kotlin.css / tema-spa.js
+   ========================================================================== */
+
+.moodle-quiz-root {
+  --mq-info-bg: #f8f9fa;
+  --mq-info-border: #cad0d7;
+  --mq-form-bg: #e7f3f5;
+  --mq-form-border: #bce0e6;
+  --mq-outcome-bg: #fcefdc;
+  --mq-outcome-border: #ebd1a7;
+  --mq-outcome-txt: #5c3b09;
+  --mq-opt-bg: rgba(255, 255, 255, 0.72);
+  --mq-opt-hover: rgba(255, 255, 255, 0.96);
+  --mq-opt-border: #c5dce0;
+  --mq-code-bg: #151421;
+  --mq-code-txt: #eae8f5;
+  --mq-ok: #15803d;
+  --mq-ok-bg: rgba(22, 163, 74, 0.14);
+  --mq-ok-border: #22c55e;
+  --mq-bad: #b91c1c;
+  --mq-bad-bg: rgba(220, 38, 38, 0.12);
+  --mq-bad-border: #ef4444;
+  --mq-flag: #ea580c;
+  --mq-moodle-blue: #0f6cbf;
+  --mq-moodle-blue-hover: #0b5394;
+
+  margin-top: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+/* Proteger contra estilos heredados de .section-body en teoria-kotlin.css */
+.section-body .moodle-quiz-root p {
+  max-width: none;
+}
+
+.section-body .moodle-quiz-root h2.moodle-title,
+.section-body .moodle-quiz-root h3.moodle-info-no {
+  margin: 0 0 .35rem;
+  padding: 0;
+  border: 0;
+  display: block;
+}
+
+.section-body .moodle-quiz-root pre.moodle-code code,
+.section-body .moodle-quiz-root pre.moodle-opt-code code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+[data-theme="dark"] .moodle-quiz-root,
+html.dark .moodle-quiz-root {
+  --mq-info-bg: #111c30;
+  --mq-info-border: #253b5e;
+  --mq-form-bg: #0f2234;
+  --mq-form-border: #1e4263;
+  --mq-outcome-bg: #291f10;
+  --mq-outcome-border: #78541c;
+  --mq-outcome-txt: #fde68a;
+  --mq-opt-bg: rgba(15, 23, 42, 0.62);
+  --mq-opt-hover: rgba(30, 41, 59, 0.92);
+  --mq-opt-border: #284b6e;
+  --mq-code-bg: #080c14;
+  --mq-code-txt: #e6edf7;
+  --mq-ok: #4ade80;
+  --mq-ok-bg: rgba(34, 197, 94, 0.16);
+  --mq-ok-border: #22c55e;
+  --mq-bad: #f87171;
+  --mq-bad-bg: rgba(239, 68, 68, 0.16);
+  --mq-bad-border: #ef4444;
+  --mq-flag: #fb923c;
+  --mq-moodle-blue: #2563eb;
+  --mq-moodle-blue-hover: #1d4ed8;
+}
+
+/* ---------------- Cabecera y Controles del Cuestionario ---------------- */
+.moodle-header {
+  background: var(--mq-info-bg);
+  border: 1px solid var(--mq-info-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.moodle-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .5rem;
+}
+
+.moodle-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .22rem .7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mq-moodle-blue) 16%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--mq-moodle-blue) 42%, transparent);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.moodle-rules {
+  font-size: .84rem;
+  color: var(--txt2);
+  font-weight: 600;
+}
+
+.moodle-header h2.moodle-title {
+  margin: .2rem 0 .35rem;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--txt);
+  border: none;
+  padding: 0;
+}
+
+.moodle-header p.moodle-desc {
+  margin: 0 0 1rem;
+  font-size: .94rem;
+  color: var(--txt2);
+}
+
+.moodle-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+}
+
+.moodle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--mq-info-border);
+  background: var(--panel);
+  color: var(--txt);
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, transform .1s;
+}
+
+.moodle-btn:hover {
+  border-color: var(--mq-moodle-blue);
+  background: var(--panel2);
+}
+
+.moodle-btn-primary {
+  background: var(--mq-moodle-blue);
+  border-color: var(--mq-moodle-blue);
+  color: #ffffff;
+}
+
+.moodle-btn-primary:hover {
+  background: var(--mq-moodle-blue-hover);
+  border-color: var(--mq-moodle-blue-hover);
+  color: #ffffff;
+}
+
+.moodle-btn-active {
+  background: color-mix(in srgb, var(--mq-moodle-blue) 18%, transparent);
+  border-color: var(--mq-moodle-blue);
+  color: var(--accent);
+}
+
+.moodle-btn-sm {
+  padding: .34rem .72rem;
+  font-size: .8rem;
+}
+
+/* ---------------- Tabla Resumen estilo Revisión Moodle ---------------- */
+.moodle-summary {
+  margin-top: 1rem;
+  border: 1px solid var(--mq-info-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.moodle-summary table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 !important;
+  font-size: .9rem;
+}
+
+.moodle-summary th,
+.moodle-summary td {
+  padding: .5rem .85rem;
+  border-bottom: 1px solid var(--mq-info-border);
+  text-align: left;
+}
+
+.moodle-summary tr:last-child th,
+.moodle-summary tr:last-child td {
+  border-bottom: none;
+}
+
+.moodle-summary th {
+  width: 210px;
+  background: var(--mq-info-bg);
+  color: var(--txt2);
+  font-weight: 700;
+}
+
+.moodle-grade-pass {
+  color: var(--mq-ok);
+  font-weight: 800;
+}
+
+.moodle-grade-fail {
+  color: var(--mq-bad);
+  font-weight: 800;
+}
+
+/* ---------------- Panel Navegación por el Cuestionario ---------------- */
+.moodle-nav {
+  background: var(--mq-info-bg);
+  border: 1px solid var(--mq-info-border);
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.moodle-nav-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .65rem;
+}
+
+.moodle-nav-title {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--txt);
+}
+
+.moodle-nav-progress {
+  font-size: .82rem;
+  color: var(--txt2);
+  font-weight: 600;
+}
+
+.moodle-nav-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .36rem;
+}
+
+.moodle-nav-btn {
+  position: relative;
+  width: 34px;
+  height: 38px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--mq-info-border);
+  background: var(--panel);
+  color: var(--txt);
+  font-size: .8rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .1s, border-color .15s;
+}
+
+.moodle-nav-btn:hover {
+  border-color: var(--mq-moodle-blue);
+  transform: translateY(-1px);
+}
+
+.moodle-nav-btn .mn-num {
+  line-height: 22px;
+}
+
+.moodle-nav-btn .mn-bar {
+  width: 100%;
+  height: 12px;
+  background: transparent;
+  border-top: 1px solid var(--mq-info-border);
+  font-size: .64rem;
+  line-height: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.moodle-nav-btn.is-answered .mn-bar {
+  background: #64748b;
+}
+
+.moodle-nav-btn.is-correct .mn-bar {
+  background: #16a34a;
+}
+
+.moodle-nav-btn.is-wrong .mn-bar {
+  background: #dc2626;
+}
+
+.moodle-nav-btn.is-blank .mn-bar {
+  background: #94a3b8;
+}
+
+.moodle-nav-btn.is-flagged::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 10px 10px 0;
+  border-color: transparent var(--mq-flag) transparent transparent;
+}
+
+/* ---------------- Tarjeta de Pregunta Moodle (2 columnas) ---------------- */
+.moodle-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+}
+
+.moodle-que {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  scroll-margin-top: 84px;
+}
+
+.moodle-info {
+  background: var(--mq-info-bg);
+  border: 1px solid var(--mq-info-border);
+  border-radius: 8px;
+  padding: .75rem .85rem;
+  font-size: .82rem;
+  color: var(--txt2);
+}
+
+.moodle-info-no {
+  margin: 0 0 .35rem;
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--mq-moodle-blue);
+}
+
+[data-theme="dark"] .moodle-info-no,
+html.dark .moodle-info-no {
+  color: var(--accent);
+}
+
+.moodle-info-no span {
+  font-size: 1.22rem;
+  font-weight: 800;
+}
+
+.moodle-state {
+  font-weight: 700;
+  margin-bottom: .25rem;
+  color: var(--txt);
+}
+
+.moodle-que.state-correct .moodle-state {
+  color: var(--mq-ok);
+}
+
+.moodle-que.state-wrong .moodle-state {
+  color: var(--mq-bad);
+}
+
+.moodle-grade {
+  font-size: .79rem;
+  margin-bottom: .5rem;
+}
+
+.moodle-ref-pill {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: .12rem .48rem;
+  border-radius: 5px;
+  background: var(--panel2);
+  border: 1px solid var(--mq-info-border);
+  color: var(--txt2);
+  margin-bottom: .5rem;
+}
+
+.moodle-flag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .22rem .45rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--txt2);
+  font-size: .77rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.moodle-flag-btn:hover {
+  background: var(--panel2);
+  color: var(--txt);
+}
+
+.moodle-flag-btn.flagged {
+  color: var(--mq-flag);
+  border-color: color-mix(in srgb, var(--mq-flag) 45%, transparent);
+  background: color-mix(in srgb, var(--mq-flag) 10%, transparent);
+}
+
+/* ---------------- Contenido Derecho: Enunciado + Respuestas ---------------- */
+.moodle-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+}
+
+.moodle-formulation {
+  background: var(--mq-form-bg);
+  border: 1px solid var(--mq-form-border);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  color: var(--txt);
+}
+
+.moodle-section-tag {
+  font-size: .73rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-weight: 700;
+  color: var(--txt2);
+  margin-bottom: .45rem;
+}
+
+.moodle-qtext {
+  font-size: .97rem;
+  margin-bottom: .9rem;
+}
+
+.moodle-qtext p {
+  margin: 0 0 .6rem;
+}
+
+.moodle-qtext p:last-child {
+  margin-bottom: 0;
+}
+
+.moodle-qtext code,
+.moodle-outcome code,
+.moodle-opt-text code {
+  font-family: var(--mono);
+  font-size: .87em;
+  padding: .08rem .32rem;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.09);
+}
+
+[data-theme="dark"] .moodle-qtext code,
+[data-theme="dark"] .moodle-outcome code,
+[data-theme="dark"] .moodle-opt-text code,
+html.dark .moodle-qtext code,
+html.dark .moodle-outcome code,
+html.dark .moodle-opt-text code {
+  background: rgba(148, 163, 184, 0.16);
+  color: #e2e8f0;
+}
+
+.moodle-code {
+  margin: .6rem 0;
+  padding: .75rem .95rem;
+  border-radius: 7px;
+  background: var(--mq-code-bg) !important;
+  color: var(--mq-code-txt) !important;
+  font-family: var(--mono);
+  font-size: .83rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  white-space: pre;
+}
+
+.moodle-code code {
+  background: transparent !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font-size: inherit !important;
+}
+
+.moodle-prompt {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--txt2);
+  margin-bottom: .5rem;
+}
+
+.moodle-options {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.moodle-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: .62rem .8rem;
+  border-radius: 7px;
+  border: 1px solid var(--mq-opt-border);
+  background: var(--mq-opt-bg);
+  cursor: pointer;
+  transition: background .12s, border-color .12s;
+}
+
+.moodle-opt:hover {
+  background: var(--mq-opt-hover);
+  border-color: var(--mq-moodle-blue);
+}
+
+.moodle-opt.is-selected {
+  border-color: var(--mq-moodle-blue);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--mq-moodle-blue) 45%, transparent);
+}
+
+.moodle-opt.opt-correct {
+  background: var(--mq-ok-bg);
+  border-color: var(--mq-ok-border);
+}
+
+.moodle-opt.opt-wrong {
+  background: var(--mq-bad-bg);
+  border-color: var(--mq-bad-border);
+}
+
+.moodle-opt input[type="radio"] {
+  margin-top: .24rem;
+  accent-color: var(--mq-moodle-blue);
+  cursor: pointer;
+  flex: none;
+}
+
+.moodle-opt-letter {
+  font-weight: 800;
+  color: var(--mq-moodle-blue);
+  min-width: 1.3rem;
+  flex: none;
+}
+
+[data-theme="dark"] .moodle-opt-letter,
+html.dark .moodle-opt-letter {
+  color: var(--accent);
+}
+
+.moodle-opt-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.moodle-opt-text {
+  font-size: .93rem;
+}
+
+.moodle-opt-code {
+  margin: .15rem 0 0;
+  padding: .55rem .75rem;
+  border-radius: 6px;
+  background: var(--mq-code-bg) !important;
+  color: var(--mq-code-txt) !important;
+  font-family: var(--mono);
+  font-size: .8rem;
+  line-height: 1.46;
+  overflow-x: auto;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  white-space: pre;
+}
+
+.moodle-opt-code code {
+  background: transparent !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font-size: inherit !important;
+}
+
+.moodle-opt-mark {
+  flex: none;
+  font-weight: 900;
+  font-size: 1rem;
+  margin-left: .25rem;
+}
+
+.moodle-opt.opt-correct .moodle-opt-mark {
+  color: var(--mq-ok);
+}
+
+.moodle-opt.opt-wrong .moodle-opt-mark {
+  color: var(--mq-bad);
+}
+
+.moodle-specific-fb {
+  margin-top: .42rem;
+  padding: .35rem .55rem;
+  border-radius: 5px;
+  background: rgba(220, 38, 38, 0.1);
+  border-left: 3px solid var(--mq-bad-border);
+  font-size: .82rem;
+  color: var(--txt);
+}
+
+.moodle-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-top: .75rem;
+  padding-top: .6rem;
+  border-top: 1px dashed var(--mq-form-border);
+}
+
+.moodle-clear-btn {
+  background: transparent;
+  border: none;
+  padding: .2rem 0;
+  color: var(--mq-moodle-blue);
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .moodle-clear-btn,
+html.dark .moodle-clear-btn {
+  color: var(--accent);
+}
+
+.moodle-clear-btn:hover {
+  text-decoration: underline;
+}
+
+.moodle-clear-btn:disabled {
+  opacity: .4;
+  cursor: default;
+  text-decoration: none;
+}
+
+/* ---------------- Caja de Retroalimentación Moodle ---------------- */
+.moodle-outcome {
+  background: var(--mq-outcome-bg);
+  border: 1px solid var(--mq-outcome-border);
+  border-radius: 8px;
+  padding: .85rem 1.1rem;
+  color: var(--mq-outcome-txt);
+  font-size: .9rem;
+}
+
+.moodle-outcome-head {
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-weight: 800;
+  opacity: .8;
+  margin-bottom: .3rem;
+}
+
+.moodle-outcome-verdict {
+  font-weight: 800;
+  margin-bottom: .35rem;
+}
+
+.moodle-outcome-verdict.verdict-ok {
+  color: var(--mq-ok);
+}
+
+.moodle-outcome-verdict.verdict-bad {
+  color: var(--mq-bad);
+}
+
+.moodle-outcome-exp {
+  margin: 0 0 .55rem;
+}
+
+.moodle-rightanswer {
+  padding-top: .45rem;
+  border-top: 1px solid color-mix(in srgb, var(--mq-outcome-border) 70%, transparent);
+}
+
+.moodle-rightanswer-label {
+  font-weight: 700;
+  margin-bottom: .3rem;
+}
+
+/* ---------------- Pie del Cuestionario ---------------- */
+.moodle-footer {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--mq-info-bg);
+  border: 1px solid var(--mq-info-border);
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 780px) {
+  .moodle-que {
+    grid-template-columns: 1fr;
+    gap: .55rem;
+  }
+  .moodle-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .85rem;
+  }
+  .moodle-info-no,
+  .moodle-state,
+  .moodle-grade,
+  .moodle-ref-pill {
+    margin-bottom: 0;
+  }
+  .moodle-summary th {
+    width: auto;
+  }
+}
