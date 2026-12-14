@@ -1,24 +1,14 @@
 /* ==========================================================================
    Cuestionario de Repaso Tipo Test (Formato Moodle) · OPTATIVA UT 3
    Control de versiones: Historia, Git, GitHub, Markdown (GFM) y Mermaid
-   - Banco de 75 preguntas únicas (25 por intento, rotación sin repetir)
+   - Banco de 120 preguntas únicas en 5 tipos distintos:
+     Opción única (75), Verdadero/Falso (15), Respuesta múltiple (10),
+     Emparejamiento (8) y Completar sintaxis (12)
+   - 6 formas de examen + rotación automática (25 por intento)
    - Puntuación exacta: Buenas +1 · Malas -1/3 (-0,33) · En blanco 0
    ========================================================================== */
 (function () {
   "use strict";
-
-  const EXAM_SIZE = 25;
-  const PENALTY = 1 / 3; // Fallo resta 1/3 exacto (-0,33 sobre 1,00)
-  const STORAGE_KEY = "optativa_ut3_moodle_bank_v1";
-
-  const esc = (s) =>
-    String(s).replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[c]));
 
   const QUESTIONS = [
     /* ===================== SECCIÓN 1: HISTORIA VCS (1–30) ===================== */
@@ -1351,507 +1341,732 @@ co -l archivo.txt`,
       correct: "a",
       feedback:
         "Git aporta el historial distribuido y trazable, Markdown + Mermaid aportan documentación y diagramas en texto plano versionable, y forjas como GitHub añaden el flujo social (Fork + Pull Request + README renderizado)."
+    },
+
+    /* ===================== VERDADERO / FALSO (76–90) ===================== */
+    {
+      id: 76,
+      kind: "tf",
+      ref: "1.3 · Gen 0",
+      stem: [
+        "En los sistemas de Generación 0 (SCCS y RCS) existe el concepto de <strong>cambio atómico multi-archivo</strong>, de modo que una refactorización de 12 ficheros se guarda como una única revisión global del proyecto."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: false,
+      feedback:
+        "Falso. La gran limitación estructural de la Generación 0 (SCCS y RCS) es que trabajan archivo a archivo sin concepto de cambio atómico sobre varios ficheros."
+    },
+    {
+      id: 77,
+      kind: "tf",
+      ref: "1.3 · RCS",
+      stem: [
+        "RCS almacena archivos <code>,v</code> junto al fichero fuente empleando <strong>deltas hacia atrás</strong> para que la última versión se lea rápido."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: true,
+      feedback:
+        "Verdadero. RCS (1982, Walter Tichy) usa deltas hacia atrás en ficheros ,v, haciendo rápida la lectura de la revisión más reciente."
+    },
+    {
+      id: 78,
+      kind: "tf",
+      ref: "1.4 · SVN",
+      stem: [
+        "En Subversion (SVN), las revisiones se identifican mediante un número global secuencial (como <code>r1234</code>) que representa el estado del repositorio entero, y los commits son atómicos."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: true,
+      feedback:
+        "Verdadero. SVN (2000/2004) corrigió las carencias de CVS introduciendo commits atómicos y numeración global de revisiones."
+    },
+    {
+      id: 79,
+      kind: "tf",
+      ref: "1.5 · DVCS",
+      stem: [
+        "En un sistema de control de versiones distribuido como Git, si pierdes la conexión a internet no puedes consultar el <code>log</code> ni crear nuevos commits locales."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: false,
+      feedback:
+        "Falso. Precisamente esa es la limitación de los sistemas centralizados (SVN); en Git cada clon tiene la historia completa y permite commits, diffs y ramas sin red."
+    },
+    {
+      id: 80,
+      kind: "tf",
+      ref: "1.9 · SVN vs Git",
+      stem: [
+        "En Git puro los permisos nativos por subdirectorio funcionan de manera más natural que en Subversion (SVN)."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: false,
+      feedback:
+        "Falso. Según la comparativa del tema, los permisos por subdirectorio son naturales en SVN y NO nativos en Git."
+    },
+    {
+      id: 81,
+      kind: "tf",
+      ref: "1.9 · Binarios",
+      stem: [
+        "Para proyectos con activos binarios gigantes (como videojuegos, CAD o edición de vídeo), el tema recomienda valorar <strong>Perforce</strong>, <strong>Plastic SCM</strong> o <strong>Git + LFS</strong> en lugar de Git puro."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: true,
+      feedback:
+        "Verdadero. Git puro no está optimizado para binarios enormes; por eso en videojuegos y monorepos binarios destacan Perforce, Plastic SCM o Git LFS."
+    },
+    {
+      id: 82,
+      kind: "tf",
+      ref: "1.10 · Jujutsu",
+      stem: [
+        "En <strong>Jujutsu (<code>jj</code>)</strong>, nacido en Google, no existe <em>staging area</em>, los conflictos están versionados y puede usar repositorios Git como backend."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: true,
+      feedback:
+        "Verdadero. Jujutsu (jj) elimina el staging area, trata todo como commit, versiona los conflictos y es compatible con repositorios Git como backend."
+    },
+    {
+      id: 83,
+      kind: "tf",
+      ref: "2.1 · Git",
+      stem: [
+        "En Git, crear una nueva rama (<code>BRANCH</code>) duplica físicamente todos los archivos del repositorio en disco."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: false,
+      feedback:
+        "Falso. Una rama en Git es un simple puntero de 41 bytes a un commit, por lo que su creación es instantánea y barata."
+    },
+    {
+      id: 84,
+      kind: "tf",
+      ref: "2.1 · CHERRY-PICK",
+      stem: [
+        "<code>CHERRY-PICK</code> permite copiar y aplicar en la rama actual los cambios de un único commit concreto de otra rama."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: true,
+      feedback:
+        "Verdadero. Cherry-pick aplica un commit específico de otra rama sobre la rama actual sin fusionar el resto de la rama."
+    },
+    {
+      id: 85,
+      kind: "tf",
+      ref: "2.1 · STASH",
+      stem: [
+        "<code>STASH</code> sirve para publicar una versión estable permanente (como <code>v1.0.0</code>) en GitHub."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: false,
+      feedback:
+        "Falso. Etiquetar una versión permanente corresponde a TAG; STASH aparta temporalmente cambios locales sin confirmar."
+    },
+    {
+      id: 86,
+      kind: "tf",
+      ref: "3.1 · Markdown",
+      stem: [
+        "GitHub Flavored Markdown (GFM) es un superconjunto de la especificación estándar <strong>CommonMark</strong>."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: true,
+      feedback:
+        "Verdadero. GFM parte de CommonMark y añade tablas, bloques de código con lenguaje, tachado, listas de tareas y alertas."
+    },
+    {
+      id: 87,
+      kind: "tf",
+      ref: "3.2 · Markdown",
+      stem: [
+        "En Markdown, la única diferencia sintáctica entre insertar un enlace y una imagen es anteponer el signo de exclamación <code>!</code> delante de los corchetes: <code>![alt](url)</code>."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: true,
+      feedback:
+        "Verdadero. Los enlaces son [texto](destino) y las imágenes ![texto alternativo](ruta_o_url)."
+    },
+    {
+      id: 88,
+      kind: "tf",
+      ref: "3.3 · Tablas GFM",
+      stem: [
+        "En una tabla de GitHub Flavored Markdown, escribir <code>---:</code> en la línea separadora alinea esa columna a la <strong>izquierda</strong>."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: false,
+      feedback:
+        "Falso. ---: alinea a la derecha; :--- alinea a la izquierda y :---: centra el contenido."
+    },
+    {
+      id: 89,
+      kind: "tf",
+      ref: "3 ½.3 · Mermaid",
+      stem: [
+        "En un <code>sequenceDiagram</code> de Mermaid, la flecha <code>-&gt;&gt;</code> representa una línea sólida (petición) y <code>--&gt;&gt;</code> representa una línea discontinua (respuesta)."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: true,
+      feedback:
+        "Verdadero. ->> dibuja flecha sólida para peticiones y -->> dibuja flecha discontinua para respuestas."
+    },
+    {
+      id: 90,
+      kind: "tf",
+      ref: "3 ½.5 · Mermaid",
+      stem: [
+        "En un <code>classDiagram</code> de Mermaid, la expresión <code>Perro &lt;|-- Animal</code> indica correctamente que <code>Perro</code> hereda de <code>Animal</code>."
+      ],
+      question: "¿Esta afirmación es Verdadera o Falsa?",
+      correct: false,
+      feedback:
+        "Falso. El triángulo de herencia (<|--) apunta siempre hacia la superclase, así que lo correcto es Animal <|-- Perro."
+    },
+
+    /* ===================== RESPUESTA MÚLTIPLE (91–100) ===================== */
+    {
+      id: 91,
+      kind: "multi",
+      ref: "1.5 · DVCS",
+      stem: [
+        "¿Cuáles de los siguientes sistemas pertenecen a la <strong>Generación 2 (Distribuidos / DVCS)</strong> según la tabla del tema?"
+      ],
+      question: "Marca todas las opciones correctas:",
+      options: [
+        { key: "a", text: "<strong>Git</strong> (Linus Torvalds, 2005)" },
+        { key: "b", text: "<strong>Mercurial (<code>hg</code>)</strong> (Matt Mackall, 2005)" },
+        { key: "c", text: "<strong>Subversion (SVN)</strong> (CollabNet, 2000)" },
+        { key: "d", text: "<strong>Fossil</strong> (D. Richard Hipp, 2007)" }
+      ],
+      correct: ["a", "b", "d"],
+      feedback:
+        "Git, Mercurial y Fossil son sistemas distribuidos (Generación 2). Subversion (SVN) pertenece a la Generación 1 (centralizado)."
+    },
+    {
+      id: 92,
+      kind: "multi",
+      ref: "1.6 · Origen Git",
+      stem: [
+        "En abril de 2005, Linus Torvalds definió varios requisitos clave para el prototipo inicial de Git."
+      ],
+      question: "¿Cuáles de los siguientes estaban entre esos requisitos de diseño de Git?",
+      options: [
+        { key: "a", text: "Velocidad extrema y operaciones locales." },
+        { key: "b", text: "Ramas baratas y fusiones frecuentes (desarrollo no lineal)." },
+        { key: "c", text: "Bloqueo pesimista obligatorio para evitar que dos personas editen a la vez." },
+        { key: "d", text: "Integridad criptográfica y diseño verdaderamente distribuido." }
+      ],
+      correct: ["a", "b", "d"],
+      feedback:
+        "Git se diseñó para ser ultrarrápido y local, con ramas baratas, integridad criptográfica y modelo distribuido (concurrencia optimista, nunca bloqueo pesimista)."
+    },
+    {
+      id: 93,
+      kind: "multi",
+      ref: "1.8 · Forjas",
+      stem: [
+        "¿Qué innovaciones de la Generación 3 (forja social como GitHub) redujeron el coste de colaborar con desconocidos?"
+      ],
+      question: "Marca todas las opciones correctas:",
+      options: [
+        { key: "a", text: "<strong>Fork con un clic</strong> para copiar un repo sin permisos previos." },
+        { key: "b", text: "<strong>Pull Request (PR)</strong> unificando conversación, diff, revisión, CI y fusión." },
+        { key: "c", text: "<strong>README renderizado</strong> en la portada del proyecto." },
+        { key: "d", text: "Obligatoriedad de enviar parches en disquetes físicos." }
+      ],
+      correct: ["a", "b", "c"],
+      feedback:
+        "Fork en un clic, Pull Request integrado, mecanismos sociales (estrellas/perfiles) y README renderizado definieron la Generación 3."
+    },
+    {
+      id: 94,
+      kind: "multi",
+      ref: "1.9 · SVN vs Git",
+      stem: [
+        "Respecto a la comparativa <strong>Git vs. SVN</strong>, ¿qué afirmaciones son verdaderas para <strong>Git</strong>?"
+      ],
+      question: "Marca todas las opciones correctas:",
+      options: [
+        { key: "a", text: "Permite hacer commits sin conexión a la red." },
+        { key: "b", text: "Tiene integridad criptográfica verificable (SHA-1 / SHA-256)." },
+        { key: "c", text: "No tiene punto único de fallo porque cada clon es un respaldo completo." },
+        { key: "d", text: "Identifica las revisiones con un número global secuencial <code>r1234</code>." }
+      ],
+      correct: ["a", "b", "c"],
+      feedback:
+        "Git trabaja sin red, verifica integridad criptográficamente y carece de punto único de fallo; la numeración secuencial r1234 es propia de SVN."
+    },
+    {
+      id: 95,
+      kind: "multi",
+      ref: "1.10 · Evolución Git",
+      stem: [
+        "¿Cuáles de las siguientes características corresponden a <strong>evoluciones modernas del propio Git</strong> mencionadas en el apartado 1.10?"
+      ],
+      question: "Marca todas las opciones correctas:",
+      options: [
+        { key: "a", text: "Transición a <code>SHA-256</code> y formato <code>reftable</code>." },
+        { key: "b", text: "<em>Sparse checkout</em>, <em>partial clone</em> y <code>git worktree</code>." },
+        { key: "c", text: "<code>scalar</code> y <code>commit-graph</code>." },
+        { key: "d", text: "Archivos <code>,v</code> de deltas hacia atrás de RCS." }
+      ],
+      correct: ["a", "b", "c"],
+      feedback:
+        "Git sigue evolucionando con SHA-256, scalar, sparse checkout, partial clone, git worktree, commit-graph y reftable."
+    },
+    {
+      id: 96,
+      kind: "multi",
+      ref: "3.2 · Listas y Reglas",
+      stem: [
+        "¿Qué símbolos son válidos en Markdown para crear una <strong>lista no ordenada</strong>?"
+      ],
+      question: "Marca todos los símbolos válidos:",
+      options: [
+        { key: "a", text: "Guion (<code>-</code>)" },
+        { key: "b", text: "Asterisco (<code>*</code>)" },
+        { key: "c", text: "Signo más (<code>+</code>)" },
+        { key: "d", text: "Almohadilla (<code>#</code>)" }
+      ],
+      correct: ["a", "b", "c"],
+      feedback:
+        "En Markdown las listas no ordenadas se pueden escribir con -, * o +; # se reserva para encabezados."
+    },
+    {
+      id: 97,
+      kind: "multi",
+      ref: "3.2 · Reglas horizontales",
+      stem: [
+        "¿Qué líneas independientes dibujan una <strong>regla horizontal</strong> en Markdown?"
+      ],
+      question: "Marca todas las opciones válidas:",
+      options: [
+        { key: "a", code: "---" },
+        { key: "b", code: "***" },
+        { key: "c", code: "___" },
+        { key: "d", code: ">>>" }
+      ],
+      correct: ["a", "b", "c"],
+      feedback:
+        "Las reglas horizontales se crean con ---, *** o ___; >>> crea citas anidadas."
+    },
+    {
+      id: 98,
+      kind: "multi",
+      ref: "3.2 · Saltos de línea",
+      stem: [
+        "¿Cuáles de estas formas permiten <strong>forzar un salto de línea</strong> dentro del mismo párrafo en Markdown?"
+      ],
+      question: "Marca las dos formas correctas:",
+      options: [
+        { key: "a", text: "Añadir <strong>dos espacios</strong> al final de la línea." },
+        { key: "b", text: "Añadir una <strong>barra invertida (<code>\\</code>)</strong> al final de la línea." },
+        { key: "c", text: "Poner una almohadilla <code>#</code> al final de la línea." },
+        { key: "d", text: "Poner dos puntos <code>:</code> al inicio de la línea." }
+      ],
+      correct: ["a", "b"],
+      feedback:
+        "Para forzar un salto de línea sin iniciar nuevo párrafo se añaden dos espacios finales o una barra invertida (\\) al final de la línea."
+    },
+    {
+      id: 99,
+      kind: "multi",
+      ref: "3 ½.1 · Mermaid",
+      stem: [
+        "¿En qué plataformas o herramientas mencionadas en el temario se renderizan diagramas <strong>Mermaid</strong>?"
+      ],
+      question: "Marca todas las correctas:",
+      options: [
+        { key: "a", text: "<strong>GitHub</strong>" },
+        { key: "b", text: "<strong>GitLab</strong>" },
+        { key: "c", text: "<strong>Obsidian</strong>" },
+        { key: "d", text: "<strong>Visual Studio Code</strong> (con la extensión adecuada)" }
+      ],
+      correct: ["a", "b", "c", "d"],
+      feedback:
+        "Las cuatro herramientas (GitHub, GitLab, Obsidian y VS Code con extensión) soportan renderizado de bloques ```mermaid."
+    },
+    {
+      id: 100,
+      kind: "multi",
+      ref: "3.1 · GFM",
+      stem: [
+        "¿Qué funcionalidades añade <strong>GitHub Flavored Markdown (GFM)</strong> sobre el Markdown básico?"
+      ],
+      question: "Marca todas las opciones correctas:",
+      options: [
+        { key: "a", text: "Tablas con alineación de columnas (<code>:---</code>, <code>:---:</code>, <code>---:</code>)." },
+        { key: "b", text: "Bloques de código vallados con resaltado de sintaxis por lenguaje." },
+        { key: "c", text: "Texto tachado con <code>~~...~~</code> y listas de tareas." },
+        { key: "d", text: "Compilación directa a ejecutables nativos <code>.exe</code>." }
+      ],
+      correct: ["a", "b", "c"],
+      feedback:
+        "GFM extiende CommonMark con tablas alineables, bloques de código con lenguaje, tachado, listas de tareas y alertas."
+    },
+
+    /* ===================== EMPAREJAMIENTO (101–108) ===================== */
+    {
+      id: 101,
+      kind: "match",
+      ref: "1.3–1.5 · Generaciones",
+      stem: [
+        "Empareja cada sistema de control de versiones histórico con su característica más representativa:"
+      ],
+      question: "Relaciona cada sistema con su descripción:",
+      pairs: [
+        { id: "p1", left: "<strong>SCCS (1972)</strong>", right: "Local archivo a archivo, deltas y bloqueo pesimista (Bell Labs)" },
+        { id: "p2", left: "<strong>RCS (1982)</strong>", right: "Archivos ,v con deltas hacia atrás y comandos ci / co" },
+        { id: "p3", left: "<strong>Subversion / SVN (2000)</strong>", right: "Centralizado con commits atómicos, r1234 y /trunk, /branches, /tags" },
+        { id: "p4", left: "<strong>Git (2005)</strong>", right: "Distribuido, fotos con hash criptográfico y ramas de 41 bytes" }
+      ],
+      feedback:
+        "Recorrido completo: Gen 0 (SCCS y RCS) → Gen 1 (SVN centralizado atómico) → Gen 2 (Git distribuido)."
+    },
+    {
+      id: 102,
+      kind: "match",
+      ref: "1.5 · DVCS",
+      stem: [
+        "Empareja cada sistema distribuido (DVCS) de la Generación 2 con su aportación distintiva:"
+      ],
+      question: "Selecciona la aportación de cada DVCS:",
+      pairs: [
+        { id: "p1", left: "<strong>BitKeeper</strong>", right: "DVCS comercial usado por el kernel Linux entre 2002 y 2005" },
+        { id: "p2", left: "<strong>Monotone</strong>", right: "Introdujo la identidad criptográfica de revisiones con SHA-1" },
+        { id: "p3", left: "<strong>Darcs</strong>", right: "Basado en teoría de parches (conmutación e interacción)" },
+        { id: "p4", left: "<strong>Fossil</strong>", right: "Repo + wiki + tickets + foro en un único fichero SQLite" }
+      ],
+      feedback:
+        "Cada DVCS aportó una idea clave a la Generación 2: BitKeeper (escala Linux), Monotone (SHA-1), Darcs (parches) y Fossil (todo-en-uno SQLite)."
+    },
+    {
+      id: 103,
+      kind: "match",
+      ref: "2.1 · Conceptos Git",
+      stem: [
+        "Empareja estos 4 conceptos esenciales de Git con su función en el flujo de trabajo:"
+      ],
+      question: "Relaciona cada concepto con lo que hace:",
+      pairs: [
+        { id: "p1", left: "<code>REBASE</code>", right: "Reaplica los commits de una rama sobre otra base para un historial lineal" },
+        { id: "p2", left: "<code>CHERRY-PICK</code>", right: "Copia y aplica un commit específico de otra rama en la actual" },
+        { id: "p3", left: "<code>STASH</code>", right: "Aparta temporalmente cambios sin confirmar para limpiar el árbol de trabajo" },
+        { id: "p4", left: "<code>TAG</code>", right: "Marca de forma permanente un commit de lanzamiento (p. ej. v1.0.0)" }
+      ],
+      feedback:
+        "Dominar la diferencia entre REBASE, CHERRY-PICK, STASH y TAG es fundamental en el flujo diario con Git."
+    },
+    {
+      id: 104,
+      kind: "match",
+      ref: "2.1 · GitHub y Colaboración",
+      stem: [
+        "Empareja cada concepto de colaboración en Git y forjas sociales con su definición:"
+      ],
+      question: "Relaciona cada concepto con su papel:",
+      pairs: [
+        { id: "p1", left: "<code>COMMIT</code>", right: "Instantánea inmutable del proyecto con autor, fecha y mensaje" },
+        { id: "p2", left: "<code>FORK</code>", right: "Copia remota del repositorio en tu cuenta para proponer cambios sin permisos" },
+        { id: "p3", left: "<code>PULL REQUEST</code>", right: "Propuesta de fusión con diff, revisión de código, comentarios y CI" },
+        { id: "p4", left: "<code>STACKED PRs</code>", right: "Dividir una funcionalidad grande en varios PRs pequeños en cadena" }
+      ],
+      feedback:
+        "Estos 4 conceptos resumen el flujo colaborativo moderno en GitHub/GitLab desde el commit local hasta la revisión escalable."
+    },
+    {
+      id: 105,
+      kind: "match",
+      ref: "3.2 · Énfasis Markdown",
+      stem: [
+        "Empareja cada expresión de sintaxis Markdown con el formato renderizado que produce:"
+      ],
+      question: "Relaciona cada sintaxis con su resultado:",
+      pairs: [
+        { id: "p1", left: "<code>**texto**</code>", right: "Negrita" },
+        { id: "p2", left: "<code>*texto*</code>", right: "Cursiva" },
+        { id: "p3", left: "<code>~~texto~~</code>", right: "Texto tachado (GFM)" },
+        { id: "p4", left: "<code>`texto`</code>", right: "Código en línea monoespaciado" }
+      ],
+      feedback:
+        "Markdown combina símbolos simples y legibles para dar formato al texto plano: **negrita**, *cursiva*, ~~tachado~~ y `código`."
+    },
+    {
+      id: 106,
+      kind: "match",
+      ref: "3.3 · Tablas y enlaces",
+      stem: [
+        "Empareja cada elemento de sintaxis Markdown / GFM con su significado exacto:"
+      ],
+      question: "Relaciona cada expresión con su función:",
+      pairs: [
+        { id: "p1", left: "<code>:---</code>", right: "Alineación a la izquierda en tabla GFM" },
+        { id: "p2", left: "<code>:---:</code>", right: "Alineación centrada en tabla GFM" },
+        { id: "p3", left: "<code>---:</code>", right: "Alineación a la derecha en tabla GFM" },
+        { id: "p4", left: "<code>[Ir](#Uso)</code>", right: "Enlace interno hacia el encabezado Uso del mismo documento" }
+      ],
+      feedback:
+        "En tablas GFM la posición de los dos puntos controla la alineación, y [texto](#Seccion) crea enlaces internos al documento."
+    },
+    {
+      id: 107,
+      kind: "match",
+      ref: "3 ½.2 · Nodos Flowchart",
+      stem: [
+        "Empareja cada delimitador de nodo en un <strong>Flowchart de Mermaid</strong> con la figura que representa:"
+      ],
+      question: "Relaciona cada sintaxis con su forma:",
+      pairs: [
+        { id: "p1", left: "<code>A([Inicio])</code>", right: "Inicio / Fin (estadio redondeado)" },
+        { id: "p2", left: "<code>B[/Leer número/]</code>", right: "Entrada / Salida (paralelogramo)" },
+        { id: "p3", left: "<code>C{¿Es par?}</code>", right: "Decisión condicional (rombo)" },
+        { id: "p4", left: "<code>D[Mostrar Par]</code>", right: "Proceso (rectángulo)" }
+      ],
+      feedback:
+        "Mermaid permite distinguir visualmente inicio/fin ([...]), entrada/salida [/.../], decisión {...} y proceso [...] en diagramas de flujo."
+    },
+    {
+      id: 108,
+      kind: "match",
+      ref: "3 ½ · Flechas Mermaid",
+      stem: [
+        "Empareja cada conector de <strong>Mermaid</strong> con el tipo de relación o mensaje que expresa:"
+      ],
+      question: "Relaciona cada operador con su significado:",
+      pairs: [
+        { id: "p1", left: "<code>--&gt;&gt;</code>", right: "Respuesta con flecha discontinua (sequenceDiagram)" },
+        { id: "p2", left: "<code>||--o{</code>", right: "Cardinalidad uno a cero o muchos (erDiagram)" },
+        { id: "p3", left: "<code>||--|{</code>", right: "Cardinalidad uno a uno o muchos (erDiagram)" },
+        { id: "p4", left: "<code>&lt;|--</code>", right: "Herencia hacia la superclase (classDiagram)" }
+      ],
+      feedback:
+        "Cada tipo de diagrama Mermaid utiliza conectores específicos inspirados en UML y notación pata de gallo."
+    },
+
+    /* ===================== COMPLETAR SINTAXIS / CLOZE (109–120) ===================== */
+    {
+      id: 109,
+      kind: "fill",
+      ref: "1.5 · DVCS",
+      stem: [
+        "El gran competidor de Git nacido también en abril de 2005 (Matt Mackall) se llama Mercurial y se invoca en terminal con un comando de 2 letras (el símbolo químico del mercurio)."
+      ],
+      question: "¿Cuál es ese comando de dos letras?",
+      accepted: ["hg"],
+      displayAnswer: "hg",
+      placeholder: "Ej.: dos letras minúsculas",
+      hint: "Símbolo químico del mercurio en la tabla periódica.",
+      feedback:
+        "Mercurial se ejecuta mediante el comando hg (símbolo químico del mercurio)."
+    },
+    {
+      id: 110,
+      kind: "fill",
+      ref: "1.10 · Presente",
+      stem: [
+        "El nuevo VCS nacido en Google donde todo es un commit, no existe staging area y los conflictos están versionados es <strong>Jujutsu</strong>."
+      ],
+      question: "¿Cuál es el nombre abreviado de su comando de dos letras?",
+      accepted: ["jj"],
+      displayAnswer: "jj",
+      placeholder: "Dos letras...",
+      hint: "Iniciales repetidas de Jujutsu.",
+      feedback:
+        "El comando de Jujutsu es jj y puede operar directamente sobre repositorios Git como backend."
+    },
+    {
+      id: 111,
+      kind: "fill",
+      ref: "3.3 · Flujo Git",
+      stem: [
+        "Según la tabla de ejemplo del tema (sección 3.3), ¿qué comando de Git añade todos los cambios del directorio actual al área de preparación (<em>staging</em>)?"
+      ],
+      question: "Escribe el comando exacto:",
+      accepted: ["git add ."],
+      displayAnswer: "git add .",
+      placeholder: "git ...",
+      hint: "Son tres tokens: git, el subcomando de añadir y un punto.",
+      feedback:
+        "git add . añade los cambios del directorio actual al área de staging antes de confirmarlos con git commit -m."
+    },
+    {
+      id: 112,
+      kind: "fill",
+      ref: "3.2 · Encabezados",
+      stem: [
+        "Escribe en sintaxis Markdown el encabezado de <strong>nivel 2</strong> con el texto exacto <code>Uso</code>:"
+      ],
+      question: "Sintaxis Markdown:",
+      accepted: ["## Uso"],
+      displayAnswer: "## Uso",
+      placeholder: "Almohadillas + espacio + texto",
+      hint: "Nivel 2 lleva dos almohadillas seguidas de un espacio.",
+      feedback:
+        "Un encabezado de nivel 2 se escribe anteponiendo dos almohadillas y un espacio: ## Uso."
+    },
+    {
+      id: 113,
+      kind: "fill",
+      ref: "3.2 · Énfasis",
+      stem: [
+        "Escribe la palabra <code>obsoleto</code> con sintaxis GFM de <strong>texto tachado</strong>:"
+      ],
+      question: "Sintaxis Markdown (GFM):",
+      accepted: ["~~obsoleto~~"],
+      displayAnswer: "~~obsoleto~~",
+      placeholder: "Rodea la palabra con virgulillas...",
+      hint: "Dos virgulillas (~) antes y dos después.",
+      feedback:
+        "En GFM el texto tachado se escribe rodeando la palabra con dobles virgulillas: ~~obsoleto~~."
+    },
+    {
+      id: 114,
+      kind: "fill",
+      ref: "3.2 · Enlaces",
+      stem: [
+        "Escribe el <strong>enlace interno</strong> de Markdown con el texto <code>Ir a Uso</code> que apunta al encabezado <code>## Uso</code>:"
+      ],
+      question: "Sintaxis Markdown:",
+      accepted: ["[Ir a Uso](#Uso)", "[Ir a Uso](#uso)"],
+      displayAnswer: "[Ir a Uso](#Uso)",
+      placeholder: "[texto](#ancla)",
+      hint: "Texto entre corchetes y #Uso entre paréntesis.",
+      feedback:
+        "Los enlaces internos se construyen con [texto](#Encabezado), como [Ir a Uso](#Uso)."
+    },
+    {
+      id: 115,
+      kind: "fill",
+      ref: "3.3 · Tablas GFM",
+      stem: [
+        "En la fila separadora de una tabla GFM, escribe el patrón de tres guiones con dos puntos que indica <strong>alineación centrada</strong>:"
+      ],
+      question: "Patrón GFM:",
+      accepted: [":---:", ":--:", ":----:"],
+      displayAnswer: ":---:",
+      placeholder: "Con dos puntos a ambos lados...",
+      hint: "Lleva dos puntos (:) al principio y al final de los guiones.",
+      feedback:
+        ":---: centra la columna; :--- alinea a la izquierda y ---: a la derecha."
+    },
+    {
+      id: 116,
+      kind: "fill",
+      ref: "3 ½.2 · Flowchart",
+      stem: [
+        "Escribe la <strong>primera línea</strong> (cabecera) con la que comienza un diagrama de flujo vertical de arriba hacia abajo en Mermaid:"
+      ],
+      question: "Cabecera Mermaid:",
+      accepted: ["flowchart TD", "graph TD"],
+      displayAnswer: "flowchart TD",
+      placeholder: "Dos palabras...",
+      hint: "Empieza por flowchart seguido de las siglas de Top-Down.",
+      feedback:
+        "Los diagramas de flujo verticales en Mermaid comienzan con flowchart TD."
+    },
+    {
+      id: 117,
+      kind: "fill",
+      ref: "3 ½.3 · Sequence",
+      stem: [
+        "Escribe la <strong>primera línea</strong> (palabra clave) con la que comienza un diagrama de secuencia en Mermaid:"
+      ],
+      question: "Palabra clave Mermaid:",
+      accepted: ["sequenceDiagram"],
+      displayAnswer: "sequenceDiagram",
+      placeholder: "Una sola palabra en camelCase...",
+      hint: "Combina sequence y Diagram en camelCase.",
+      feedback:
+        "Un diagrama de secuencia en Mermaid comienza siempre con la cabecera sequenceDiagram."
+    },
+    {
+      id: 118,
+      kind: "fill",
+      ref: "3 ½.4 · ER Diagram",
+      stem: [
+        "Escribe la <strong>primera línea</strong> (palabra clave) con la que comienza un diagrama entidad-relación en Mermaid:"
+      ],
+      question: "Palabra clave Mermaid:",
+      accepted: ["erDiagram"],
+      displayAnswer: "erDiagram",
+      placeholder: "Una sola palabra en camelCase...",
+      hint: "Siglas ER en minúscula seguidas de Diagram.",
+      feedback:
+        "Los diagramas entidad-relación en Mermaid comienzan con erDiagram."
+    },
+    {
+      id: 119,
+      kind: "fill",
+      ref: "3 ½.5 · Class Diagram",
+      stem: [
+        "Escribe la <strong>primera línea</strong> (palabra clave) con la que comienza un diagrama de clases UML en Mermaid:"
+      ],
+      question: "Palabra clave Mermaid:",
+      accepted: ["classDiagram"],
+      displayAnswer: "classDiagram",
+      placeholder: "Una sola palabra en camelCase...",
+      hint: "Combina class y Diagram en camelCase.",
+      feedback:
+        "Los diagramas de clases en Mermaid comienzan con classDiagram."
+    },
+    {
+      id: 120,
+      kind: "fill",
+      ref: "3 ½.5 · Herencia Mermaid",
+      stem: [
+        "En un <code>classDiagram</code> de Mermaid, escribe la línea exacta que indica que <code>Perro</code> hereda de <code>Animal</code>:"
+      ],
+      question: "Línea de herencia Mermaid:",
+      accepted: ["Animal <|-- Perro", "Animal<|--Perro"],
+      displayAnswer: "Animal <|-- Perro",
+      placeholder: "Superclase ... Subclase",
+      hint: "El triángulo <|-- apunta hacia Animal.",
+      feedback:
+        "La herencia en Mermaid classDiagram se escribe Superclase <|-- Subclase, es decir, Animal <|-- Perro."
     }
   ];
 
-  function shuffleArray(arr) {
-    const copy = arr.slice();
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  }
-
-  function loadHistory() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed.seenIds)) {
-          return {
-            seenIds: parsed.seenIds.filter((id) => QUESTIONS.some((q) => q.id === id)),
-            attempt: Number(parsed.attempt) || 1
-          };
-        }
-      }
-    } catch (e) {}
-    return { seenIds: [], attempt: 1 };
-  }
-
-  function saveHistory(seenIds, attempt) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ seenIds, attempt }));
-    } catch (e) {}
-  }
-
-  const history = loadHistory();
-
-  function drawQuestionIds(excludeIds) {
-    const allIds = QUESTIONS.map((q) => q.id);
-    const seenSet = new Set(history.seenIds);
-    const excludeSet = new Set(excludeIds || []);
-
-    const unseen = allIds.filter((id) => !seenSet.has(id));
-    let picked = [];
-
-    if (unseen.length >= EXAM_SIZE) {
-      picked = shuffleArray(unseen).slice(0, EXAM_SIZE);
-    } else {
-      picked = shuffleArray(unseen);
-      const pool = allIds.filter((id) => !picked.includes(id) && !excludeSet.has(id));
-      const extra = shuffleArray(pool).slice(0, EXAM_SIZE - picked.length);
-      picked = picked.concat(extra);
-      if (picked.length < EXAM_SIZE) {
-        const rest = shuffleArray(allIds.filter((id) => !picked.includes(id)));
-        picked = picked.concat(rest.slice(0, EXAM_SIZE - picked.length));
-      }
-      history.seenIds = [];
-    }
-
-    const updatedSeen = new Set(history.seenIds);
-    picked.forEach((id) => updatedSeen.add(id));
-    history.seenIds = Array.from(updatedSeen);
-    saveHistory(history.seenIds, history.attempt);
-    return picked;
-  }
-
-  const state = {
-    order: drawQuestionIds([]),
-    attempt: history.attempt,
-    answers: {},
-    checked: {},
-    flagged: {},
-    submitted: false,
-    reviewMode: false
-  };
-
-  function startNewExam() {
-    const prevOrder = state.order.slice();
-    history.attempt = (history.attempt || 1) + 1;
-    state.attempt = history.attempt;
-    state.order = drawQuestionIds(prevOrder);
-    state.answers = {};
-    state.checked = {};
-    state.flagged = {};
-    state.submitted = false;
-    state.reviewMode = false;
-  }
-
-  function retrySameExam() {
-    state.answers = {};
-    state.checked = {};
-    state.flagged = {};
-    state.submitted = false;
-    state.reviewMode = false;
-  }
-
-  function getQuestionById(id) {
-    return QUESTIONS.find((q) => q.id === id);
-  }
-
-  function formatComma(num) {
-    return Number(num).toFixed(2).replace(".", ",");
-  }
-
-  function isQuestionRevealed(qId) {
-    return state.submitted || state.reviewMode || !!state.checked[qId];
-  }
-
-  function evaluateQuestion(q) {
-    const chosen = state.answers[q.id];
-    if (!chosen) {
-      return { status: "blank", score: 0, label: "Sin contestar", scoreText: "Se puntúa como 0 sobre 1,00" };
-    }
-    if (chosen === q.correct) {
-      return { status: "correct", score: 1, label: "Correcta", scoreText: "Se puntúa 1,00 sobre 1,00" };
-    }
-    return { status: "wrong", score: -PENALTY, label: "Incorrecta", scoreText: "Se puntúa -0,33 sobre 1,00" };
-  }
-
-  function computeTotals() {
-    let correct = 0, wrong = 0, blank = 0, rawScore = 0;
-    state.order.forEach((qId) => {
-      const q = getQuestionById(qId);
-      const r = evaluateQuestion(q);
-      if (r.status === "correct") { correct++; rawScore += 1; }
-      else if (r.status === "wrong") { wrong++; rawScore -= PENALTY; }
-      else { blank++; }
-    });
-    const clampedScore = Math.max(0, rawScore);
-    const grade10 = (clampedScore / state.order.length) * 10;
-    const pct = (clampedScore / state.order.length) * 100;
-    return { correct, wrong, blank, rawScore, clampedScore, grade10, pct };
-  }
-
-  function renderOptionContent(opt) {
-    let html = "";
-    if (opt.text) html += `<div class="moodle-opt-text">${opt.text}</div>`;
-    if (opt.code) html += `<pre class="moodle-opt-code"><code>${esc(opt.code)}</code></pre>`;
-    return html;
-  }
-
-  function renderCorrectAnswerBlock(q) {
-    const opt = q.options.find((o) => o.key === q.correct);
-    if (!opt) return "";
-    if (opt.code && !opt.text) {
-      return `<div class="moodle-rightanswer-label">La respuesta correcta es (${opt.key}):</div><pre class="moodle-code"><code>${esc(opt.code)}</code></pre>`;
-    }
-    if (opt.text && !opt.code) {
-      return `<div class="moodle-rightanswer-label">La respuesta correcta es (${opt.key}):</div><div>${opt.text}</div>`;
-    }
-    return `<div class="moodle-rightanswer-label">La respuesta correcta es (${opt.key}):</div>${renderOptionContent(opt)}`;
-  }
-
-  function renderQuestionCard(q, visualIndex) {
-    const revealed = isQuestionRevealed(q.id);
-    const chosen = state.answers[q.id] || null;
-    const flagged = !!state.flagged[q.id];
-    const evalRes = revealed ? evaluateQuestion(q) : null;
-
-    let stateClass = "";
-    let stateLabel = chosen ? "Respuesta guardada" : "Sin responder aún";
-    let gradeLabel = "Puntúa como 1,00";
-
-    if (revealed) {
-      if (state.reviewMode && !state.submitted && !state.checked[q.id] && !chosen) {
-        stateClass = "state-review";
-        stateLabel = "Modo revisión";
-        gradeLabel = "Puntúa como 1,00";
-      } else {
-        stateClass = evalRes.status === "correct" ? "state-correct" : (evalRes.status === "wrong" ? "state-wrong" : "state-blank");
-        stateLabel = evalRes.label;
-        gradeLabel = evalRes.scoreText;
-      }
-    }
-
-    const stemHtml = q.stem.map((p) => `<p>${p}</p>`).join("")
-      + (q.code ? `<pre class="moodle-code"><code>${esc(q.code)}</code></pre>` : "")
-      + `<p><strong>${q.question}</strong></p>`;
-
-    const optionsHtml = q.options.map((opt) => {
-      const isSelected = chosen === opt.key;
-      const isCorrect = opt.key === q.correct;
-      let optCls = "moodle-opt";
-      let mark = "";
-      let specificFb = "";
-
-      if (isSelected) optCls += " is-selected";
-      if (revealed) {
-        if (isCorrect) {
-          optCls += " opt-correct";
-          mark = `<span class="moodle-opt-mark" aria-label="Correcta">✓</span>`;
-        } else if (isSelected) {
-          optCls += " opt-wrong";
-          mark = `<span class="moodle-opt-mark" aria-label="Incorrecta">✗</span>`;
-          if (opt.why) {
-            specificFb = `<div class="moodle-specific-fb">${opt.why}</div>`;
-          }
-        }
-      }
-
-      const disabledAttr = (state.submitted || state.checked[q.id]) ? "disabled" : "";
-      return `
-        <label class="${optCls}" data-opt="${opt.key}">
-          <input type="radio" name="mq_${q.id}" value="${opt.key}" ${isSelected ? "checked" : ""} ${disabledAttr}>
-          <span class="moodle-opt-letter">${opt.key}.</span>
-          <div class="moodle-opt-body">
-            ${renderOptionContent(opt)}
-            ${specificFb}
-          </div>
-          ${mark}
-        </label>
-      `;
-    }).join("");
-
-    let outcomeHtml = "";
-    if (revealed) {
-      let verdictText = "Solución de repaso.";
-      let verdictCls = "moodle-outcome-verdict";
-      if (state.submitted || state.checked[q.id] || chosen) {
-        if (evalRes.status === "correct") {
-          verdictText = "Respuesta correcta (+1,00).";
-          verdictCls += " verdict-ok";
-        } else if (evalRes.status === "wrong") {
-          verdictText = "Respuesta incorrecta (-1/3 = -0,33).";
-          verdictCls += " verdict-bad";
-        } else {
-          verdictText = "Sin contestar (0,00 · ni suma ni resta).";
-          verdictCls += " verdict-bad";
-        }
-      }
-      outcomeHtml = `
-        <div class="moodle-outcome">
-          <div class="moodle-outcome-head">Retroalimentación</div>
-          <div class="${verdictCls}">${verdictText}</div>
-          <p class="moodle-outcome-exp">${q.feedback}</p>
-          <div class="moodle-rightanswer">${renderCorrectAnswerBlock(q)}</div>
-        </div>
-      `;
-    }
-
-    const locked = state.submitted || !!state.checked[q.id];
-
-    return `
-      <article class="moodle-que ${stateClass}" id="moodle-q-${q.id}" data-qid="${q.id}">
-        <aside class="moodle-info">
-          <h3 class="moodle-info-no">Pregunta <span>${visualIndex}</span></h3>
-          <div class="moodle-state">${stateLabel}</div>
-          <div class="moodle-grade">${gradeLabel}</div>
-          <div class="moodle-ref-pill">Ap. ${esc(q.ref)} · #${q.id}</div>
-          <div>
-            <button type="button" class="moodle-flag-btn ${flagged ? "flagged" : ""}" data-action="flag" data-qid="${q.id}">
-              <span>${flagged ? "🚩" : "⚑"}</span>
-              <span>${flagged ? "Quitar marca" : "Marcar pregunta"}</span>
-            </button>
-          </div>
-        </aside>
-
-        <div class="moodle-content">
-          <div class="moodle-formulation">
-            <div class="moodle-section-tag">Enunciado de la pregunta</div>
-            <div class="moodle-qtext">${stemHtml}</div>
-            <div class="moodle-prompt">Pregunta ${visualIndex} Respuesta · Seleccione una:</div>
-            <div class="moodle-options">${optionsHtml}</div>
-            <div class="moodle-form-actions">
-              <button type="button" class="moodle-clear-btn" data-action="clear" data-qid="${q.id}" ${(!chosen || locked) ? "disabled" : ""}>
-                Quitar mi elección
-              </button>
-              <button type="button" class="moodle-btn moodle-btn-sm" data-action="check-one" data-qid="${q.id}" ${locked ? "disabled" : ""}>
-                Comprobar pregunta
-              </button>
-            </div>
-          </div>
-          ${outcomeHtml}
-        </div>
-      </article>
-    `;
-  }
-
-  function renderQuiz(container) {
-    if (!container) return;
-
-    const answeredCount = state.order.filter((id) => !!state.answers[id]).length;
-    const unseenRemaining = Math.max(0, QUESTIONS.length - history.seenIds.length);
-    const totals = computeTotals();
-
-    let summaryHtml = "";
-    if (state.submitted) {
-      const pass = totals.grade10 >= 5;
-      summaryHtml = `
-        <div class="moodle-summary" id="moodle-summary-box">
-          <table>
-            <tbody>
-              <tr>
-                <th>Estado</th>
-                <td><strong>Finalizado</strong> · Intento #${state.attempt}</td>
-              </tr>
-              <tr>
-                <th>Resumen de respuestas</th>
-                <td>
-                  <strong>${totals.correct}</strong> buenas (+1) ·
-                  <strong>${totals.wrong}</strong> malas (-1/3) ·
-                  <strong>${totals.blank}</strong> en blanco (0)
-                </td>
-              </tr>
-              <tr>
-                <th>Cálculo y puntos</th>
-                <td>
-                  <code>${totals.correct} × 1 − ${totals.wrong} × 1/3</code> =
-                  <strong>${formatComma(totals.clampedScore)} / ${formatComma(state.order.length)}</strong>${totals.rawScore < 0 ? ` <small>(bruta: ${formatComma(totals.rawScore)})</small>` : ""}
-                </td>
-              </tr>
-              <tr>
-                <th>Calificación</th>
-                <td class="${pass ? "moodle-grade-pass" : "moodle-grade-fail"}">
-                  ${formatComma(totals.grade10)} de 10,00 (${Math.round(totals.pct)}%) · ${pass ? "Aprobado" : "Suspenso"}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <div style="padding:.8rem .9rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem;border-top:1px solid var(--mq-info-border);background:var(--mq-info-bg)">
-            <span style="font-size:.86rem;color:var(--txt2)">
-              ${unseenRemaining > 0
-                ? `Quedan <strong>${unseenRemaining}</strong> preguntas nuevas sin ver en el banco de ${QUESTIONS.length}.`
-                : `Has completado las ${QUESTIONS.length} preguntas del banco: el siguiente intento iniciará una nueva rotación aleatoria.`}
-            </span>
-            <div class="moodle-toolbar">
-              <button type="button" class="moodle-btn moodle-btn-primary" data-action="new-exam">
-                Cargar otras 25 preguntas nuevas
-              </button>
-              <button type="button" class="moodle-btn" data-action="retry-same">
-                Repetir estas mismas 25
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    const navTilesHtml = state.order.map((qId, idx) => {
-      const q = getQuestionById(qId);
-      const revealed = isQuestionRevealed(qId);
-      const chosen = state.answers[qId];
-      const flagged = !!state.flagged[qId];
-      let cls = "moodle-nav-btn";
-      let icon = "";
-
-      if (flagged) cls += " is-flagged";
-      if (revealed && (state.submitted || state.checked[qId] || chosen)) {
-        const r = evaluateQuestion(q);
-        if (r.status === "correct") { cls += " is-correct"; icon = "✓"; }
-        else if (r.status === "wrong") { cls += " is-wrong"; icon = "✗"; }
-        else { cls += " is-blank"; icon = "–"; }
-      } else if (chosen) {
-        cls += " is-answered";
-      }
-
-      return `
-        <button type="button" class="${cls}" data-action="jump" data-qid="${qId}" title="Ir a la pregunta ${idx + 1} (Banco #${qId})">
-          <span class="mn-num">${idx + 1}</span>
-          <span class="mn-bar">${icon}</span>
-        </button>
-      `;
-    }).join("");
-
-    const questionsHtml = state.order
-      .map((qId, idx) => renderQuestionCard(getQuestionById(qId), idx + 1))
-      .join("");
-
-    container.innerHTML = `
-      <div class="moodle-header">
-        <div class="moodle-header-top">
-          <span class="moodle-badge">Formato Moodle · Intento #${state.attempt} · ${state.order.length} de ${QUESTIONS.length} preguntas</span>
-          <span class="moodle-rules">Buenas: +1 · Malas: −1/3 (−0,33) · En blanco: 0</span>
-        </div>
-        <h2 class="moodle-title">Repaso tipo test · UT 3: Control de versiones, Markdown, Git, GitHub y Mermaid</h2>
-        <p class="moodle-desc">
-          Banco rotativo de <strong>${QUESTIONS.length} preguntas únicas</strong> que cubre todo el temario de UT 3 (historia de los VCS, modelo mental y 10 conceptos de Git/GitHub, Markdown/GFM y diagramas Mermaid). Al entregar podrás actualizar al instante con <strong>otras 25 preguntas distintas</strong>.
-        </p>
-        <div class="moodle-toolbar">
-          ${state.submitted
-            ? `<button type="button" class="moodle-btn moodle-btn-primary" data-action="new-exam">Cargar otras 25 preguntas nuevas</button>`
-            : `<button type="button" class="moodle-btn moodle-btn-primary" data-action="submit">Terminar intento y corregir</button>`
-          }
-          <button type="button" class="moodle-btn ${state.reviewMode ? "moodle-btn-active" : ""}" data-action="toggle-review">
-            ${state.reviewMode ? "Ocultar soluciones (Modo examen)" : "Modo Revisión (Ver soluciones)"}
-          </button>
-          <button type="button" class="moodle-btn" data-action="new-exam">
-            Cambiar a otras 25 preguntas
-          </button>
-          <button type="button" class="moodle-btn" data-action="retry-same">
-            Reiniciar intento actual
-          </button>
-        </div>
-        ${summaryHtml}
-      </div>
-
-      <div class="moodle-nav">
-        <div class="moodle-nav-head">
-          <span class="moodle-nav-title">Navegación por el cuestionario</span>
-          <span class="moodle-nav-progress">Respondidas: ${answeredCount} / ${state.order.length} · Pendientes en banco: ${unseenRemaining}</span>
-        </div>
-        <div class="moodle-nav-grid">${navTilesHtml}</div>
-      </div>
-
-      <div class="moodle-questions">
-        ${questionsHtml}
-      </div>
-
-      <div class="moodle-footer">
-        <span class="moodle-nav-progress">Progreso actual: ${answeredCount} de ${state.order.length} preguntas respondidas</span>
-        <div class="moodle-toolbar">
-          ${state.submitted
-            ? `<button type="button" class="moodle-btn moodle-btn-primary" data-action="new-exam">Cargar otras 25 preguntas nuevas</button>`
-            : `<button type="button" class="moodle-btn moodle-btn-primary" data-action="submit">Terminar intento y corregir</button>`
-          }
-          <button type="button" class="moodle-btn" data-action="retry-same">
-            Reiniciar intento actual
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  function bindEvents(container) {
-    if (container.dataset.mqBound === "1") return;
-    container.dataset.mqBound = "1";
-
-    container.addEventListener("change", (e) => {
-      const radio = e.target.closest('input[type="radio"]');
-      if (!radio || !radio.name.startsWith("mq_")) return;
-      const qId = Number(radio.name.slice(3));
-      if (state.submitted || state.checked[qId]) return;
-      state.answers[qId] = radio.value;
-      renderQuiz(container);
-    });
-
-    container.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-action]");
-      if (!btn) return;
-      const action = btn.dataset.action;
-      const qId = btn.dataset.qid ? Number(btn.dataset.qid) : null;
-
-      if (action === "jump" && qId) {
-        const el = container.querySelector(`#moodle-q-${qId}`);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
-
-      if (action === "flag" && qId) {
-        state.flagged[qId] = !state.flagged[qId];
-        renderQuiz(container);
-        return;
-      }
-
-      if (action === "clear" && qId) {
-        if (state.submitted || state.checked[qId]) return;
-        delete state.answers[qId];
-        renderQuiz(container);
-        return;
-      }
-
-      if (action === "check-one" && qId) {
-        state.checked[qId] = true;
-        renderQuiz(container);
-        const el = container.querySelector(`#moodle-q-${qId}`);
-        if (el) el.scrollIntoView({ behavior: "nearest", block: "nearest" });
-        return;
-      }
-
-      if (action === "submit") {
-        state.submitted = true;
-        renderQuiz(container);
-        const sum = container.querySelector("#moodle-summary-box");
-        if (sum) sum.scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
-      }
-
-      if (action === "toggle-review") {
-        state.reviewMode = !state.reviewMode;
-        renderQuiz(container);
-        return;
-      }
-
-      if (action === "new-exam") {
-        startNewExam();
-        renderQuiz(container);
-        container.scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
-
-      if (action === "retry-same") {
-        retrySameExam();
-        renderQuiz(container);
-        container.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+  function enrichQuestion(q) {
+    const ref = String(q.ref || "");
+    let block = "b1";
+    if (ref.startsWith("2.")) block = "b2";
+    else if (ref.startsWith("3 ½")) block = "b4";
+    else if (ref.startsWith("3.")) block = "b3";
+    return Object.assign({}, q, {
+      kind: q.kind || "single",
+      block,
+      ref: "Ap. " + q.ref
     });
   }
 
-  window.initQuiz = function initOptativaUt3Quiz() {
-    const container = document.getElementById("quiz-container");
-    if (!container) return;
-    bindEvents(container);
-    renderQuiz(container);
-  };
+  const ENRICHED_QUESTIONS = QUESTIONS.map(enrichQuestion);
+
+  window.initQuiz = window.createMoodleQuiz({
+    title: "Repaso tipo test · UT 3: Control de versiones, Markdown, Git, GitHub y Mermaid",
+    subtitle:
+      "Banco rotativo de 120 preguntas en 5 tipos distintos (opción única, Verdadero/Falso, respuesta múltiple, emparejamiento y completar sintaxis) con 6 modos de examen, cronómetro, filtro por bloque y puntuación exacta +1 / −1/3 / 0.",
+    storageKey: "optativa_ut3_moodle_bank_v2",
+    examSize: 25,
+    quickSize: 10,
+    strictExamFormat: false,
+    typeField: "kind",
+    blocks: [
+      { id: "all", label: "Todo el tema (UT 3 completo)" },
+      { id: "b1", label: "1. Historia del Control de Versiones" },
+      { id: "b2", label: "2. Git: Modelo Mental y 10 Conceptos" },
+      { id: "b3", label: "3. Markdown y GFM" },
+      { id: "b4", label: "3 ½. Mermaid en Markdown" }
+    ],
+    typeFilters: [
+      { id: "all", label: "Todos los tipos mezclados (5 tipos)" },
+      { id: "single", label: "Opción única (a/b/c/d)" },
+      { id: "tf", label: "Verdadero / Falso" },
+      { id: "multi", label: "Respuesta múltiple (checkboxes)" },
+      { id: "match", label: "Emparejamiento (desplegables)" },
+      { id: "fill", label: "Completar sintaxis (Cloze)" }
+    ],
+    questions: ENRICHED_QUESTIONS
+  });
 })();

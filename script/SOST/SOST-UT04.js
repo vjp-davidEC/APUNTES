@@ -5,6 +5,8 @@ window.TEMA_CONFIG = {
   mode: "standard",
   defaultLang: "code",
   modulo: "SOST",
-  extraLinks: [],
+  extraLinks: [
+    { label: "Repaso tipo test", href: "#/parte2/p2-s4", title: "Abrir Repaso tipo test (Formato Moodle)" }
+  ],
   titulo: "UT4: Economía verde y circular"
 };
