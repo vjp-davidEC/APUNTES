@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <title>PMYDM - UT 09: Peticiones HTTP: Retrofit</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='1'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0%25'%20stop-color='%232563eb'/%3E%3Cstop%20offset='52%25'%20stop-color='%233b82f6'/%3E%3Cstop%20offset='100%25'%20stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%230f172a'%20stroke='url%28%23g%29'%20stroke-width='1.8'/%3E%3Cg%20transform=%22translate%286,6%29%20scale%280.833%29%22%3E%3Cpath%20fill=%22%233DDC84%22%20d=%22M17.6%2011.48%20L19.44%208.3%20a0.63%200.63%200%200%200%20-1.09%20-0.63%20l-1.88%203.24%20a11.43%2011.43%200%200%200%20-8.94%200%20L5.65%207.67%20a0.63%200.63%200%200%200%20-1.09%200.63%20L6.4%2011.48%20A10.81%2010.81%200%200%200%201%2020%20h22%20A10.81%2010.81%200%200%200%2017.6%2011.48%20Z%20M7%2017.25%20A1.25%201.25%200%201%201%208.25%2016%20A1.25%201.25%200%200%201%207%2017.25%20Z%20M17%2017.25%20A1.25%201.25%200%201%201%2018.25%2016%20A1.25%201.25%200%200%201%2017%2017.25%20Z%22/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../css/teoria-kotlin.css">
+  <link rel="stylesheet" href="../../../css/tema-spa-ext.css">
+</head>
+<body>
+  <template id="doc-source">
+
+  <h1 class="doc-title">UT 09 · Peticiones HTTP: Retrofit</h1>
+  <p class="doc-subtitle">Programación Multimedia y Dispositivos Móviles (2º DAM) · IES Valle del Jerte · Prof. Daniel Fernández Rodríguez</p>
+
+  <!-- BLOQUE 1: ARQUITECTURA MVVM (PUNTO 1 COMPLETO) -->
+  <div class="pdf-section">1. Arquitectura MVVM</div>
+
+  <h2>1.1. Separación en Capas y Patrón MVVM</h2>
+  <p>Una aplicación puede organizarse en diferentes <strong>capas</strong>, de manera que cada una tenga una responsabilidad concreta. Esta separación en capas permite:</p>
+  <ul>
+    <li>Organizar mejor el código.</li>
+    <li>Trabajar de forma paralela en equipo.</li>
+    <li>Modificar una parte de la aplicación sin tener que hacerlo en todas las demás.</li>
+    <li>Facilitar el mantenimiento de la aplicación.</li>
+    <li>Reutilizar componentes.</li>
+  </ul>
+
+  <h3>El Patrón MVVM (Model – View – ViewModel)</h3>
+  <p><strong>MVVM</strong> es un patrón de arquitectura de software que organiza el código de una app en <strong>tres capas principales</strong>:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Capa</th>
+        <th>Responsabilidad</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Model (Modelo)</strong></td>
+        <td>Representa los datos de la aplicación e incluye la lógica relacionada con la obtención y el almacenamiento de los datos.</td>
+      </tr>
+      <tr>
+        <td><strong>View (Vista)</strong></td>
+        <td>Representa la interfaz gráfica que ve el usuario y con la que interactúa. En <strong>Jetpack Compose</strong>, la View está compuesta por funciones <code>@Composable</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>ViewModel</strong></td>
+        <td>Actúa como intermediario entre la Vista y el Modelo. Gestiona los datos (estado) que necesita la interfaz y responde a las acciones del usuario.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>1.2. Capa Repository y Diagrama MVVM</h2>
+  <p>Para el Modelo implementaremos la capa <strong>Repository (Repositorio)</strong>, encargada de proporcionar los datos que necesita la aplicación. Su objetivo es separar la lógica de acceso a los datos del resto de componentes: así, el <code>ViewModel</code> no necesita conocer de dónde proceden los datos, simplemente se comunica con el <code>Repository</code>.</p>
+  <p>El Repositorio puede obtener información de diferentes fuentes:</p>
+  <ul>
+    <li>Datos almacenados temporalmente en la <strong>memoria</strong> de un dispositivo.</li>
+    <li>Una <strong>base de datos local</strong>.</li>
+    <li>Un <strong>servidor remoto</strong> mediante una <strong>API REST</strong> (Retrofit).</li>
+  </ul>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Flujo de la Arquitectura MVVM con Repository</div>
+    <pre><code>┌───────────────────────────────────────────────────────────┐
+│                           VIEW                            │
+│          Pantallas y componentes Jetpack Compose          │
+└─────────────────────────────┬─────────────────────────────┘
+                              ↕  Estado de la interfaz y acciones del usuario
+┌─────────────────────────────┴─────────────────────────────┐
+│                         VIEWMODEL                         │
+│        Gestiona el estado y la lógica de presentación     │
+└─────────────────────────────┬─────────────────────────────┘
+                              ↕
+┌─────────────────────────────┴─────────────────────────────┐
+│                        REPOSITORY                         │
+│            Proporciona los datos a la aplicación          │
+└──────────────┬─────────────────────────────┬──────────────┘
+               ↕                             ↕
+┌──────────────────────────────┐ ┌──────────────────────────────┐
+│         Fuente local         │ │        Fuente remota         │
+│   Memoria o Base de datos    │ │     Retrofit y API REST      │
+└──────────────────────────────┘ └──────────────────────────────┘</code></pre>
+  </div>
+
+  <h2>1.3. Configuración Previa, Estructura y Modelo</h2>
+  <p>Para ver la implementación de la arquitectura MVVM construiremos una app que muestra una <strong>lista de productos</strong> (con <code>id</code>, <code>nombre</code>, <code>descripcion</code> y <code>precio</code>), gestionando también los estados de <strong>carga</strong> y <strong>error</strong> en la interfaz. Inicialmente trabajaremos con datos almacenados manualmente en memoria desde la capa <code>Repository</code>.</p>
+
+  <h3>Dependencias en Gradle (ViewModel Compose)</h3>
+  <p>Para crear y obtener instancias de <code>ViewModel</code> dentro de funciones <code>@Composable</code> en Jetpack Compose debemos añadir la librería <code>lifecycle-viewmodel-compose</code> en <code>libs.versions.toml</code> y en <code>build.gradle.kts</code> (módulo <code>:app</code>) y pulsar <strong>Sync Now</strong>:</p>
+  <pre><code># libs.versions.toml
+[versions]
+# Versión para la librería Lifecycle ViewModel Compose
+viewModelV = "2.11.0"
+
+[libraries]
+# Librería Lifecycle ViewModel Compose
+viewModel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "viewModelV" }</code></pre>
+  <pre><code>// build.gradle.kts (Module :app)
+dependencies {
+    // Librería Lifecycle ViewModel Compose
+    implementation(libs.viewModel)
+}</code></pre>
+
+  <h3>Estructura de Paquetes del Proyecto</h3>
+  <p>Organizaremos los archivos de la aplicación (<code>com.example.mvvmejemplo</code>) en los siguientes paquetes:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Paquete / Archivo</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>model</code></td>
+        <td>Contiene las <code>data class</code> que representan los datos de la app (<code>Producto.kt</code>).</td>
+      </tr>
+      <tr>
+        <td><code>repository</code></td>
+        <td>Contiene la clase Repositorio encargada de obtener y/o modificar los datos (<code>ProductoRepository.kt</code>).</td>
+      </tr>
+      <tr>
+        <td><code>viewmodel</code></td>
+        <td>Contiene los estados de UI y los ViewModels de la aplicación (<code>ProductoUiState.kt</code>, <code>ProductoViewModel.kt</code>).</td>
+      </tr>
+      <tr>
+        <td><code>view</code></td>
+        <td>Contiene las pantallas y componentes Composable de la interfaz (<code>ProductoScreen.kt</code>).</td>
+      </tr>
+      <tr>
+        <td><code>MainActivity.kt</code></td>
+        <td>Punto de entrada que invoca a <code>ProductoScreen()</code> dentro de <code>setContent</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Creación del Modelo (<code>model/Producto.kt</code>)</h3>
+  <p>En primer lugar creamos la <code>data class</code> <code>Producto</code> dentro del paquete <code>model</code>:</p>
+  <pre><code>data class Producto(
+    val id: Int,
+    val nombre: String,
+    val descripcion: String,
+    val precio: Double
+)</code></pre>
+
+  <h2>1.4. Corrutinas y Capa Repository</h2>
+  <h3>Operaciones Asíncronas y Corrutinas</h3>
+  <p>Cuando trabajamos con datos externos, algunas operaciones pueden tardar cierto tiempo en completarse. Para <strong>no bloquear la interfaz de usuario</strong>, estas operaciones deben ejecutarse de manera <strong>asíncrona en segundo plano</strong>, en un hilo diferente al encargado de construir la interfaz (<code>UIThread</code>).</p>
+  <p>Para ello utilizamos <strong>corrutinas</strong> con tres elementos fundamentales:</p>
+  <ul>
+    <li><strong><code>viewModelScope</code>:</strong> Ámbito de corrutinas asociado automáticamente al ciclo de vida del <code>ViewModel</code>.</li>
+    <li><strong><code>launch</code>:</strong> Se usa en el <code>ViewModel</code> junto a <code>viewModelScope</code> para iniciar una corrutina.</li>
+    <li><strong><code>suspend</code>:</strong> Modificador con el que declaramos las funciones de la capa <code>Repository</code>, necesario para ejecutarlas dentro de una corrutina. Permite pausar la ejecución mientras espera una operación asíncrona y reanudarla después sin bloquear el <code>UIThread</code>.</li>
+  </ul>
+
+  <h3>Implementación de <code>repository/ProductoRepository.kt</code></h3>
+  <p>Creamos <code>ProductoRepository</code> dentro del paquete <code>repository</code> con la función <code>suspend fun obtenerProductos()</code>, que devuelve temporalmente una lista de productos creada manualmente:</p>
+  <pre><code>class ProductoRepository {
+    suspend fun obtenerProductos(): List&lt;Producto&gt; {
+        return listOf(
+            Producto(id = 1, nombre = "HP EliteBook 840 G5", descripcion = "Ordenador portátil", precio = 799.99),
+            Producto(id = 2, nombre = "Samsung Galaxy S25", descripcion = "Smartphone", precio = 399.99),
+            Producto(id = 3, nombre = "Lenovo Tab M10 Plus", descripcion = "Tablet de 10 pulgadas", precio = 249.99)
+        )
+    }
+}</code></pre>
+
+  <h2>1.5. Estado de UI (UiState) y ViewModel</h2>
+  <h3>Clase de Estado: <code>viewmodel/ProductoUiState.kt</code></h3>
+  <p>Al obtener información de una fuente externa no siempre se garantiza que todo funcione correctamente, por lo que debemos modelar todos los posibles estados de la pantalla en una <code>data class</code>:</p>
+  <ul>
+    <li><code>productos</code>: lista de productos (inicialmente vacía).</li>
+    <li><code>cargando</code>: indicador de si se están cargando los datos (inicialmente <code>true</code>).</li>
+    <li><code>error</code>: mensaje de error nullable (inicialmente <code>null</code>).</li>
+  </ul>
+  <pre><code>data class ProductoUiState(
+    val productos: List&lt;Producto&gt; = listOf(),
+    val cargando: Boolean = true,
+    val error: String? = null
+)</code></pre>
+
+  <h3>Clase ViewModel: <code>viewmodel/ProductoViewModel.kt</code></h3>
+  <p><code>ProductoViewModel</code> hereda de <code>ViewModel()</code> y conecta el <code>Repository</code> con el estado observable que consultará la Vista:</p>
+  <ul>
+    <li><strong><code>repository</code>:</strong> Instancia de la capa <code>ProductoRepository</code>.</li>
+    <li><strong><code>MutableStateFlow</code> (<code>_uiState</code>):</strong> Privado; permite modificar el estado desde el <code>ViewModel</code> y notificar los cambios.</li>
+    <li><strong><code>StateFlow</code> (<code>uiState</code>):</strong> Público y de solo lectura (<code>_uiState.asStateFlow()</code>); es el estado que observa la Vista sin poder modificarlo directamente.</li>
+  </ul>
+  <pre><code>class ProductoViewModel : ViewModel() {
+    private val repository = ProductoRepository()
+
+    private val _uiState = MutableStateFlow(ProductoUiState())
+    val uiState: StateFlow&lt;ProductoUiState&gt; = _uiState.asStateFlow()
+
+    // init: Función que se ejecuta automáticamente cuando se crea una instancia del ViewModel
+    init {
+        cargarProductos()
+    }
+
+    private fun cargarProductos() {
+        // Se lanza una corrutina asociada al ciclo de vida del ViewModel
+        viewModelScope.launch {
+            // Se usa "copy" para modificar los atributos del objeto de forma inmutable
+            // Se establece el estado de la UI a "cargando"
+            _uiState.update {
+                it.copy(cargando = true, error = null)
+            }
+
+            try {
+                // Se carga la lista de productos en el estado de la UI
+                val productos = repository.obtenerProductos()
+                _uiState.update {
+                    it.copy(cargando = false, productos = productos)
+                }
+            } catch (e: Exception) {
+                // Si se produce algún error, se registra el mensaje en el estado de la UI
+                _uiState.update {
+                    it.copy(cargando = false, error = "Error al cargar los productos")
+                }
+            }
+        }
+    }
+}</code></pre>
+
+  <h2>1.6. Capa View (Jetpack Compose) y MainActivity</h2>
+  <h3>Pantalla Composable: <code>view/ProductoScreen.kt</code></h3>
+  <p>En el paquete <code>view</code> creamos la función <code>@Composable</code> <code>ProductoScreen()</code>:</p>
+  <ul>
+    <li><strong><code>viewModel()</code>:</strong> Obtiene la instancia de <code>ProductoViewModel</code>.</li>
+    <li><strong><code>collectAsStateWithLifecycle()</code>:</strong> Crea un estado observable del <code>uiState</code> del ViewModel. Cada vez que <code>uiState</code> cambia, Jetpack Compose <strong>recompone automáticamente</strong> los elementos de la interfaz que dependen de él.</li>
+  </ul>
+  <pre><code>@Composable
+fun ProductoScreen() {
+    val viewModel: ProductoViewModel = viewModel()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    // Con un "when" de Kotlin gestionamos los posibles estados de la UI
+    when {
+        // Cargando: se muestra el indicador circular
+        uiState.cargando -&gt; {
+            CircularProgressIndicator()
+        }
+
+        // Si se ha producido un error, se muestra en un componente Text
+        uiState.error != null -&gt; {
+            Text(
+                text = uiState.error!!,
+                style = MaterialTheme.typography.titleLarge,
+                color = Color.Red
+            )
+        }
+
+        // Si todo OK, se muestra la lista de productos en la interfaz
+        else -&gt; {
+            LazyColumn {
+                items(uiState.productos) { producto -&gt;
+                    ProductoItem(producto)
+                }
+            }
+        }
+    }
+}</code></pre>
+
+  <h3>Integración en <code>MainActivity.kt</code></h3>
+  <p>Por último, invocamos a <code>ProductoScreen()</code> dentro de <code>setContent</code> en el método <code>onCreate</code> de <code>MainActivity.kt</code>:</p>
+  <pre><code>class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            ProductoScreen()
+        }
+    }
+}</code></pre>
+
+  <div class="info-box">
+    <div class="diagram-title">Resultado esperado en pantalla</div>
+    <p>La aplicación muestra el encabezado <strong>Listado de productos</strong> y tres tarjetas con cada producto obtenido desde <code>ProductoRepository</code> (<em>HP EliteBook 840 G5 — 799.99 €</em>, <em>Samsung Galaxy S25 — 399.99 €</em> y <em>Lenovo Tab M10 Plus — 249.99 €</em>), manejando automáticamente los estados de carga y error mediante <code>StateFlow</code>.</p>
+  </div>
+
+  </template>
+  <script>
+    window.TEMA_CONFIG = {"moduloNombre":"Programación Multimedia y Dispositivos Móviles","moduloHref":"../index.html","subtitulo":"Tema 9 · Peticiones HTTP: Retrofit — Punto 1: Arquitectura MVVM en Jetpack Compose","mode":"standard","defaultLang":"kotlin","modulo":"PMYDM","extraLinks":[],"titulo":"UT 09 · Peticiones HTTP: Retrofit"};
+  </script>
+  <script src="../../../script/tema-spa.js"></script>
+</body>
+</html>
