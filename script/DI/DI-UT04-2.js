@@ -5,6 +5,11 @@ window.TEMA_CONFIG = {
       label: "Ejercicios UT4",
       href: "Ejercicios_DI_UT04.html",
       title: "Abrir Ejercicios Resueltos y Guías Paso a Paso de UT 4 (Jaspersoft Studio)"
+    },
+    {
+      label: "Repaso tipo test",
+      href: "#/parte2/p2-s3",
+      title: "Abrir Repaso tipo test (Formato Moodle · 20 preguntas)"
     }
   ],
   moduloHref: "../index.html",
@@ -20,7 +25,7 @@ window.TEMA_CONFIG = {
     { titulo: "4. Bandas del Informe", badge: "Estructura", id: "bandas" },
     { titulo: "5. Prácticas Paso a Paso", badge: "Guía Práctica", id: "pasoapaso" },
     { titulo: "6. Parámetros, Variables, Grupos y Gráficos", badge: "Avanzado", id: "avanzado" },
-    { titulo: "7. Evaluación", badge: "Test", id: "test" }
+    { titulo: "7. Repaso tipo test", badge: "Test Moodle", id: "test" }
   ]
 };
 
