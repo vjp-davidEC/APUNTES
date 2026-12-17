@@ -56,10 +56,14 @@
 
   window.createMoodleQuiz = function createMoodleQuiz(cfg) {
     const QUESTIONS = cfg.questions || [];
-    const EXAM_SIZE = cfg.examSize || 30;
+    const EXAM_COMPOSITION = Array.isArray(cfg.examComposition) ? cfg.examComposition : null;
+    const EXAM_SIZE = cfg.examSize || (EXAM_COMPOSITION ? EXAM_COMPOSITION.reduce((s, slot) => s + (slot.count || 0), 0) : 30);
     const QUICK_SIZE = cfg.quickSize || 10;
     const PENALTY = typeof cfg.penalty === "number" ? cfg.penalty : 1 / 3;
     const HAS_PENALTY = PENALTY > 0;
+    const SCORING_BY_KIND = cfg.scoringByKind || null;
+    const KIND_LABELS_MAP = Object.assign({}, KIND_LABELS, cfg.kindLabels || {});
+    const RULES_TEXT = typeof cfg.rulesText === "string" ? cfg.rulesText : null;
     const STORAGE_KEY = cfg.storageKey || "moodle_quiz_v2";
     const BLOCKS = cfg.blocks || [{ id: "all", label: "Todo el tema" }];
     const TYPE_FILTERS = cfg.typeFilters || [{ id: "all", label: "Todos los tipos" }];
@@ -138,6 +142,40 @@
 
     function getKind(q) {
       return q.kind || "single";
+    }
+
+    function getPoints(q) {
+      const kind = getKind(q);
+      if (SCORING_BY_KIND && SCORING_BY_KIND[kind] && typeof SCORING_BY_KIND[kind].points === "number") {
+        return SCORING_BY_KIND[kind].points;
+      }
+      return typeof q.points === "number" ? q.points : 1;
+    }
+
+    function getPenalty(q) {
+      const kind = getKind(q);
+      if (SCORING_BY_KIND && SCORING_BY_KIND[kind] && typeof SCORING_BY_KIND[kind].penalty === "number") {
+        return SCORING_BY_KIND[kind].penalty;
+      }
+      return typeof q.penalty === "number" ? q.penalty : PENALTY;
+    }
+
+    function isThird(num) {
+      return Math.abs(num - 1 / 3) < 1e-6;
+    }
+
+    function drawWithComposition(pool, useRotation, prevOrder) {
+      if (!EXAM_COMPOSITION || !EXAM_COMPOSITION.length || state.blockFilter !== "all" || state.typeFilter !== "all") {
+        return drawFromPool(pool, EXAM_SIZE, useRotation, prevOrder);
+      }
+      let picked = [];
+      EXAM_COMPOSITION.forEach((slot) => {
+        const subPool = pool.filter((q) => getKind(q) === slot.kind);
+        const subIds = new Set(subPool.map((q) => q.id));
+        const subPrev = (prevOrder || []).filter((id) => subIds.has(id));
+        picked = picked.concat(drawFromPool(subPool, slot.count, useRotation, subPrev));
+      });
+      return picked;
     }
 
     function getFilteredPool() {
@@ -234,11 +272,11 @@
       if (options.keepSameOrder && prevOrder.length) {
         state.order = prevOrder;
       } else if (state.mode === "exam") {
-        state.order = drawFromPool(pool, EXAM_SIZE, true, prevOrder);
+        state.order = drawWithComposition(pool, true, prevOrder);
       } else if (state.mode === "quick") {
         state.order = drawFromPool(pool, QUICK_SIZE, false, prevOrder);
       } else if (state.mode === "instant") {
-        state.order = drawFromPool(pool, EXAM_SIZE, false, prevOrder);
+        state.order = drawWithComposition(pool, false, prevOrder);
       } else if (state.mode === "survival") {
         state.order = shuffleArray(pool.map((q) => q.id));
       } else if (state.mode === "mistakes") {
@@ -302,8 +340,12 @@
     }
 
     function evaluateQuestion(q) {
+      const pts = getPoints(q);
+      const pen = getPenalty(q);
+      const ptsStr = formatComma(pts);
+
       if (!isAnswered(q)) {
-        return { status: "blank", score: 0, label: "Sin contestar", scoreText: "Se puntúa como 0 sobre 1,00" };
+        return { status: "blank", score: 0, maxScore: pts, penalty: pen, label: "Sin contestar", scoreText: `Se puntúa como 0 sobre ${ptsStr}` };
       }
 
       const ans = state.answers[q.id];
@@ -327,13 +369,15 @@
       }
 
       if (ok) {
-        return { status: "correct", score: 1, label: "Correcta", scoreText: "Se puntúa 1,00 sobre 1,00" };
+        return { status: "correct", score: pts, maxScore: pts, penalty: pen, label: "Correcta", scoreText: `Se puntúa ${ptsStr} sobre ${ptsStr}` };
       }
       return {
         status: "wrong",
-        score: -PENALTY,
+        score: -pen,
+        maxScore: pts,
+        penalty: pen,
         label: "Incorrecta",
-        scoreText: HAS_PENALTY ? "Se puntúa -0,33 sobre 1,00" : "Se puntúa 0,00 sobre 1,00"
+        scoreText: pen > 0 ? `Se puntúa -${formatComma(pen)} sobre ${ptsStr}` : `Se puntúa 0,00 sobre ${ptsStr}`
       };
     }
 
@@ -354,20 +398,33 @@
 
     function computeTotals(idsList) {
       const ids = idsList || state.order;
-      let correct = 0, wrong = 0, blank = 0, rawScore = 0;
+      let correct = 0, wrong = 0, blank = 0, rawScore = 0, maxScore = 0;
+      const byKind = {};
       ids.forEach((qId) => {
         const q = getQuestionById(qId);
         if (!q) return;
+        const kind = getKind(q);
+        const pts = getPoints(q);
+        const pen = getPenalty(q);
         const r = evaluateQuestion(q);
-        if (r.status === "correct") { correct++; rawScore += 1; }
-        else if (r.status === "wrong") { wrong++; rawScore -= PENALTY; }
-        else { blank++; }
+        maxScore += pts;
+        rawScore += r.score;
+        if (!byKind[kind]) {
+          byKind[kind] = { correct: 0, wrong: 0, blank: 0, points: pts, penalty: pen, score: 0, maxScore: 0 };
+        }
+        byKind[kind].maxScore += pts;
+        byKind[kind].score += r.score;
+        if (r.status === "correct") { correct++; byKind[kind].correct++; }
+        else if (r.status === "wrong") { wrong++; byKind[kind].wrong++; }
+        else { blank++; byKind[kind].blank++; }
       });
+      rawScore = Math.round(rawScore * 10000) / 10000;
+      maxScore = Math.round(maxScore * 10000) / 10000;
       const clampedScore = Math.max(0, rawScore);
-      const denom = ids.length || 1;
+      const denom = maxScore || 1;
       const grade10 = (clampedScore / denom) * 10;
       const pct = (clampedScore / denom) * 100;
-      return { correct, wrong, blank, rawScore, clampedScore, grade10, pct, total: ids.length };
+      return { correct, wrong, blank, rawScore, clampedScore, maxScore, grade10, pct, total: ids.length, byKind };
     }
 
     function isQuestionRevealed(qId) {
@@ -605,16 +662,19 @@
       const flagged = history.flagged.includes(q.id);
       const evalRes = revealed ? evaluateQuestion(q) : null;
       const kind = getKind(q);
+      const pts = getPoints(q);
+      const pen = getPenalty(q);
+      const ptsStr = formatComma(pts);
 
       let stateClass = "";
       let stateLabel = answered ? "Respuesta guardada" : "Sin responder aún";
-      let gradeLabel = "Puntúa como 1,00";
+      let gradeLabel = `Puntúa como ${ptsStr}`;
 
       if (revealed) {
         if ((state.reviewOverlay || state.mode === "review") && !state.submitted && !state.checked[q.id] && !answered) {
           stateClass = "state-review";
           stateLabel = "Modo revisión";
-          gradeLabel = "Puntúa como 1,00";
+          gradeLabel = `Puntúa como ${ptsStr}`;
         } else {
           stateClass = evalRes.status === "correct" ? "state-correct" : (evalRes.status === "wrong" ? "state-wrong" : "state-blank");
           stateLabel = evalRes.label;
@@ -635,13 +695,15 @@
         let verdictCls = "moodle-outcome-verdict";
         if (state.submitted || state.checked[q.id] || answered) {
           if (evalRes.status === "correct") {
-            verdictText = "Respuesta correcta (+1,00).";
+            verdictText = `Respuesta correcta (+${ptsStr}).`;
             verdictCls += " verdict-ok";
           } else if (evalRes.status === "wrong") {
-            verdictText = HAS_PENALTY ? "Respuesta incorrecta (-1/3 = -0,33)." : "Respuesta incorrecta (0,00 · no resta).";
+            verdictText = pen > 0
+              ? (isThird(pen) ? "Respuesta incorrecta (-1/3 = -0,33)." : `Respuesta incorrecta (-${formatComma(pen)}).`)
+              : "Respuesta incorrecta (0,00 · no resta).";
             verdictCls += " verdict-bad";
           } else {
-            verdictText = HAS_PENALTY ? "Sin contestar (0,00 · ni suma ni resta)." : "Sin contestar (0,00).";
+            verdictText = pen > 0 ? "Sin contestar (0,00 · ni suma ni resta)." : "Sin contestar (0,00).";
             verdictCls += " verdict-bad";
           }
         }
@@ -658,7 +720,7 @@
       const showNextSurvival = state.mode === "survival" && !!state.checked[q.id] && !state.survivalOver;
 
       const typePillHtml = !STRICT_EXAM_FORMAT
-        ? `<div class="moodle-type-pill">${esc(KIND_LABELS[kind] || "Tipo test")}</div>`
+        ? `<div class="moodle-type-pill">${esc(KIND_LABELS_MAP[kind] || "Tipo test")}</div>`
         : (q.categoryLabel ? `<div class="moodle-type-pill">${esc(q.categoryLabel)}</div>` : "");
 
       return `
@@ -704,7 +766,7 @@
     function renderModesBar() {
       const mistakesCount = new Set([...history.mistakes, ...history.flagged]).size;
       const modes = [
-        { id: "exam", title: `Simulacro (${EXAM_SIZE})`, sub: "Examen Moodle real + rotación" },
+        { id: "exam", title: `Simulacro (${EXAM_SIZE})`, sub: cfg.examModeSub || "Examen Moodle real + rotación" },
         { id: "quick", title: `Rápido (${QUICK_SIZE})`, sub: `Repaso corto de ${QUICK_SIZE} preguntas` },
         { id: "instant", title: "Corrección Inmediata", sub: "Feedback al instante en cada clic" },
         { id: "survival", title: "Supervivencia ♥♥♥", sub: `3 vidas · Récord: ${history.bestStreak}` },
@@ -793,7 +855,7 @@
           <div class="moodle-live-bar">
             <span>Corrección inmediata · Respondidas: ${checkedIds.length} / ${state.order.length}</span>
             <span class="moodle-streak-pill">
-              Buenas: ${liveTotals.correct} · Malas: ${liveTotals.wrong} · Puntos: ${formatComma(liveTotals.clampedScore)}
+              Buenas: ${liveTotals.correct} · Malas: ${liveTotals.wrong} · Puntos: ${formatComma(liveTotals.clampedScore)}${SCORING_BY_KIND ? ` / ${formatComma(liveTotals.maxScore)}` : ""}
             </span>
           </div>
         `;
@@ -813,6 +875,39 @@
       let summaryHtml = "";
       if (state.submitted && state.order.length > 0 && state.mode !== "survival") {
         const pass = totals.grade10 >= 5;
+        let answersSummaryHtml = `
+          <strong>${totals.correct}</strong> buenas (+1) ·
+          <strong>${totals.wrong}</strong> malas (${HAS_PENALTY ? (isThird(PENALTY) ? "−1/3" : `−${formatComma(PENALTY)}`) : "0, no restan"}) ·
+          <strong>${totals.blank}</strong> en blanco (0)
+        `;
+        let formulaHtml = `<code>${HAS_PENALTY ? `${totals.correct} × 1 − ${totals.wrong} × ${isThird(PENALTY) ? "1/3" : formatComma(PENALTY)}` : `${totals.correct} × 1`}</code>`;
+
+        if (SCORING_BY_KIND) {
+          const orderedKinds = EXAM_COMPOSITION
+            ? EXAM_COMPOSITION.map((s) => s.kind).filter((k) => totals.byKind[k])
+            : Object.keys(totals.byKind);
+          Object.keys(totals.byKind).forEach((k) => {
+            if (!orderedKinds.includes(k)) orderedKinds.push(k);
+          });
+          const breakdownLines = orderedKinds.map((k) => {
+            const b = totals.byKind[k];
+            const label = esc(KIND_LABELS_MAP[k] || k);
+            const penInfo = b.penalty > 0 ? `−${formatComma(b.penalty)}` : "sin penalización";
+            return `<div><strong>${label}:</strong> ${b.correct} bien (+${formatComma(b.points)}), ${b.wrong} mal (${penInfo}), ${b.blank} blanco</div>`;
+          }).join("");
+          answersSummaryHtml = `
+            <div><strong>${totals.correct}</strong> buenas · <strong>${totals.wrong}</strong> malas · <strong>${totals.blank}</strong> en blanco</div>
+            <div style="font-size:.82rem;color:var(--txt2);margin-top:.2rem">${breakdownLines}</div>
+          `;
+          const terms = [];
+          orderedKinds.forEach((k) => {
+            const b = totals.byKind[k];
+            if (b.correct > 0) terms.push(`${terms.length ? "+ " : ""}${b.correct} × ${formatComma(b.points)}`);
+            if (b.wrong > 0 && b.penalty > 0) terms.push(`− ${b.wrong} × ${formatComma(b.penalty)}`);
+          });
+          formulaHtml = `<code>${terms.length ? terms.join(" ") : "0"}</code>`;
+        }
+
         summaryHtml = `
           <div class="moodle-summary" id="moodle-summary-box">
             <table>
@@ -823,17 +918,13 @@
                 </tr>
                 <tr>
                   <th>Resumen de respuestas</th>
-                  <td>
-                    <strong>${totals.correct}</strong> buenas (+1) ·
-                    <strong>${totals.wrong}</strong> malas (${HAS_PENALTY ? "−1/3" : "0, no restan"}) ·
-                    <strong>${totals.blank}</strong> en blanco (0)
-                  </td>
+                  <td>${answersSummaryHtml}</td>
                 </tr>
                 <tr>
                   <th>Cálculo y puntos</th>
                   <td>
-                    <code>${HAS_PENALTY ? `${totals.correct} × 1 − ${totals.wrong} × 1/3` : `${totals.correct} × 1`}</code> =
-                    <strong>${formatComma(totals.clampedScore)} / ${formatComma(totals.total)}</strong>${totals.rawScore < 0 ? ` <small>(bruta: ${formatComma(totals.rawScore)})</small>` : ""}
+                    ${formulaHtml} =
+                    <strong>${formatComma(totals.clampedScore)} / ${formatComma(totals.maxScore)}</strong>${totals.rawScore < 0 ? ` <small>(bruta: ${formatComma(totals.rawScore)})</small>` : ""}
                   </td>
                 </tr>
                 <tr>
@@ -977,7 +1068,7 @@
         <div class="moodle-header">
           <div class="moodle-header-top">
             <span class="moodle-badge">Formato Moodle · Intento #${state.attempt} · Banco de ${QUESTIONS.length} preguntas</span>
-            <span class="moodle-rules">${HAS_PENALTY ? "Buenas: +1 · Malas: −1/3 (−0,33) · En blanco: 0" : "Buenas: +1 · Malas: 0 (no restan) · En blanco: 0"}</span>
+            <span class="moodle-rules">${RULES_TEXT || (HAS_PENALTY ? (isThird(PENALTY) ? "Buenas: +1 · Malas: −1/3 (−0,33) · En blanco: 0" : `Buenas: +1 · Malas: −${formatComma(PENALTY)} · En blanco: 0`) : "Buenas: +1 · Malas: 0 (no restan) · En blanco: 0")}</span>
           </div>
           <h2 class="moodle-title">${cfg.title}</h2>
           <p class="moodle-desc">${cfg.subtitle}</p>

@@ -9,7 +9,7 @@ window.TEMA_CONFIG = {
     {
       label: "Repaso tipo test",
       href: "#/parte2/p2-s3",
-      title: "Abrir Repaso tipo test (Formato Moodle · 20 preguntas)"
+      title: "Abrir Repaso tipo test (Formato Moodle · 28 preguntas: 20 múltiple + 8 V/F)"
     }
   ],
   moduloHref: "../index.html",

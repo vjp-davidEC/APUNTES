@@ -1,9 +1,9 @@
 /* ==========================================================================
    Cuestionario de Repaso Tipo Test (Formato Moodle) · DI UT4: Jaspersoft Studio
-   Banco rotativo de 30 preguntas cortas y directas (exámenes de 10 preguntas)
+   Banco rotativo de 46 preguntas cortas y directas (exámenes de 28: 20 múltiple + 8 V/F)
    - Cubre todo DI-UT04 + prácticas: Catálogo de juegos, Grupos en el catálogo,
      Spotify Wrapped y RepasoCine (peliculas_directores.sql)
-   - Mismo formato y motor que AD-UT4 (6 modos, cronómetro, barajar, +1 / -1/3 / 0)
+   - Puntuación (24 pts): múltiple +1 / −0,05 fallo · V/F +0,5 / sin penalización · blanco 0
    ========================================================================== */
 (function () {
   "use strict";
@@ -729,11 +729,25 @@
   window.initQuiz = window.createMoodleQuiz({
     title: "Repaso tipo test · UT4: Informes con Jaspersoft Studio",
     subtitle:
-      "Cuestionario rotativo de 20 preguntas cortas y directas (Opción única y Verdadero/Falso · banco de 46 sin repetir al entregar) sobre toda la UT4 y las prácticas: Catálogo de juegos, Grupos en el catálogo, Spotify Wrapped y RepasoCine. Incluye 6 modos de examen, cronómetro, barajar opciones y puntuación +1 / −1/3 / 0.",
+      "Cuestionario rotativo de 28 preguntas (20 de respuesta múltiple a/b/c/d y 8 de Verdadero/Falso · banco de 46 sin repetir al entregar) sobre toda la UT4 y las prácticas: Catálogo de juegos, Grupos en el catálogo, Spotify Wrapped y RepasoCine. Puntuación sobre 24 puntos: respuesta múltiple +1 / −0,05 fallo; Verdadero/Falso +0,5 / sin penalización; en blanco 0.",
     storageKey: "di_ut4_moodle_bank_v2",
-    examSize: 20,
+    examSize: 28,
     quickSize: 10,
-    penalty: 1 / 3,
+    penalty: 0.05,
+    examModeSub: "20 múltiple + 8 V/F · 24 pts",
+    examComposition: [
+      { kind: "single", count: 20 },
+      { kind: "tf", count: 8 }
+    ],
+    scoringByKind: {
+      single: { points: 1, penalty: 0.05 },
+      tf: { points: 0.5, penalty: 0 }
+    },
+    kindLabels: {
+      single: "Respuesta múltiple (a/b/c/d)",
+      tf: "Verdadero / Falso"
+    },
+    rulesText: "Múltiple: +1 / −0,05 · V/F: +0,5 / sin penalización · Blanco: 0",
     strictExamFormat: false,
     typeField: "category",
     blocks: [
