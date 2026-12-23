@@ -1,27 +1,168 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UT2 · Semáforos en Java — Actividades 1–14</title>
-<style>
-:root{--bg:#f4f6fb;--paper:#fff;--ink:#172033;--muted:#586579;--blue:#2457c5;--line:#dce3ef;--code:#101827;--green:#e8f7ef;--yellow:#fff6dc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{max-width:1050px;margin:auto;padding:28px 18px 70px}header{background:linear-gradient(130deg,#14294e,#2862c7);color:white;padding:34px;border-radius:20px;margin-bottom:24px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0 0 12px}header p{max-width:780px;color:#e5edff}.note,.warn{padding:14px 17px;border-radius:12px;margin:16px 0}.note{background:var(--green);border-left:4px solid #26945a}.warn{background:var(--yellow);border-left:4px solid #d59a13}.toc,.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}.toc a{color:var(--blue);text-decoration:none}.toc a:hover{text-decoration:underline}.toc ol{columns:2;column-gap:35px}.toc li{break-inside:avoid;padding:3px 0}h2{font-size:1.65rem;margin:0 0 10px;color:#173b7a}h3{margin:22px 0 8px;color:#244b8d}p{margin:8px 0}ul,ol{padding-left:24px}code{background:#edf1f8;padding:2px 5px;border-radius:5px;font-family:ui-monospace,Consolas,monospace}pre{background:var(--code);color:#e8eef9;padding:17px;border-radius:12px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}pre code{background:none;padding:0;color:inherit}.tag{display:inline-block;background:#eaf0ff;color:#214ca4;padding:3px 9px;border-radius:20px;font-size:.82rem;font-weight:650}.small{color:var(--muted);font-size:.93rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.mini{background:#f7f9fd;border:1px solid var(--line);padding:12px;border-radius:10px}.mini b{display:block;color:#214a94}.top{position:fixed;right:16px;bottom:16px;background:#1f4fae;color:white;text-decoration:none;padding:10px 14px;border-radius:30px;box-shadow:0 4px 16px #0002}@media(max-width:650px){.toc ol{columns:1}header{padding:25px 20px}pre{font-size:12px}}
-</style></head><body><div class="wrap" id="top">
-<header><span class="tag">PROGRAMACIÓN DE SERVICIOS Y PROCESOS · 2.º DAM</span><h1>UT2: Semáforos en Java</h1><p>Guía de las 14 actividades del PDF. Incluye qué pide cada ejercicio, cómo plantearlo, qué semáforos intervienen y una solución orientativa para estudiar y adaptar en NetBeans.</p></header>
-<div class="note"><b>Cómo usar esta guía:</b> cada ejercicio se presenta como una solución independiente. Para probarlo, crea un proyecto Java y coloca las clases del ejercicio en el mismo paquete. Si un ejemplo aparece como algoritmo o esquema, completa los nombres y detalles que indique tu profesor antes de entregarlo.</div>
-<div class="warn"><b>Importante:</b> las actividades 9, 11, 12, 13 y 14 tienen condiciones de sincronización especialmente delicadas. Lee primero la explicación y prueba los casos límite. Los órdenes exactos de los mensajes pueden cambiar porque los hilos se ejecutan concurrentemente.</div>
-<nav class="toc"><h2>Índice de actividades</h2><ol>
-<li><a href="#e1">TIC–TAC</a></li><li><a href="#e2">30 hilos y un hilo final</a></li><li><a href="#e3">Parking con plazas numeradas</a></li><li><a href="#e4">Explotar 1000 globos</a></li><li><a href="#e5">Sala de profesores</a></li><li><a href="#e6">Canarios, comida y columpio</a></li><li><a href="#e7">Productor–Consumidor con fichero</a></li><li><a href="#e8">Baño y limpiador</a></li><li><a href="#e9">Sala de baile equilibrada</a></li><li><a href="#e10">Canarios y reposición de alpiste</a></li><li><a href="#e11">Depósito de agua</a></li><li><a href="#e12">Ascensor</a></li><li><a href="#e13">Partidos de pádel</a></li><li><a href="#e14">Cinta de plátanos A/B</a></li></ol></nav>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSP - UT2: Semáforos en Java (Actividades 1–14)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='1'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0%25'%20stop-color='%232563eb'/%3E%3Cstop%20offset='52%25'%20stop-color='%233b82f6'/%3E%3Cstop%20offset='100%25'%20stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%230f172a'%20stroke='url%28%23g%29'%20stroke-width='1.8'/%3E%3Cg%20transform=%22translate%286,6%29%20scale%280.833%29%22%20fill=%22none%22%20stroke=%22%23fb923c%22%20stroke-width=%222.2%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%225%22%20y=%225%22%20width=%2214%22%20height=%2214%22%20rx=%222%22/%3E%3Crect%20x=%229%22%20y=%229%22%20width=%226%22%20height=%226%22%20rx=%221%22/%3E%3Cline%20x1=%229%22%20y1=%222%22%20x2=%229%22%20y2=%225%22/%3E%3Cline%20x1=%2215%22%20y1=%222%22%20x2=%2215%22%20y2=%225%22/%3E%3Cline%20x1=%229%22%20y1=%2219%22%20x2=%229%22%20y2=%2222%22/%3E%3Cline%20x1=%2215%22%20y1=%2219%22%20x2=%2215%22%20y2=%2222%22/%3E%3Cline%20x1=%2219%22%20y1=%229%22%20x2=%2222%22%20y2=%229%22/%3E%3Cline%20x1=%2219%22%20y1=%2215%22%20x2=%2222%22%20y2=%2215%22/%3E%3Cline%20x1=%222%22%20y1=%229%22%20x2=%225%22%20y2=%229%22/%3E%3Cline%20x1=%222%22%20y1=%2215%22%20x2=%225%22%20y2=%2215%22/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../css/PSP/Guia_UT2_Semaforos_Java_Actividades_1-14_COMPLETA.css">
+</head>
+<body id="top">
 
-<section class="card" id="e1"><h2>Actividad 1 · TIC–TAC</h2><span class="tag">Alternancia entre dos hilos</span><p><b>Enunciado:</b> crear dos clases que implementen <code>Runnable</code>. Una imprime TIC continuamente y la otra TAC. Deben alternarse y empezar por TIC.</p><h3>Idea</h3><p>Se utilizan dos semáforos: <code>tic</code> empieza con 1 permiso y <code>tac</code> con 0. TIC imprime y despierta a TAC; TAC imprime y despierta a TIC.</p><pre><code>import java.util.concurrent.Semaphore;
+  <div class="ut-top-bar">
+    <a class="ut-back-btn" href="PSP-UT02.html" title="Volver a UT2: Semáforos en Java">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      <span>Volver a la teoría</span>
+    </a>
+  </div>
+
+  <h1 class="doc-title">Programación de Servicios y Procesos</h1>
+  <p class="doc-subtitle">UT2: Semáforos en Java — Guía Completa y Verificada de Actividades (1 a 14 · 2.º DAM)</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Propósito, Uso de la Guía y Consideraciones Clave</div>
+    <p>Guía completa y verificada de las <strong>14 actividades</strong> propuestas en la unidad <strong>UT2: Semáforos en Java</strong> (IES Valle del Jerte, Plasencia). Cada actividad incluye el enunciado alineado con el temario oficial, el análisis de los semáforos implicados y una <strong>solución Java completa, compilable y ejecutable</strong> (con su clase <code>main</code> lista para probar en NetBeans, IntelliJ o terminal).</p>
+    <p><strong>Cómo usar esta guía:</strong> cada ejercicio es independiente. Para probarlo, crea un archivo <code>.java</code> con el nombre exacto de la clase pública indicada en el título del bloque (por ejemplo <code>TicTac.java</code>, <code>ParkingNumerado.java</code>, <code>CanchaPadel.java</code>…) o coloca sus clases en el mismo paquete en NetBeans.</p>
+    <p><strong>Importante:</strong> todas las soluciones emplean exclusivamente <code>java.util.concurrent.Semaphore</code> (sin <code>synchronized</code> ni <code>wait/notify</code>). En problemas concurrentes, el orden exacto de los mensajes puede variar entre ejecuciones, pero siempre se respetan las condiciones de exclusión mutua, aforo y sincronización exigidas.</p>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SECCIÓN RÁPIDA: ÍNDICE DE ACTIVIDADES      -->
+  <!-- ========================================== -->
+  <div class="pdf-section">Sección Rápida: Índice de Actividades (1–14)</div>
+
+  <p>Resumen navegable de las catorce actividades propuestas en <code>PSP-UT02</code> con el patrón de sincronización, la clase principal compilable y los semáforos utilizados:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 8%;">Act.</th>
+        <th style="width: 28%;">Ejercicio</th>
+        <th style="width: 30%;">Patrón de Sincronización</th>
+        <th style="width: 34%;">Semáforos Clave</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>01</strong></td>
+        <td><a href="#e1">Reloj TIC–TAC</a></td>
+        <td>Alternancia estricta entre dos hilos <code>Runnable</code></td>
+        <td><code>semTic(1)</code>, <code>semTac(0)</code></td>
+      </tr>
+      <tr>
+        <td><strong>02</strong></td>
+        <td><a href="#e2">30 Hilos Iniciales y 1 Hilo Final</a></td>
+        <td>Barrera de finalización (esperar a 30 hilos)</td>
+        <td><code>terminados(0)</code> · <code>acquire(30)</code></td>
+      </tr>
+      <tr>
+        <td><strong>03</strong></td>
+        <td><a href="#e3">Parking con Plazas Numeradas</a></td>
+        <td>Capacidad limitada (FIFO) y asignación de plaza</td>
+        <td><code>plazasLibres(2, true)</code>, <code>mutex(1, true)</code></td>
+      </tr>
+      <tr>
+        <td><strong>04</strong></td>
+        <td><a href="#e4">Tres Amigos Explotan 1000 Globos</a></td>
+        <td>Variable compartida y exclusión mutua sin <code>synchronized</code></td>
+        <td><code>mutex(1, true)</code></td>
+      </tr>
+      <tr>
+        <td><strong>05</strong></td>
+        <td><a href="#e5">Sala de Profesores</a></td>
+        <td>Aforo máximo de 3 de los 7 profesores</td>
+        <td><code>aforo(3, true)</code>, <code>mutex(1)</code></td>
+      </tr>
+      <tr>
+        <td><strong>06</strong></td>
+        <td><a href="#e6">Canarios: Plato y Columpio</a></td>
+        <td>Dos recursos secuenciales sin variables auxiliares</td>
+        <td><code>plato(3, true)</code>, <code>columpio(1, true)</code></td>
+      </tr>
+      <tr>
+        <td><strong>07</strong></td>
+        <td><a href="#e7">Productor–Consumidor en Fichero</a></td>
+        <td>Buffer FIFO persistido en archivo de texto</td>
+        <td><code>vacio(0)</code>, <code>lleno(5)</code>, <code>mutex(1)</code></td>
+      </tr>
+      <tr>
+        <td><strong>08</strong></td>
+        <td><a href="#e8">Baño Público y Limpiador</a></td>
+        <td>Cierre de puerta, vaciado y limpieza exclusiva</td>
+        <td><code>puerta(1, true)</code>, <code>mutex(1)</code>, <code>banoVacio(0)</code></td>
+      </tr>
+      <tr>
+        <td><strong>09</strong></td>
+        <td><a href="#e9">Equilibrio en Sala de Baile</a></td>
+        <td>Balance hombres/mujeres (paso de testigo sin fugas)</td>
+        <td><code>mutex(1)</code>, <code>esperanHombres(0, true)</code>, <code>esperanMujeres(0, true)</code></td>
+      </tr>
+      <tr>
+        <td><strong>10</strong></td>
+        <td><a href="#e10">Canarios y Encargado de Tienda</a></td>
+        <td>Máximo 3 comiendo y reposición exclusiva</td>
+        <td><code>puerta(1, true)</code>, <code>plato(3, true)</code>, <code>mutex(1)</code></td>
+      </tr>
+      <tr>
+        <td><strong>11</strong></td>
+        <td><a href="#e11">Depósito de Agua (200 Litros)</a></td>
+        <td>Condición de espacio libre / caudal disponible</td>
+        <td><code>mutex(1)</code> + colas de semáforos privados</td>
+      </tr>
+      <tr>
+        <td><strong>12</strong></td>
+        <td><a href="#e12">Ascensor (6 Personas y 450 kg)</a></td>
+        <td>Doble restricción compuesta (ocupantes y peso)</td>
+        <td><code>mutex(1)</code> + cola de semáforos privados</td>
+      </tr>
+      <tr>
+        <td><strong>13</strong></td>
+        <td><a href="#e13">Cancha de Pádel</a></td>
+        <td>Grupos exactos de 4, barrera de inicio y vaciado</td>
+        <td><code>puerta(4, true)</code>, <code>mutex(1)</code>, <code>inicioPartido(0)</code></td>
+      </tr>
+      <tr>
+        <td><strong>14</strong></td>
+        <td><a href="#e14">Empaquetado de Plátanos (A y B)</a></td>
+        <td>Cinta FIFO ilimitada y consumidores especializados</td>
+        <td><code>mutex(1)</code>, <code>turnoA(0)</code>, <code>turnoB(0)</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ========================================== -->
+  <!-- BLOQUE 1: ACTIVIDADES 1 A 4                -->
+  <!-- ========================================== -->
+  <div class="page-break"></div>
+  <div class="pdf-section">Bloque 1 · Alternancia, Barreras Simples y Exclusión Mutua (Actividades 1 – 4)</div>
+
+  <h2 id="e1">Actividad 1 · Reloj TIC–TAC</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Alternancia estricta entre dos hilos</div>
+    <p>Crear dos clases que implementen la interfaz <code>Runnable</code> (<code>HiloTIC</code> y <code>HiloTAC</code>) en bucle continuo. Coordinarlas con semáforos para obtener una salida estrictamente alternada <code>TIC-TAC-TIC-TAC-...</code> comenzando siempre por <code>TIC</code>.</p>
+  </div>
+
+  <h3>Idea de sincronización</h3>
+  <p>Se emplean dos semáforos binarios alternos: <code>semTic</code> arranca con <code>1</code> permiso (abierto) y <code>semTac</code> con <code>0</code> (cerrado). <code>HiloTIC</code> adquiere <code>semTic</code>, imprime <code>TIC-</code> y libera <code>semTac</code>; <code>HiloTAC</code> adquiere <code>semTac</code>, imprime <code>TAC-</code> y libera <code>semTic</code>. Así se garantiza el orden estricto incluso si <code>HiloTAC</code> arranca antes que <code>HiloTIC</code>.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · TicTac.java</div>
+    <pre><code>import java.util.concurrent.Semaphore;
 
 public class TicTac {
-    static Semaphore tic = new Semaphore(1);
-    static Semaphore tac = new Semaphore(0);
+    static final Semaphore semTic = new Semaphore(1);
+    static final Semaphore semTac = new Semaphore(0);
 
     static class HiloTIC implements Runnable {
+        @Override
         public void run() {
             try {
                 while (!Thread.currentThread().isInterrupted()) {
-                    tic.acquire();
+                    semTic.acquire();
                     System.out.print("TIC-");
-                    tac.release();
+                    System.out.flush();
+                    Thread.sleep(250);
+                    semTac.release();
                 }
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
@@ -30,12 +171,15 @@ public class TicTac {
     }
 
     static class HiloTAC implements Runnable {
+        @Override
         public void run() {
             try {
                 while (!Thread.currentThread().isInterrupted()) {
-                    tac.acquire();
+                    semTac.acquire();
                     System.out.print("TAC-");
-                    tic.release();
+                    System.out.flush();
+                    Thread.sleep(250);
+                    semTic.release();
                 }
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
@@ -44,19 +188,41 @@ public class TicTac {
     }
 
     public static void main(String[] args) {
-        new Thread(new HiloTIC()).start();
-        new Thread(new HiloTAC()).start();
+        Thread tTac = new Thread(new HiloTAC());
+        Thread tTic = new Thread(new HiloTIC());
+        // Arrancamos TAC primero para comprobar que espera siempre a TIC
+        tTac.start();
+        tTic.start();
     }
-}</code></pre><p class="small">La ejecución es continua, como pide el enunciado. Para detenerla, termina la ejecución desde NetBeans. <code>acquire()</code> espera un permiso y <code>release()</code> lo entrega al otro hilo.</p></section>
+}</code></pre>
+  </div>
+  <p><strong>Nota:</strong> la ejecución es continua tal como pide el enunciado (detener desde el botón rojo de NetBeans o con <code>Ctrl+C</code>). La pausa de 250 ms facilita leer la salida en consola sin saturarla.</p>
 
-<section class="card" id="e2"><h2>Actividad 2 · 30 HiloIniciales y 1 HiloFinal</h2><span class="tag">Esperar a que terminen todos</span><p><b>Enunciado:</b> treinta hilos imprimen sus identificadores sin orden establecido. El hilo final solo puede imprimir su mensaje cuando los treinta hayan terminado de imprimir.</p><h3>Idea</h3><p>Un semáforo <code>terminados</code> empieza en cero. Cada hilo inicial lo libera una vez después de imprimir. El hilo final adquiere treinta permisos antes de escribir.</p><pre><code>import java.util.concurrent.Semaphore;
+  <h2 id="e2">Actividad 2 · 30 Hilos Iniciales y 1 Hilo Final</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Barrera de finalización de 30 hilos</div>
+    <p>Treinta instancias de <code>HiloInicial</code> imprimen sus identificadores (del 1 al 30, sin orden establecido entre sí) y un <code>HiloFinal</code> imprime <em>"Hola soy el hilo final"</em> únicamente cuando los treinta hilos iniciales hayan terminado de imprimir.</p>
+  </div>
+
+  <h3>Idea de sincronización</h3>
+  <p>Un semáforo <code>terminados</code> comienza con <code>0</code> permisos. Cada <code>HiloInicial</code> llama a <code>terminados.release()</code> justo después de imprimir su número. <code>HiloFinal</code> invoca <code>terminados.acquire(30)</code>, quedando bloqueado hasta acumular los 30 permisos exactos.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · HilosFinales.java</div>
+    <pre><code>import java.util.concurrent.Semaphore;
 
 public class HilosFinales {
-    static Semaphore terminados = new Semaphore(0);
+    static final int TOTAL_HILOS = 30;
+    static final Semaphore terminados = new Semaphore(0);
 
     static class HiloInicial extends Thread {
         private final int id;
-        HiloInicial(int id) { this.id = id; }
+
+        public HiloInicial(int id) {
+            this.id = id;
+        }
+
+        @Override
         public void run() {
             System.out.println("Hilo inicial " + id);
             terminados.release();
@@ -64,9 +230,10 @@ public class HilosFinales {
     }
 
     static class HiloFinal extends Thread {
+        @Override
         public void run() {
             try {
-                terminados.acquire(30);
+                terminados.acquire(TOTAL_HILOS);
                 System.out.println("Hola soy el hilo final");
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
@@ -74,744 +241,1459 @@ public class HilosFinales {
         }
     }
 
-    public static void main(String[] args) {
-        for (int i = 1; i <= 30; i++) new HiloInicial(i).start();
-        new HiloFinal().start();
-    }
-}</code></pre><p><b>Clave:</b> no importa el orden de los números; lo que se garantiza es que el mensaje final aparece después de los treinta.</p></section>
+    public static void main(String[] args) throws InterruptedException {
+        HiloFinal hiloFinal = new HiloFinal();
+        // Arrancamos HiloFinal primero para demostrar que espera a los 30 hilos
+        hiloFinal.start();
 
-<section class="card" id="e3"><h2>Actividad 3 · Parking con plazas numeradas</h2><span class="tag">Capacidad limitada y asignación de plazas</span><p><b>Enunciado:</b> partir del parking de capacidad 2. Cada plaza tiene número; el primer hueco libre lo ocupa el siguiente coche. Mostrar plaza ocupada y plazas libres de forma ordenada.</p><h3>Idea</h3><p><code>plazasLibres</code> limita la capacidad a dos. Una lista guarda los números de las plazas libres. <code>mutex</code> protege esa lista y los mensajes.</p><pre><code>import java.util.*;
+        for (int i = 1; i &lt;= TOTAL_HILOS; i++) {
+            new HiloInicial(i).start();
+        }
+        hiloFinal.join();
+    }
+}</code></pre>
+  </div>
+  <p><strong>Clave:</strong> no importa el orden en que impriman los 30 hilos iniciales; <code>acquire(30)</code> garantiza matemáticamente que el mensaje final siempre es el último en aparecer.</p>
+
+  <h2 id="e3">Actividad 3 · Parking con Plazas Numeradas</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Ampliación del Ejemplo 2 (Parking con plazas numeradas)</div>
+    <p>Partir del Ejemplo 2 (parking de capacidad 2 y política FIFO). Controlar exactamente qué número de plaza (por ejemplo, plaza 0 o plaza 1) ocupa cada coche al entrar, asignando siempre la primera plaza libre y mostrando en orden lógico las plazas restantes.</p>
+  </div>
+
+  <h3>Idea de sincronización</h3>
+  <p><code>plazasLibres = new Semaphore(2, true)</code> controla el aforo en orden FIFO. Una cola <code>Queue&lt;Integer&gt; libres</code> almacena los números de plaza disponibles (<code>0</code> y <code>1</code>). El semáforo binario <code>mutex</code> protege tanto el acceso a la cola como la impresión del estado usando <code>libres.size()</code>, evitando inconsistencias de lectura concurrente que ocurrirían al imprimir <code>availablePermits()</code> fuera de sección crítica.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · ParkingNumerado.java</div>
+    <pre><code>import java.util.LinkedList;
+import java.util.Queue;
 import java.util.concurrent.Semaphore;
 
-class Parking {
-    private final Semaphore plazasLibres = new Semaphore(2, true);
-    private final Semaphore mutex = new Semaphore(1, true);
-    private final Queue&lt;Integer&gt; libres = new LinkedList&lt;&gt;();
+public class ParkingNumerado {
+    static final int CAPACIDAD = 2;
 
-    Parking() { libres.offer(1); libres.offer(2); }
+    static class Parking {
+        private final Semaphore plazasLibres = new Semaphore(CAPACIDAD, true);
+        private final Semaphore mutex = new Semaphore(1, true);
+        private final Queue&lt;Integer&gt; libres = new LinkedList&lt;&gt;();
 
-    int entrar(int coche) throws InterruptedException {
-        plazasLibres.acquire();
-        mutex.acquire();
-        int plaza = libres.poll();
-        System.out.println("Coche " + coche + " entra en plaza " + plaza
-                + ". Plazas libres: " + plazasLibres.availablePermits());
-        mutex.release();
-        return plaza;
+        public Parking() {
+            for (int i = 0; i &lt; CAPACIDAD; i++) {
+                libres.offer(i);
+            }
+        }
+
+        public int entrarParking(Coche coche) throws InterruptedException {
+            plazasLibres.acquire();
+            mutex.acquire();
+            int plaza;
+            try {
+                plaza = libres.poll();
+                System.out.println("\t\t=&gt; El coche número " + coche.getNumCoche()
+                        + " entra en la plaza " + plaza
+                        + ". Plazas libres: " + libres.size()
+                        + " | Esperando: " + plazasLibres.getQueueLength());
+            } finally {
+                mutex.release();
+            }
+            return plaza;
+        }
+
+        public void salirParking(Coche coche, int plaza) throws InterruptedException {
+            mutex.acquire();
+            try {
+                libres.offer(plaza);
+                System.out.println("\t&lt;= El coche número " + coche.getNumCoche()
+                        + " sale de la plaza " + plaza
+                        + ". Plazas libres: " + libres.size());
+            } finally {
+                mutex.release();
+            }
+            plazasLibres.release();
+        }
     }
 
-    void salir(int coche, int plaza) throws InterruptedException {
-        mutex.acquire();
-        libres.offer(plaza);
-        System.out.println("Coche " + coche + " sale de plaza " + plaza
-                + ". Plazas libres: " + (plazasLibres.availablePermits() + 1));
-        mutex.release();
-        plazasLibres.release();
-    }
-}
+    static class Coche implements Runnable {
+        private final Parking parking;
+        private final int numCoche;
 
-class Coche extends Thread {
-    private final Parking parking; private final int id;
-    Coche(Parking p, int id) { parking=p; this.id=id; }
-    public void run() {
-        try {
-            Thread.sleep((long)(Math.random()*1000));
-            int plaza = parking.entrar(id);
-            Thread.sleep((long)(500 + Math.random()*1500));
-            parking.salir(id, plaza);
-        } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
-    }
-}
+        public Coche(Parking parking, int numCoche) {
+            this.parking = parking;
+            this.numCoche = numCoche;
+        }
 
-public class Main {
-    public static void main(String[] args) {
-        Parking p = new Parking();
-        for (int i=1; i<=4; i++) new Coche(p,i).start();
-    }
-}</code></pre><p class="small">Para adaptar el número de coches, cambia el límite del bucle. La cola de plazas permite reutilizar la plaza que queda libre.</p></section>
+        public int getNumCoche() {
+            return numCoche;
+        }
 
-<section class="card" id="e4"><h2>Actividad 4 · Tres amigos explotan 1000 globos</h2><span class="tag">Variable compartida y exclusión mutua</span><p><b>Enunciado:</b> tres amigos incrementan una variable compartida <code>explotados</code> hasta alcanzar exactamente 1000. No se puede utilizar <code>synchronized</code>. Al final se muestra cuánto ha explotado cada uno.</p><h3>Idea</h3><p>El semáforo <code>mutex</code> protege la comprobación y el incremento. La comprobación y el incremento deben estar dentro de la misma sección crítica para no superar 1000.</p><pre><code>import java.util.concurrent.Semaphore;
+        @Override
+        public void run() {
+            System.out.println("Arranca el coche número " + numCoche);
+            try {
+                Thread.sleep((long) (Math.random() * 1000));
+                System.out.println("\t|| El coche número " + numCoche + " llega al parking");
+                int plaza = parking.entrarParking(this);
+                Thread.sleep((long) (500 + Math.random() * 1500));
+                parking.salirParking(this, plaza);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Parking parking = new Parking();
+        Thread[] coches = new Thread[5];
+        for (int i = 0; i &lt; coches.length; i++) {
+            coches[i] = new Thread(new Coche(parking, i + 1));
+            coches[i].start();
+        }
+        for (Thread c : coches) {
+            c.join();
+        }
+        System.out.println("Todos los coches han entrado y salido del parking.");
+    }
+}</code></pre>
+  </div>
+  <p><strong>Detalle importante:</strong> al usar <code>libres.size()</code> dentro de <code>mutex</code> (y liberar <code>plazasLibres</code> justo después de soltar <code>mutex</code>), el número de plazas libres y la plaza asignada nunca se desincronizan entre hilos.</p>
+
+  <h2 id="e4">Actividad 4 · Tres Amigos Explotan 1000 Globos</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Variable compartida en exclusión mutua sin <code>synchronized</code></div>
+    <p>Tres amigos compiten por explotar globos compartiendo una variable <code>explotados</code>. Sin usar <code>synchronized</code>, asegurar con semáforos que el total exacto sea <strong>1000</strong> y mostrar al finalizar cuántos globos ha explotado cada amigo.</p>
+  </div>
+
+  <h3>Idea de sincronización</h3>
+  <p>El semáforo binario <code>mutex = new Semaphore(1, true)</code> protege tanto la comprobación (<code>explotados &gt;= 1000</code>) como el incremento de <code>explotados</code> y del contador individual <code>cuenta[id]</code>. La política justa (<code>fair = true</code>) evita que un solo hilo acapare la CPU y reparte los globos entre los tres amigos.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · Globos.java</div>
+    <pre><code>import java.util.concurrent.Semaphore;
 
 public class Globos {
+    static final int OBJETIVO = 1000;
     static int explotados = 0;
-    static int[] cuenta = new int[3];
-    static Semaphore mutex = new Semaphore(1);
+    static final int[] cuenta = new int[3];
+    static final Semaphore mutex = new Semaphore(1, true);
 
     static class Amigo extends Thread {
-        int id;
-        Amigo(int id) { this.id=id; }
+        private final int id;
+
+        public Amigo(int id) {
+            this.id = id;
+        }
+
+        @Override
         public void run() {
             try {
                 while (true) {
                     mutex.acquire();
-                    if (explotados == 1000) {
+                    try {
+                        if (explotados &gt;= OBJETIVO) {
+                            break;
+                        }
+                        explotados++;
+                        cuenta[id]++;
+                    } finally {
                         mutex.release();
-                        break;
                     }
-                    explotados++;
-                    cuenta[id]++;
-                    mutex.release();
                     Thread.yield();
                 }
-            } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
 
     public static void main(String[] args) throws InterruptedException {
         Amigo[] amigos = new Amigo[3];
-        for (int i=0; i<3; i++) { amigos[i]=new Amigo(i); amigos[i].start(); }
-        for (Amigo a: amigos) a.join();
-        System.out.println("Total: " + explotados);
-        for (int i=0; i<3; i++) System.out.println("Amigo " +(i+1)+ ": "+cuenta[i]);
-    }
-}</code></pre><p><b>Resultado garantizado:</b> la suma de las cantidades de los tres amigos será 1000.</p></section>
+        for (int i = 0; i &lt; amigos.length; i++) {
+            amigos[i] = new Amigo(i);
+            amigos[i].start();
+        }
+        for (Amigo a : amigos) {
+            a.join();
+        }
 
-<section class="card" id="e5"><h2>Actividad 5 · Sala de profesores</h2><span class="tag">Máximo 3 hilos dentro</span><p><b>Enunciado:</b> hay siete profesores y nunca puede haber más de tres dentro de la sala. Cada profesor permanece 200 ms y espera 20 ms antes de volver a intentarlo. Los mensajes de entrada y salida se muestran dentro de la zona protegida.</p><h3>Idea</h3><p>Un semáforo con tres permisos limita el aforo. Otro semáforo protege los mensajes y el contador.</p><pre><code>import java.util.concurrent.Semaphore;
+        int suma = 0;
+        for (int i = 0; i &lt; cuenta.length; i++) {
+            System.out.println("Amigo " + (i + 1) + " explotó: " + cuenta[i] + " globos");
+            suma += cuenta[i];
+        }
+        System.out.println("Total explotados: " + explotados + " (suma individual: " + suma + ")");
+    }
+}</code></pre>
+  </div>
+  <p><strong>Resultado garantizado:</strong> tanto <code>explotados</code> como la suma de <code>cuenta[0] + cuenta[1] + cuenta[2]</code> serán exactamente <strong>1000</strong>.</p>
+
+  <!-- ========================================== -->
+  <!-- BLOQUE 2: ACTIVIDADES 5 A 8                -->
+  <!-- ========================================== -->
+  <div class="page-break"></div>
+  <div class="pdf-section">Bloque 2 · Control de Aforo, Múltiples Recursos y Productor–Consumidor (Actividades 5 – 8)</div>
+
+  <h2 id="e5">Actividad 5 · Sala de Profesores</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Aforo máximo de 3 profesores simultáneos</div>
+    <p>Hay <strong>7 profesores</strong> (<em>Encarni, Bacterio, La de mates, Eusebio, Topo Gigio, Rompetechos, El gallego</em>) y nunca puede haber más de <strong>3 profesores simultáneos</strong> dentro de la sala. Cada profesor permanece <strong>200 ms</strong> dentro y espera <strong>20 ms</strong> fuera antes de volver a intentarlo. Los mensajes de entrada y salida se muestran dentro de la zona protegida.</p>
+  </div>
+
+  <h3>Idea de sincronización</h3>
+  <p>Un semáforo general <code>aforo = new Semaphore(3, true)</code> limita a tres los profesores concurrentes en la sala en orden FIFO. Un semáforo binario <code>mutex = new Semaphore(1)</code> protege la actualización de la variable <code>dentro</code> y la salida por consola para que los contadores sean siempre coherentes.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · SalaProfesores.java</div>
+    <pre><code>import java.util.concurrent.Semaphore;
 
 public class SalaProfesores {
-    static Semaphore aforo = new Semaphore(3, true);
-    static Semaphore mutex = new Semaphore(1);
+    static final Semaphore aforo = new Semaphore(3, true);
+    static final Semaphore mutex = new Semaphore(1);
     static int dentro = 0;
 
     static class Profesor extends Thread {
-        int id;
-        Profesor(int id) { this.id=id; }
+        private final String nombre;
+        private final int visitas;
+
+        public Profesor(String nombre, int visitas) {
+            this.nombre = nombre;
+            this.visitas = visitas;
+        }
+
+        @Override
         public void run() {
             try {
-                for (int i=0; i<3; i++) {
+                for (int i = 1; i &lt;= visitas; i++) {
                     aforo.acquire();
+
                     mutex.acquire();
-                    dentro++;
-                    System.out.println("Profesor " + id + " entra. Dentro: " + dentro);
-                    mutex.release();
+                    try {
+                        dentro++;
+                        System.out.println(nombre + " entra a la sala (visita " + i + "). Dentro: " + dentro);
+                    } finally {
+                        mutex.release();
+                    }
 
                     Thread.sleep(200);
 
                     mutex.acquire();
-                    System.out.println("Profesor " + id + " se dispone a salir.");
-                    dentro--;
-                    System.out.println("Profesor " + id + " sale. Dentro: " + dentro);
-                    mutex.release();
+                    try {
+                        System.out.println(nombre + " se dispone a salir.");
+                        dentro--;
+                        System.out.println(nombre + " sale de la sala. Dentro: " + dentro);
+                    } finally {
+                        mutex.release();
+                    }
+
                     aforo.release();
                     Thread.sleep(20);
                 }
-            } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
-    public static void main(String[] args) {
-        for (int i=1; i<=7; i++) new Profesor(i).start();
+
+    public static void main(String[] args) throws InterruptedException {
+        String[] nombres = {
+            "Encarni", "Bacterio", "La de mates", "Eusebio",
+            "Topo Gigio", "Rompetechos", "El gallego"
+        };
+        Profesor[] profesores = new Profesor[nombres.length];
+
+        for (int i = 0; i &lt; nombres.length; i++) {
+            profesores[i] = new Profesor(nombres[i], 3);
+            profesores[i].start();
+        }
+        for (Profesor p : profesores) {
+            p.join();
+        }
+        System.out.println("Jornada terminada. Profesores dentro: " + dentro);
     }
-}</code></pre><p class="small">El bucle de tres visitas sirve para mostrar que vuelven a intentarlo. Si tu profesor interpreta una sola visita por profesor, elimina el bucle y deja el contenido una vez.</p></section>
+}</code></pre>
+  </div>
+  <p><strong>Nota:</strong> cada profesor realiza 3 visitas para comprobar la espera de 20 ms antes de reintentar. Si el profesor pide ejecución infinita, sustituye el <code>for</code> por <code>while (!Thread.currentThread().isInterrupted())</code>.</p>
 
-<section class="card" id="e6"><h2>Actividad 6 · Canarios, plato y columpio</h2><span class="tag">Dos recursos con capacidades distintas</span><p><b>Enunciado:</b> diez canarios quieren comer durante 5 segundos y después columpiarse durante 6 segundos. Como máximo tres comen a la vez y solo uno puede usar el columpio. Se pide utilizar únicamente semáforos, sin más variables auxiliares.</p><h3>Idea</h3><p>Se usan dos semáforos independientes: uno de tres permisos para el plato y otro de un permiso para el columpio.</p><pre><code>import java.util.concurrent.Semaphore;
+  <h2 id="e6">Actividad 6 · Canarios: Plato y Columpio</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Dos recursos con capacidades distintas (sin variables extra)</div>
+    <p>Diez canarios en una jaula. Primero comen del plato de alpiste (tardan <strong>5 s</strong>, máximo <strong>3 canarios a la vez</strong>) y después pasan al columpio (tardan <strong>6 s</strong>, máximo <strong>1 canario a la vez</strong>). Resolver utilizando <strong>únicamente semáforos</strong>, sin variables auxiliares compartidas.</p>
+  </div>
 
-public class Canarios {
-    static Semaphore plato = new Semaphore(3, true);
-    static Semaphore columpio = new Semaphore(1, true);
+  <h3>Idea de sincronización</h3>
+  <p>Dos semáforos independientes modelan los dos recursos de la jaula: <code>plato = new Semaphore(3, true)</code> y <code>columpio = new Semaphore(1, true)</code>. Cada canario libera el plato antes de pedir el columpio para no bloquear un puesto de comida mientras espera turno.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · CanariosJaula.java</div>
+    <pre><code>import java.util.concurrent.Semaphore;
+
+public class CanariosJaula {
+    static final Semaphore plato = new Semaphore(3, true);
+    static final Semaphore columpio = new Semaphore(1, true);
 
     static class Canario extends Thread {
-        int id;
-        Canario(int id) { this.id=id; }
+        private final int id;
+
+        public Canario(int id) {
+            this.id = id;
+        }
+
+        @Override
         public void run() {
             try {
                 plato.acquire();
-                System.out.println("Canario " + id + " empieza a comer.");
+                System.out.println("Canario " + id + " empieza a comer del plato.");
                 Thread.sleep(5000);
                 System.out.println("Canario " + id + " termina de comer.");
                 plato.release();
 
                 columpio.acquire();
-                System.out.println("Canario " + id + " empieza a columpiarse.");
+                System.out.println("Canario " + id + " sube al columpio.");
                 Thread.sleep(6000);
-                System.out.println("Canario " + id + " termina de columpiarse.");
+                System.out.println("Canario " + id + " baja del columpio.");
                 columpio.release();
-            } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
-        }
-    }
-    public static void main(String[] args) {
-        for (int i=1; i<=10; i++) new Canario(i).start();
-    }
-}</code></pre><p><b>Clave:</b> los dos semáforos representan recursos diferentes. Un canario libera el plato antes de esperar el columpio.</p></section>
-
-<section class="card" id="e7"><h2>Actividad 7 · Productor–Consumidor con fichero</h2><span class="tag">Sustituir Queue por un archivo de texto</span><p><b>Enunciado:</b> los productores escriben cadenas en un fichero de texto y los consumidores leen esas cadenas del mismo fichero.</p><h3>Idea</h3><p>Se mantiene el esquema del ejemplo 3: dos productores, dos consumidores, cinco elementos por hilo y semáforos <code>vacio</code>, <code>lleno</code> y <code>mutex</code>. El fichero se usa como buffer FIFO.</p><pre><code>// Buffer.java
-import java.io.*;
-public class Buffer {
-    static RandomAccessFile archivo;
-    static long posicionLectura = 0;
-    public static void iniciar() throws IOException {
-        archivo = new RandomAccessFile("buffer.txt", "rw");
-        archivo.setLength(0);
-    }
-    public static void escribir(String s) throws IOException {
-        archivo.seek(archivo.length());
-        archivo.writeUTF(s);
-    }
-    public static String leer() throws IOException {
-        archivo.seek(posicionLectura);
-        String s = archivo.readUTF();
-        posicionLectura = archivo.getFilePointer();
-        return s;
-    }
-    public static void cerrar() throws IOException { archivo.close(); }
-}</code></pre><pre><code>// Productor.java
-import java.util.concurrent.Semaphore;
-public class Productor extends Thread {
-    String nombre; Semaphore vacio,lleno,mutex;
-    Productor(String n, Semaphore v, Semaphore l, Semaphore m) {
-        nombre=n; vacio=v; lleno=l; mutex=m;
-    }
-    public void run() {
-        try {
-            for(int i=0;i<5;i++) {
-                lleno.acquire(); mutex.acquire();
-                String dato=nombre+"-"+i;
-                Buffer.escribir(dato);
-                System.out.println("Productor "+nombre+" produce "+dato);
-                mutex.release(); vacio.release();
-            }
-        } catch(Exception e) { e.printStackTrace(); }
-    }
-}</code></pre><pre><code>// Consumidor.java
-import java.util.concurrent.Semaphore;
-public class Consumidor extends Thread {
-    String nombre; Semaphore vacio,lleno,mutex;
-    Consumidor(String n, Semaphore v, Semaphore l, Semaphore m) {
-        nombre=n; vacio=v; lleno=l; mutex=m;
-    }
-    public void run() {
-        try {
-            for(int i=0;i<5;i++) {
-                vacio.acquire(); mutex.acquire();
-                String dato=Buffer.leer();
-                System.out.println("Consumidor "+nombre+" ==> "+dato);
-                mutex.release(); lleno.release();
-            }
-        } catch(Exception e) { e.printStackTrace(); }
-    }
-}</code></pre><pre><code>// Main.java
-import java.util.concurrent.Semaphore;
-public class Main {
-    public static void main(String[] args) throws Exception {
-        Buffer.iniciar();
-        Semaphore vacio=new Semaphore(0), lleno=new Semaphore(5), mutex=new Semaphore(1);
-        Productor[] p={new Productor("P1",vacio,lleno,mutex),new Productor("P2",vacio,lleno,mutex)};
-        Consumidor[] c={new Consumidor("C1",vacio,lleno,mutex),new Consumidor("C2",vacio,lleno,mutex)};
-        for(Consumidor x:c)x.start();
-        for(Productor x:p)x.start();
-        for(Productor x:p)x.join();
-        for(Consumidor x:c)x.join();
-        Buffer.cerrar();
-    }
-}</code></pre><div class="warn"><b>Nota técnica:</b> esta versión usa <code>RandomAccessFile</code> para mantener un único puntero de lectura y uno de escritura dentro del mismo archivo. Las operaciones se protegen con <code>mutex</code>. No mezcles este <code>Buffer</code> con la versión de <code>BufferedReader</code> del ejercicio anterior.</div></section>
-
-<section class="card" id="e8"><h2>Actividad 8 · Baño público y limpiador</h2><span class="tag">Cerrar acceso, esperar a que quede vacío y limpiar</span><p><b>Enunciado:</b> pueden entrar todas las personas que quieran. El limpiador cierra el acceso, espera a que salgan las personas que ya están dentro, limpia y vuelve a abrir.</p><h3>Idea</h3><p><code>puerta</code> impide nuevas entradas durante la limpieza; <code>mutex</code> protege el contador; <code>banoVacio</code> despierta al limpiador cuando sale la última persona.</p><pre><code>import java.util.concurrent.Semaphore;
-
-class Bano {
-    Semaphore puerta = new Semaphore(1, true);
-    Semaphore mutex = new Semaphore(1);
-    Semaphore banoVacio = new Semaphore(0);
-    int dentro = 0;
-    boolean limpiezaSolicitada = false;
-
-    void entrar(String nombre) throws InterruptedException {
-        puerta.acquire();
-        mutex.acquire();
-        dentro++;
-        System.out.println(nombre + " entra. Dentro: " + dentro);
-        mutex.release();
-        puerta.release();
-    }
-    void salir(String nombre) throws InterruptedException {
-        mutex.acquire();
-        dentro--;
-        System.out.println(nombre + " sale. Dentro: " + dentro);
-        if (dentro==0 && limpiezaSolicitada) banoVacio.release();
-        mutex.release();
-    }
-    void limpiar() throws InterruptedException {
-        puerta.acquire();                 // cierra nuevas entradas
-        mutex.acquire();
-        limpiezaSolicitada=true;
-        System.out.println("Limpiador coloca cartel BAÑO CERRADO");
-        if (dentro>0) {
-            mutex.release();
-            banoVacio.acquire();           // espera a la última salida
-        } else mutex.release();
-        System.out.println("Baño vacío: comienza la limpieza");
-        Thread.sleep(1000);
-        System.out.println("Limpieza terminada");
-        mutex.acquire(); limpiezaSolicitada=false; mutex.release();
-        puerta.release();                  // vuelve a abrir
-    }
-}
-
-class Persona extends Thread {
-    Bano b; String nombre;
-    Persona(Bano b,String n){this.b=b;nombre=n;}
-    public void run(){try{b.entrar(nombre);Thread.sleep(2000);b.salir(nombre);}catch(InterruptedException e){interrupt();}}
-}
-class Limpiador extends Thread {
-    Bano b; Limpiador(Bano b){this.b=b;}
-    public void run(){try{Thread.sleep(1000);b.limpiar();}catch(InterruptedException e){interrupt();}}
-}
-public class Main {
-    public static void main(String[] args)throws Exception{
-        Bano b=new Bano(); Persona[] p=new Persona[10];
-        for(int i=0;i<10;i++){p[i]=new Persona(b,"Persona "+(i+1));p[i].start();}
-        Limpiador l=new Limpiador(b);l.start();
-        for(Persona x:p)x.join(); l.join();
-    }
-}</code></pre><p class="small">Este planteamiento permite que las personas que ya estaban dentro salgan aunque la puerta esté cerrada, porque salir solo necesita el semáforo <code>mutex</code>.</p></section>
-
-<section class="card" id="e9">
-<h2>Actividad 9 · Sala de baile equilibrada</h2>
-<span class="tag">Sincronizar la entrada de hombres y mujeres</span>
-<p><b>Enunciado:</b> se quiere controlar el acceso a una sala de baile procurando que haya un número equitativo de hombres y mujeres. Si una persona intenta entrar y ya hay más personas de su sexo que del contrario, debe esperar hasta que el balance vuelva a permitir su entrada. El PDF permite introducir las variables auxiliares que se consideren necesarias.</p>
-
-<h3>1. ¿Qué significa que haya un número equitativo?</h3>
-<p>La regla que vamos a aplicar es que la diferencia entre hombres y mujeres que están dentro nunca sea mayor que una persona. Por ejemplo, puede haber 2 hombres y 1 mujer, pero no 3 hombres y 1 mujer. Esta interpretación coincide con el ejemplo de ejecución del PDF, donde una persona puede entrar cuando la sala está vacía y después se alternan las entradas para mantener el equilibrio.</p>
-
-<h3>2. ¿Qué necesitamos?</h3>
-<ul>
-<li><code>mutex</code>: semáforo binario que protege los contadores y las colas de espera.</li>
-<li><code>esperanHombres</code>: cola de semáforo para los hombres que no pueden entrar todavía.</li>
-<li><code>esperanMujeres</code>: cola de semáforo para las mujeres que no pueden entrar todavía.</li>
-<li><code>hombresDentro</code> y <code>mujeresDentro</code>: cuentan cuántas personas de cada sexo hay en la sala.</li>
-<li><code>hombresEsperando</code> y <code>mujeresEsperando</code>: cuentan cuántas personas están bloqueadas en cada cola.</li>
-</ul>
-
-<h3>3. Clase SalaBaile.java</h3>
-<p>Esta clase contiene la lógica principal. La persona comprueba si puede entrar. Si no puede, se bloquea en el semáforo de espera de su sexo. Cuando alguien sale o entra y cambia el equilibrio, se despierta a las personas que ya pueden entrar.</p>
-<pre><code>import java.util.concurrent.Semaphore;
-
-public class SalaBaile {
-
-    private final Semaphore mutex = new Semaphore(1);
-    private final Semaphore esperanHombres = new Semaphore(0, true);
-    private final Semaphore esperanMujeres = new Semaphore(0, true);
-
-    private int hombresDentro = 0;
-    private int mujeresDentro = 0;
-
-    private int hombresEsperando = 0;
-    private int mujeresEsperando = 0;
-
-    // Un hombre puede entrar si no deja a los hombres
-    // con más de una persona de ventaja.
-    private boolean puedeEntrarHombre() {
-        return hombresDentro &lt;= mujeresDentro;
-    }
-
-    // Una mujer puede entrar si no deja a las mujeres
-    // con más de una persona de ventaja.
-    private boolean puedeEntrarMujer() {
-        return mujeresDentro &lt;= hombresDentro;
-    }
-
-    // Despierta a quienes pueden entrar con el balance actual.
-    // Se llama siempre teniendo adquirido mutex.
-    private void despertarElegibles() {
-
-        if (hombresDentro &lt; mujeresDentro) {
-            if (hombresEsperando &gt; 0) {
-                esperanHombres.release();
-            }
-        } else if (mujeresDentro &lt; hombresDentro) {
-            if (mujeresEsperando &gt; 0) {
-                esperanMujeres.release();
-            }
-        } else {
-            // Si están igualados, puede entrar una persona
-            // de cualquiera de los dos grupos.
-            if (hombresEsperando &gt; 0) {
-                esperanHombres.release();
-            }
-            if (mujeresEsperando &gt; 0) {
-                esperanMujeres.release();
-            }
-        }
-    }
-
-    public void entrarHombre(String nombre) throws InterruptedException {
-
-        mutex.acquire();
-        boolean esperando = false;
-
-        while (!puedeEntrarHombre()) {
-
-            if (!esperando) {
-                hombresEsperando++;
-                esperando = true;
-                System.out.println(nombre
-                        + " espera para entrar. Hombres: "
-                        + hombresDentro + ", Mujeres: " + mujeresDentro);
-            }
-
-            mutex.release();
-            esperanHombres.acquire();
-            mutex.acquire();
-
-            if (esperando) {
-                hombresEsperando--;
-                esperando = false;
-            }
-        }
-
-        hombresDentro++;
-
-        System.out.println(nombre + " entra en la sala. Hombres: "
-                + hombresDentro + ", Mujeres: " + mujeresDentro);
-
-        // Al entrar alguien, puede haber quedado habilitado
-        // el acceso de una persona del otro grupo.
-        despertarElegibles();
-
-        mutex.release();
-    }
-
-    public void salirHombre(String nombre) throws InterruptedException {
-
-        mutex.acquire();
-
-        hombresDentro--;
-
-        System.out.println(nombre + " termina de bailar y sale. Hombres: "
-                + hombresDentro + ", Mujeres: " + mujeresDentro);
-
-        despertarElegibles();
-
-        mutex.release();
-    }
-
-    public void entrarMujer(String nombre) throws InterruptedException {
-
-        mutex.acquire();
-        boolean esperando = false;
-
-        while (!puedeEntrarMujer()) {
-
-            if (!esperando) {
-                mujeresEsperando++;
-                esperando = true;
-                System.out.println(nombre
-                        + " espera para entrar. Hombres: "
-                        + hombresDentro + ", Mujeres: " + mujeresDentro);
-            }
-
-            mutex.release();
-            esperanMujeres.acquire();
-            mutex.acquire();
-
-            if (esperando) {
-                mujeresEsperando--;
-                esperando = false;
-            }
-        }
-
-        mujeresDentro++;
-
-        System.out.println(nombre + " entra en la sala. Hombres: "
-                + hombresDentro + ", Mujeres: " + mujeresDentro);
-
-        despertarElegibles();
-
-        mutex.release();
-    }
-
-    public void salirMujer(String nombre) throws InterruptedException {
-
-        mutex.acquire();
-
-        mujeresDentro--;
-
-        System.out.println(nombre + " termina de bailar y sale. Hombres: "
-                + hombresDentro + ", Mujeres: " + mujeresDentro);
-
-        despertarElegibles();
-
-        mutex.release();
-    }
-}</code></pre>
-
-<h3>4. Clase PersonaBaile.java</h3>
-<p>Cada hilo representa a una persona. Según su sexo, llama al método de entrada correspondiente, baila durante un tiempo y después sale de la sala.</p>
-<pre><code>public class PersonaBaile extends Thread {
-
-    private final SalaBaile sala;
-    private final String nombre;
-    private final boolean hombre;
-
-    public PersonaBaile(SalaBaile sala, String nombre, boolean hombre) {
-        this.sala = sala;
-        this.nombre = nombre;
-        this.hombre = hombre;
-    }
-
-    @Override
-    public void run() {
-        try {
-            if (hombre) {
-                sala.entrarHombre(nombre);
-            } else {
-                sala.entrarMujer(nombre);
-            }
-
-            // Simulamos el tiempo que permanece bailando.
-            Thread.sleep(1000);
-
-            if (hombre) {
-                sala.salirHombre(nombre);
-            } else {
-                sala.salirMujer(nombre);
-            }
-
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-    }
-}</code></pre>
-
-<h3>5. Clase Main.java</h3>
-<p>Creamos una sala y varios hilos de hombres y mujeres. En este ejemplo hay cinco hombres y cinco mujeres. Cada persona entra una vez, baila y sale.</p>
-<pre><code>public class Main {
-
-    public static void main(String[] args) {
-
-        SalaBaile sala = new SalaBaile();
-
-        PersonaBaile[] personas = new PersonaBaile[10];
-
-        // Creamos cinco hombres.
-        for (int i = 0; i &lt; 5; i++) {
-            personas[i] = new PersonaBaile(
-                    sala, "Hombre-" + (i + 1), true);
-        }
-
-        // Creamos cinco mujeres.
-        for (int i = 5; i &lt; 10; i++) {
-            personas[i] = new PersonaBaile(
-                    sala, "Mujer-" + (i - 4), false);
-        }
-
-        // Arrancamos todos los hilos.
-        for (int i = 0; i &lt; personas.length; i++) {
-            personas[i].start();
-        }
-
-        // Esperamos a que terminen todas las personas.
-        for (int i = 0; i &lt; personas.length; i++) {
-            try {
-                personas[i].join();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                return;
             }
         }
+    }
 
-        System.out.println("Todas las personas han terminado de bailar.");
+    public static void main(String[] args) throws InterruptedException {
+        Canario[] canarios = new Canario[10];
+        for (int i = 0; i &lt; canarios.length; i++) {
+            canarios[i] = new Canario(i + 1);
+            canarios[i].start();
+        }
+        for (Canario c : canarios) {
+            c.join();
+        }
+        System.out.println("Todos los canarios han comido y se han columpiado.");
     }
 }</code></pre>
+  </div>
+  <p><strong>Clave:</strong> no se declara ninguna variable compartida adicional; los permisos internos de <code>plato</code> y <code>columpio</code> garantizan ambas restricciones.</p>
 
-<h3>6. ¿Cómo funciona la sincronización?</h3>
-<ol>
-<li>Una persona intenta entrar y adquiere <code>mutex</code> para consultar los contadores.</li>
-<li>Si su entrada mantiene el equilibrio, incrementa su contador y entra.</li>
-<li>Si su grupo ya es mayor que el contrario, incrementa el contador de espera, libera <code>mutex</code> y se bloquea en el semáforo de su sexo.</li>
-<li>Cuando una persona sale, reduce su contador y comprueba qué grupo puede entrar para equilibrar la sala.</li>
-<li>La persona despertada vuelve a comprobar la condición dentro de un <code>while</code>. Solo entra si sigue estando permitido.</li>
-</ol>
+  <h2 id="e7">Actividad 7 · Productor–Consumidor en Fichero</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Modificación del Ejemplo 3 usando fichero de texto</div>
+    <p>Modificar el Ejemplo 3 (Productor–Consumidor con <code>Queue</code>) para que los procesos <code>Productor</code> escriban cadenas de texto en un <strong>fichero físico</strong> (<code>buffer.txt</code>) y los procesos <code>Consumidor</code> lean esas cadenas desde el mismo fichero respetando el orden FIFO.</p>
+  </div>
 
-<div class="note"><b>Ejemplo:</b> si dentro hay 2 hombres y 1 mujer, otro hombre no puede entrar porque dejaría 3 hombres y 1 mujer. Una mujer sí puede entrar, porque el resultado sería 2 hombres y 2 mujeres. Si sale un hombre, el balance cambia y un hombre que esperaba puede entrar.</div>
+  <h3>Idea de sincronización</h3>
+  <p>Se mantiene exactamente la arquitectura de los <strong>3 semáforos</strong> del temario: <code>vacio = new Semaphore(0)</code> (elementos disponibles para leer), <code>lleno = new Semaphore(5)</code> (huecos sin consumir) y <code>mutex = new Semaphore(1)</code> (exclusión mutua sobre el archivo). La clase <code>BufferFichero</code> usa <code>RandomAccessFile</code> con líneas de texto plano (<code>\n</code>) y un puntero <code>posicionLectura</code> para leer en estricto orden FIFO, dejando un <code>buffer.txt</code> legible en cualquier editor.</p>
 
-<h3>7. Qué debes comprobar al ejecutarlo</h3>
-<ul>
-<li>Los contadores nunca deben mostrar una diferencia mayor que uno.</li>
-<li>Una persona que no puede entrar debe aparecer como esperando.</li>
-<li>Cuando cambia el balance, se debe despertar al grupo que puede equilibrarlo.</li>
-<li>Al final, las diez personas deben haber entrado y salido.</li>
-</ul>
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · ProductorConsumidorFichero.java</div>
+    <pre><code>import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.Semaphore;
 
-<p class="small">La solución es una implementación posible del enunciado. El PDF no fija nombres de clases ni una estructura concreta; permite introducir las variables auxiliares necesarias. La regla de equilibrio aplicada es que la diferencia entre ambos grupos dentro de la sala no supere una persona.</p>
-</section>
+public class ProductorConsumidorFichero {
 
-<section class="card" id="e10"><h2>Actividad 10 · Canarios y reposición de alpiste</h2><span class="tag">Hasta 3 comiendo y reposición exclusiva</span><p><b>Enunciado:</b> diez canarios intentan comer periódicamente. Solo tres pueden comer a la vez. El encargado debe esperar a que no haya ninguno comiendo y bloquear nuevas entradas mientras repone el alpiste.</p><h3>Idea</h3><p>Se usa un semáforo <code>plato</code> con 3 permisos para los canarios, y un semáforo <code>puerta</code> para que el encargado pueda cerrar el acceso. El encargado adquiere los tres permisos del plato: así sabe que no queda ningún canario comiendo.</p><pre><code>import java.util.concurrent.Semaphore;
+    static class BufferFichero {
+        private static RandomAccessFile archivo;
+        private static long posicionLectura = 0;
 
-public class Comedero {
-    static Semaphore puerta = new Semaphore(1, true);
-    static Semaphore plato = new Semaphore(3, true);
+        public static void iniciar(String ruta) throws IOException {
+            archivo = new RandomAccessFile(ruta, "rw");
+            archivo.setLength(0); // Vaciar el fichero al empezar
+            posicionLectura = 0;
+        }
+
+        public static void escribir(String cadena) throws IOException {
+            archivo.seek(archivo.length());
+            archivo.write((cadena + "\n").getBytes(StandardCharsets.ISO_8859_1));
+        }
+
+        public static String leer() throws IOException {
+            archivo.seek(posicionLectura);
+            String linea = archivo.readLine();
+            posicionLectura = archivo.getFilePointer();
+            return linea;
+        }
+
+        public static void cerrar() throws IOException {
+            if (archivo != null) {
+                archivo.close();
+            }
+        }
+    }
+
+    static class Productor extends Thread {
+        private final String nombre;
+        private final Semaphore vacio, lleno, mutex;
+
+        public Productor(String nombre, Semaphore vacio, Semaphore lleno, Semaphore mutex) {
+            this.nombre = nombre;
+            this.vacio = vacio;
+            this.lleno = lleno;
+            this.mutex = mutex;
+        }
+
+        @Override
+        public void run() {
+            try {
+                for (int i = 0; i &lt; 5; i++) {
+                    lleno.acquire(); // Primero condición: espera hueco libre
+                    mutex.acquire(); // Después exclusión mutua sobre el fichero
+                    try {
+                        String dato = nombre + "-" + i;
+                        BufferFichero.escribir(dato);
+                        System.out.println("Productor " + nombre + " escribe en fichero: " + dato);
+                    } finally {
+                        mutex.release();
+                    }
+                    vacio.release(); // Avisa al consumidor que hay 1 cadena lista
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    static class Consumidor extends Thread {
+        private final String nombre;
+        private final Semaphore vacio, lleno, mutex;
+
+        public Consumidor(String nombre, Semaphore vacio, Semaphore lleno, Semaphore mutex) {
+            this.nombre = nombre;
+            this.vacio = vacio;
+            this.lleno = lleno;
+            this.mutex = mutex;
+        }
+
+        @Override
+        public void run() {
+            try {
+                for (int i = 0; i &lt; 5; i++) {
+                    vacio.acquire(); // Primero condición: espera al menos 1 cadena
+                    mutex.acquire(); // Después exclusión mutua sobre el fichero
+                    try {
+                        String dato = BufferFichero.leer();
+                        System.out.println("Consumidor " + nombre + " lee de fichero ==&gt; " + dato);
+                    } finally {
+                        mutex.release();
+                    }
+                    lleno.release(); // Libera un hueco para los productores
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        BufferFichero.iniciar("buffer.txt");
+        Semaphore vacio = new Semaphore(0);
+        Semaphore lleno = new Semaphore(5);
+        Semaphore mutex = new Semaphore(1);
+
+        Productor[] productores = {
+            new Productor("P1", vacio, lleno, mutex),
+            new Productor("P2", vacio, lleno, mutex)
+        };
+        Consumidor[] consumidores = {
+            new Consumidor("C1", vacio, lleno, mutex),
+            new Consumidor("C2", vacio, lleno, mutex)
+        };
+
+        for (Consumidor c : consumidores) c.start();
+        for (Productor p : productores) p.start();
+
+        for (Productor p : productores) p.join();
+        for (Consumidor c : consumidores) c.join();
+
+        BufferFichero.cerrar();
+        System.out.println("Producción y consumo finalizados correctamente en buffer.txt.");
+    }
+}</code></pre>
+  </div>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Nota Técnica · Orden de Semáforos</div>
+    <p>Recuerda la regla del Bloque 3 de <code>PSP-UT02</code>: adquiere siempre <strong>primero el semáforo de condición</strong> (<code>lleno</code> en Productor, <code>vacio</code> en Consumidor) y <strong>después</strong> <code>mutex</code>. Si inviertes ese orden, se producirá un <em>deadlock</em>.</p>
+  </div>
+
+  <h2 id="e8">Actividad 8 · Baño Público y Limpiador</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Cierre temporal, vaciado y limpieza exclusiva</div>
+    <p>Aforo ilimitado para usuarios (10 personas), pero cuando el empleado de limpieza coloca el cartel de <em>baño cerrado</em>, ningún usuario nuevo puede entrar; el limpiador espera a que el último usuario que ya estaba dentro salga y le avise, limpia el recinto y retira el cartel para reabrir el paso.</p>
+  </div>
+
+  <h3>Idea de sincronización</h3>
+  <p><code>puerta = new Semaphore(1, true)</code> actúa como torniquete: las personas solo la mantienen un instante al entrar para comprobar que no está cerrada, mientras que el limpiador la retiene durante todo el vaciado y la limpieza. <code>mutex</code> protege el contador <code>dentro</code> y la bandera <code>limpiezaSolicitada</code>. Al salir, las personas solo necesitan <code>mutex</code> (nunca <code>puerta</code>), y la última persona que deja <code>dentro == 0</code> avisa al limpiador mediante <code>banoVacio.release()</code>.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · BanoPublico.java</div>
+    <pre><code>import java.util.concurrent.Semaphore;
+
+public class BanoPublico {
+
+    static class Bano {
+        private final Semaphore puerta = new Semaphore(1, true);
+        private final Semaphore mutex = new Semaphore(1);
+        private final Semaphore banoVacio = new Semaphore(0);
+        private int dentro = 0;
+        private boolean limpiezaSolicitada = false;
+
+        public void entrar(String nombre) throws InterruptedException {
+            puerta.acquire();
+            try {
+                mutex.acquire();
+                try {
+                    dentro++;
+                    System.out.println(nombre + " entra al baño. Personas dentro: " + dentro);
+                } finally {
+                    mutex.release();
+                }
+            } finally {
+                puerta.release();
+            }
+        }
+
+        public void salir(String nombre) throws InterruptedException {
+            mutex.acquire();
+            try {
+                dentro--;
+                System.out.println(nombre + " sale del baño. Personas dentro: " + dentro);
+                if (dentro == 0 &amp;&amp; limpiezaSolicitada) {
+                    banoVacio.release();
+                }
+            } finally {
+                mutex.release();
+            }
+        }
+
+        public void limpiar() throws InterruptedException {
+            puerta.acquire(); // Coloca el cartel: bloquea nuevas entradas
+            try {
+                boolean debeEsperar;
+                mutex.acquire();
+                try {
+                    limpiezaSolicitada = true;
+                    System.out.println("&gt;&gt;&gt; Limpiador coloca cartel: BAÑO CERRADO (dentro: " + dentro + ")");
+                    debeEsperar = (dentro &gt; 0);
+                } finally {
+                    mutex.release();
+                }
+
+                if (debeEsperar) {
+                    banoVacio.acquire(); // Espera a que salga la última persona
+                }
+
+                System.out.println("&gt;&gt;&gt; Baño vacío. Comienza la limpieza...");
+                Thread.sleep(1000);
+                System.out.println("&lt;&lt;&lt; Limpieza terminada. Se retira el cartel de BAÑO CERRADO.");
+
+                mutex.acquire();
+                try {
+                    limpiezaSolicitada = false;
+                } finally {
+                    mutex.release();
+                }
+            } finally {
+                puerta.release(); // Reabre el acceso
+            }
+        }
+    }
+
+    static class Persona extends Thread {
+        private final Bano bano;
+        private final String nombre;
+        private final long retrasoLlegada;
+
+        public Persona(Bano bano, String nombre, long retrasoLlegada) {
+            this.bano = bano;
+            this.nombre = nombre;
+            this.retrasoLlegada = retrasoLlegada;
+        }
+
+        @Override
+        public void run() {
+            try {
+                Thread.sleep(retrasoLlegada);
+                bano.entrar(nombre);
+                Thread.sleep(1200);
+                bano.salir(nombre);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    static class Limpiador extends Thread {
+        private final Bano bano;
+
+        public Limpiador(Bano bano) {
+            this.bano = bano;
+        }
+
+        @Override
+        public void run() {
+            try {
+                Thread.sleep(700);
+                bano.limpiar();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Bano bano = new Bano();
+        Persona[] personas = new Persona[10];
+
+        // Escalonamos llegadas para que unas entren antes del cierre y otras esperen fuera
+        for (int i = 0; i &lt; personas.length; i++) {
+            personas[i] = new Persona(bano, "Persona-" + (i + 1), i * 200L);
+            personas[i].start();
+        }
+        Limpiador limpiador = new Limpiador(bano);
+        limpiador.start();
+
+        for (Persona p : personas) p.join();
+        limpiador.join();
+        System.out.println("Simulación del baño público finalizada.");
+    }
+}</code></pre>
+  </div>
+  <p><strong>Por qué funciona sin interbloqueo:</strong> salir nunca adquiere <code>puerta</code>, por lo que las personas que ya estaban dentro siempre pueden abandonar el baño y avisar al limpiador cuando <code>dentro</code> llega a 0.</p>
+
+  <!-- ========================================== -->
+  <!-- BLOQUE 3: ACTIVIDADES 9 A 11               -->
+  <!-- ========================================== -->
+  <div class="page-break"></div>
+  <div class="pdf-section">Bloque 3 · Sincronización Avanzada con Condiciones y Colas de Espera (Actividades 9 – 11)</div>
+
+  <h2 id="e9">Actividad 9 · Equilibrio en Sala de Baile</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Sincronizar la entrada equilibrada de hombres y mujeres</div>
+    <p>Se quiere controlar el acceso a un salón de baile procurando un número equitativo de hombres y mujeres. Si una persona intenta entrar y ya hay más asistentes de su mismo sexo que del opuesto, debe esperar en la puerta hasta que el balance vuelva a permitir su entrada (diferencia máxima de 1 persona al entrar).</p>
+  </div>
+
+  <h3>1. Patrón aplicado: Paso de Testigo (Passing the Baton)</h3>
+  <p>Con semáforos puros (sin monitores), despertar un hilo liberando <code>mutex</code> y luego un semáforo de condición puede provocar fugas de permisos o adelantamientos de hilos recién llegados. Para evitarlo por completo se utiliza el <strong>patrón de paso de testigo</strong> con tres semáforos:</p>
+  <ul>
+    <li><code>mutex = new Semaphore(1)</code>: protege los contadores <code>hombresDentro</code>, <code>mujeresDentro</code>, <code>hombresEsperando</code> y <code>mujeresEsperando</code>.</li>
+    <li><code>esperanHombres = new Semaphore(0, true)</code>: cola FIFO donde bloquean los hombres cuando <code>hombresDentro &gt; mujeresDentro</code>.</li>
+    <li><code>esperanMujeres = new Semaphore(0, true)</code>: cola FIFO donde bloquean las mujeres cuando <code>mujeresDentro &gt; hombresDentro</code>.</li>
+  </ul>
+  <p>Cuando un hilo termina de entrar o salir llama a <code>despertarOSoltarMutex()</code>: si hay algún hilo esperando que ya cumple la condición de equilibrio, decrementa su contador de espera y <strong>le transfiere directamente la exclusión mutua</strong> liberando su semáforo de cola (sin liberar <code>mutex</code>). Solo si no hay nadie elegible se llama a <code>mutex.release()</code>.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · SalaBaileApp.java</div>
+    <pre><code>import java.util.concurrent.Semaphore;
+
+public class SalaBaileApp {
+
+    static class SalaBaile {
+        private final Semaphore mutex = new Semaphore(1);
+        private final Semaphore esperanHombres = new Semaphore(0, true);
+        private final Semaphore esperanMujeres = new Semaphore(0, true);
+
+        private int hombresDentro = 0;
+        private int mujeresDentro = 0;
+        private int hombresEsperando = 0;
+        private int mujeresEsperando = 0;
+
+        // Paso de testigo: se invoca siempre poseyendo el mutex.
+        // Transfiere el mutex a un hilo elegible o libera mutex si no hay ninguno.
+        private void despertarOSoltarMutex(boolean preferirMujer) {
+            if (hombresDentro &lt; mujeresDentro &amp;&amp; hombresEsperando &gt; 0) {
+                hombresEsperando--;
+                esperanHombres.release();
+            } else if (mujeresDentro &lt; hombresDentro &amp;&amp; mujeresEsperando &gt; 0) {
+                mujeresEsperando--;
+                esperanMujeres.release();
+            } else if (hombresDentro == mujeresDentro) {
+                if (preferirMujer &amp;&amp; mujeresEsperando &gt; 0) {
+                    mujeresEsperando--;
+                    esperanMujeres.release();
+                } else if (hombresEsperando &gt; 0) {
+                    hombresEsperando--;
+                    esperanHombres.release();
+                } else if (mujeresEsperando &gt; 0) {
+                    mujeresEsperando--;
+                    esperanMujeres.release();
+                } else {
+                    mutex.release();
+                }
+            } else {
+                mutex.release();
+            }
+        }
+
+        public void entrarHombre(String nombre) throws InterruptedException {
+            mutex.acquire();
+            if (hombresDentro &gt; mujeresDentro) {
+                hombresEsperando++;
+                System.out.println(nombre + " espera en la puerta. [H=" + hombresDentro + ", M=" + mujeresDentro + "]");
+                mutex.release();
+                esperanHombres.acquire(); // Recibe el testigo (exclusión mutua garantizada)
+            }
+
+            hombresDentro++;
+            System.out.println(nombre + " entra a bailar. [H=" + hombresDentro + ", M=" + mujeresDentro + "]");
+            despertarOSoltarMutex(true);
+        }
+
+        public void salirHombre(String nombre) throws InterruptedException {
+            mutex.acquire();
+            hombresDentro--;
+            System.out.println(nombre + " termina y sale. [H=" + hombresDentro + ", M=" + mujeresDentro + "]");
+            despertarOSoltarMutex(false);
+        }
+
+        public void entrarMujer(String nombre) throws InterruptedException {
+            mutex.acquire();
+            if (mujeresDentro &gt; hombresDentro) {
+                mujeresEsperando++;
+                System.out.println(nombre + " espera en la puerta. [H=" + hombresDentro + ", M=" + mujeresDentro + "]");
+                mutex.release();
+                esperanMujeres.acquire(); // Recibe el testigo (exclusión mutua garantizada)
+            }
+
+            mujeresDentro++;
+            System.out.println(nombre + " entra a bailar. [H=" + hombresDentro + ", M=" + mujeresDentro + "]");
+            despertarOSoltarMutex(false);
+        }
+
+        public void salirMujer(String nombre) throws InterruptedException {
+            mutex.acquire();
+            mujeresDentro--;
+            System.out.println(nombre + " termina y sale. [H=" + hombresDentro + ", M=" + mujeresDentro + "]");
+            despertarOSoltarMutex(true);
+        }
+    }
+
+    static class PersonaBaile extends Thread {
+        private final SalaBaile sala;
+        private final String nombre;
+        private final boolean esHombre;
+
+        public PersonaBaile(SalaBaile sala, String nombre, boolean esHombre) {
+            this.sala = sala;
+            this.nombre = nombre;
+            this.esHombre = esHombre;
+        }
+
+        @Override
+        public void run() {
+            try {
+                if (esHombre) {
+                    sala.entrarHombre(nombre);
+                    Thread.sleep(800);
+                    sala.salirHombre(nombre);
+                } else {
+                    sala.entrarMujer(nombre);
+                    Thread.sleep(800);
+                    sala.salirMujer(nombre);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        SalaBaile sala = new SalaBaile();
+        PersonaBaile[] personas = new PersonaBaile[10];
+
+        // 5 hombres y 5 mujeres
+        for (int i = 0; i &lt; 5; i++) {
+            personas[i] = new PersonaBaile(sala, "Hombre-" + (i + 1), true);
+            personas[i + 5] = new PersonaBaile(sala, "Mujer-" + (i + 1), false);
+        }
+
+        for (PersonaBaile p : personas) p.start();
+        for (PersonaBaile p : personas) p.join();
+
+        System.out.println("Todas las personas han bailado y salido de la sala.");
+    }
+}</code></pre>
+  </div>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Qué debes comprobar al ejecutarlo</div>
+    <p>Al entrar cualquier persona nunca se produce un desequilibrio superior a 1 (por ejemplo, si hay <code>[H=2, M=1]</code>, otro hombre espera en la puerta hasta que entre una mujer o salga un hombre). Gracias al paso de testigo nunca se acumulan permisos sobrantes y las 10 personas entran y salen sin interbloqueo.</p>
+  </div>
+
+  <h2 id="e10">Actividad 10 · Canarios y Encargado de Tienda</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Comedero de 3 plazas con reposición exclusiva</div>
+    <p>Diez canarios quieren comer cada <strong>10 ms</strong> en un comedero (<strong>máximo 3 a la vez</strong>). El encargado repone alpiste periódicamente (cada <strong>10 ms</strong>): cuando quiere reponer, bloquea nuevas entradas, espera a que salgan los canarios que estén comiendo, repone en exclusiva y vuelve a abrir el comedero.</p>
+  </div>
+
+  <h3>Idea de sincronización</h3>
+  <p><code>plato = new Semaphore(3, true)</code> limita el comedero a tres canarios simultáneos y <code>puerta = new Semaphore(1, true)</code> permite al encargado cerrar el acceso. Cada canario adquiere <code>puerta</code>, luego <code>plato</code> y libera inmediatamente <code>puerta</code>. El encargado adquiere <code>puerta</code> y después <code>plato.acquire(3)</code>: al obtener los 3 permisos, se asegura de que no queda ningún canario comiendo (<code>comiendo == 0</code>), repone el alpiste, devuelve los 3 permisos con <code>plato.release(3)</code> y abre <code>puerta</code>.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · ComederoTienda.java</div>
+    <pre><code>import java.util.concurrent.Semaphore;
+
+public class ComederoTienda {
+    static final Semaphore puerta = new Semaphore(1, true);
+    static final Semaphore plato = new Semaphore(3, true);
+    static final Semaphore mutex = new Semaphore(1);
+    static int comiendo = 0;
 
     static class Canario extends Thread {
-        int id; Canario(int id){this.id=id;}
-        public void run(){
-            try{
-                for(int i=0;i<5;i++){
-                    puerta.acquire();                 // reserva el paso antes de pedir plato
-                    plato.acquire();
-                    puerta.release();
-                    System.out.println("Canario "+id+" come");
-                    Thread.sleep(500);
-                    System.out.println("Canario "+id+" termina de comer");
+        private final int id;
+        private final int rondas;
+
+        public Canario(int id, int rondas) {
+            this.id = id;
+            this.rondas = rondas;
+        }
+
+        @Override
+        public void run() {
+            try {
+                for (int i = 1; i &lt;= rondas; i++) {
+                    puerta.acquire();
+                    try {
+                        plato.acquire();
+                    } finally {
+                        puerta.release();
+                    }
+
+                    mutex.acquire();
+                    try {
+                        comiendo++;
+                        System.out.println("Canario " + id + " empieza a comer (ronda " + i + "). Comiendo: " + comiendo);
+                    } finally {
+                        mutex.release();
+                    }
+
+                    Thread.sleep(60);
+
+                    mutex.acquire();
+                    try {
+                        comiendo--;
+                        System.out.println("Canario " + id + " termina de comer. Comiendo: " + comiendo);
+                    } finally {
+                        mutex.release();
+                    }
+
                     plato.release();
-                    Thread.sleep(10);
+                    Thread.sleep(10); // Espera 10 ms antes de volver a intentar comer
                 }
-            }catch(InterruptedException e){interrupt();}
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
+
     static class Encargado extends Thread {
-        public void run(){
-            try{
-                for(int i=0;i<3;i++){
-                    Thread.sleep(1000);
-                    puerta.acquire();             // no deja pasar nuevos canarios
-                    plato.acquire(3);             // espera a que el comedero quede vacío
-                    System.out.println("Encargado repone el alpiste");
-                    Thread.sleep(700);
-                    System.out.println("Encargado termina de reponer");
-                    plato.release(3);
-                    puerta.release();
+        private final int reposiciones;
+
+        public Encargado(int reposiciones) {
+            this.reposiciones = reposiciones;
+        }
+
+        @Override
+        public void run() {
+            try {
+                for (int i = 1; i &lt;= reposiciones; i++) {
+                    Thread.sleep(10); // Quiere reponer cada 10 ms
+                    puerta.acquire();      // Cierra nuevas entradas de canarios
+                    try {
+                        plato.acquire(3);  // Espera a que los 3 puestos queden vacíos
+                        try {
+                            System.out.println("&gt;&gt;&gt; Encargado repone el alpiste (vez " + i + "). Canarios comiendo: " + comiendo);
+                            Thread.sleep(120);
+                            System.out.println("&lt;&lt;&lt; Encargado termina de reponer el alpiste.");
+                        } finally {
+                            plato.release(3);
+                        }
+                    } finally {
+                        puerta.release();  // Reabre el comedero
+                    }
                 }
-            }catch(InterruptedException e){interrupt();}
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
-    public static void main(String[] args){
-        for(int i=1;i<=10;i++)new Canario(i).start();
-        new Encargado().start();
-    }
-}</code></pre><div class="warn"><b>Nota:</b> para evitar que un canario que ya pasó la puerta quede esperando el plato mientras el encargado lo toma, en una entrega robusta conviene mantener una disciplina estricta de entrada/salida con la puerta y comprobar la justicia de los semáforos. Prueba esta solución con varias ejecuciones y ajusta la política de turnos si tu profesor exige prioridad estricta al encargado.</div></section>
 
-<section class="card" id="e11"><h2>Actividad 11 · Depósito de agua de 200 litros</h2><span class="tag">Esperar hasta que haya espacio o agua suficiente</span><p><b>Enunciado:</b> el depósito tiene capacidad 200. <code>mete_agua(L)</code> espera si no cabe toda el agua; <code>saca_agua(L)</code> espera si no hay suficiente.</p><h3>Idea</h3><p>El contador <code>litros</code> y las comprobaciones se protegen con <code>mutex</code>. Para no perder avisos, cada operación que tenga que esperar crea su propio semáforo privado y lo registra en la lista correspondiente. Cuando cambia el depósito, se despierta a los que esperan para que vuelvan a comprobar la condición.</p><pre><code>import java.util.*;
+    public static void main(String[] args) throws InterruptedException {
+        Canario[] canarios = new Canario[10];
+        for (int i = 0; i &lt; canarios.length; i++) {
+            canarios[i] = new Canario(i + 1, 4);
+            canarios[i].start();
+        }
+        Encargado encargado = new Encargado(4);
+        encargado.start();
+
+        for (Canario c : canarios) c.join();
+        encargado.join();
+        System.out.println("Simulación del comedero finalizada. Comiendo: " + comiendo);
+    }
+}</code></pre>
+  </div>
+  <p><strong>Orden anti-deadlock:</strong> el canario adquiere siempre <code>puerta</code> antes que <code>plato</code> (el mismo orden que el encargado) y los canarios que ya comen nunca necesitan <code>puerta</code> para terminar, por lo que <code>plato.acquire(3)</code> siempre progresa.</p>
+
+  <h2 id="e11">Actividad 11 · Depósito de Agua (200 Litros)</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Operaciones <code>mete_agua(hilo, litros)</code> y <code>saca_agua(hilo, litros)</code></div>
+    <p>Depósito con capacidad máxima de <strong>200 litros</strong>. Si al llamar a <code>mete_agua(hilo, litros)</code> se rebosa la capacidad, el hilo espera hasta que haya espacio suficiente. Si al llamar a <code>saca_agua(hilo, litros)</code> no hay caudal suficiente, el hilo se bloquea hasta disponer de los litros solicitados.</p>
+  </div>
+
+  <h3>Idea de sincronización</h3>
+  <p>Un semáforo <code>mutex = new Semaphore(1)</code> protege el nivel <code>litrosActuales</code> y dos listas de semáforos privados (<code>esperanEspacio</code> y <code>esperanAgua</code>). Cada hilo que no puede operar crea un semáforo privado <code>new Semaphore(0)</code>, lo registra en su lista, suelta <code>mutex</code> y se bloquea en él. Al meter agua se despierta a <code>esperanAgua</code>; al sacar agua se despierta a <code>esperanEspacio</code>. Al despertar, cada hilo reevalúa su condición dentro de un bucle <code>while</code>.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · DepositoAgua.java</div>
+    <pre><code>import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.Semaphore;
 
-class Deposito {
-    private int litros=0;
-    private final Semaphore mutex=new Semaphore(1);
-    private final List&lt;Semaphore&gt; esperanEspacio=new ArrayList&lt;&gt;();
-    private final List&lt;Semaphore&gt; esperanAgua=new ArrayList&lt;&gt;();
+public class DepositoAgua {
 
-    private void despertar(List&lt;Semaphore&gt; lista){
-        for(Semaphore s:lista) s.release();
-        lista.clear();
-    }
-    public void mete_agua(int l)throws InterruptedException{
-        if(l&lt;=0 || l&gt;200) throw new IllegalArgumentException("Cantidad no válida");
-        Semaphore espera=new Semaphore(0);
-        while(true){
-            mutex.acquire();
-            if(200-litros&gt;=l){
-                litros+=l;
-                System.out.println("Añadidos "+l+" L. Total: "+litros);
-                despertar(esperanAgua);
-                despertar(esperanEspacio);
-                mutex.release(); return;
+    static class Deposito {
+        private static final int CAPACIDAD_MAX = 200;
+        private int litrosActuales = 0;
+        private final Semaphore mutex = new Semaphore(1);
+        private final List&lt;Semaphore&gt; esperanEspacio = new ArrayList&lt;&gt;();
+        private final List&lt;Semaphore&gt; esperanAgua = new ArrayList&lt;&gt;();
+
+        private void despertarTodos(List&lt;Semaphore&gt; lista) {
+            for (Semaphore s : lista) {
+                s.release();
             }
-            esperanEspacio.add(espera);
-            mutex.release(); espera.acquire();
+            lista.clear();
+        }
+
+        public void mete_agua(String hilo, int litros) throws InterruptedException {
+            if (litros &lt;= 0 || litros &gt; CAPACIDAD_MAX) {
+                throw new IllegalArgumentException("Cantidad no válida: " + litros);
+            }
+            while (true) {
+                Semaphore espera = null;
+                mutex.acquire();
+                try {
+                    if (CAPACIDAD_MAX - litrosActuales &gt;= litros) {
+                        litrosActuales += litros;
+                        System.out.println(hilo + " mete " + litros + " L. Nivel actual: " + litrosActuales + " / 200 L");
+                        despertarTodos(esperanAgua);
+                        return;
+                    }
+                    espera = new Semaphore(0);
+                    esperanEspacio.add(espera);
+                    System.out.println(hilo + " espera para meter " + litros + " L (solo caben " + (CAPACIDAD_MAX - litrosActuales) + " L)");
+                } finally {
+                    mutex.release();
+                }
+                espera.acquire();
+            }
+        }
+
+        public void saca_agua(String hilo, int litros) throws InterruptedException {
+            if (litros &lt;= 0 || litros &gt; CAPACIDAD_MAX) {
+                throw new IllegalArgumentException("Cantidad no válida: " + litros);
+            }
+            while (true) {
+                Semaphore espera = null;
+                mutex.acquire();
+                try {
+                    if (litrosActuales &gt;= litros) {
+                        litrosActuales -= litros;
+                        System.out.println(hilo + " saca " + litros + " L. Nivel actual: " + litrosActuales + " / 200 L");
+                        despertarTodos(esperanEspacio);
+                        return;
+                    }
+                    espera = new Semaphore(0);
+                    esperanAgua.add(espera);
+                    System.out.println(hilo + " espera para sacar " + litros + " L (solo hay " + litrosActuales + " L)");
+                } finally {
+                    mutex.release();
+                }
+                espera.acquire();
+            }
         }
     }
-    public void saca_agua(int l)throws InterruptedException{
-        if(l&lt;=0 || l&gt;200) throw new IllegalArgumentException("Cantidad no válida");
-        Semaphore espera=new Semaphore(0);
-        while(true){
-            mutex.acquire();
-            if(litros&gt;=l){
-                litros-=l;
-                System.out.println("Extraídos "+l+" L. Total: "+litros);
-                despertar(esperanEspacio);
-                despertar(esperanAgua);
-                mutex.release(); return;
-            }
-            esperanAgua.add(espera);
-            mutex.release(); espera.acquire();
-        }
-    }
-}</code></pre><p class="small">Los hilos que llaman a estos métodos deben manejar <code>InterruptedException</code>. La condición se comprueba en un <code>while</code> porque un hilo despertado debe verificar de nuevo si ya puede continuar.</p></section>
 
-<section class="card" id="e12"><h2>Actividad 12 · Ascensor</h2><span class="tag">Máximo 6 personas y 450 kg</span><p><b>Enunciado:</b> implementar <code>sube_persona(nombre,peso)</code> y <code>baja_persona(nombre,peso)</code>. No se puede subir si se superan seis personas o 450 kg. Al bajar, se actualiza el estado y se despierta a quien pueda entrar.</p><h3>Idea</h3><p>Se mantienen <code>personas</code>, <code>pesoActual</code> y un semáforo <code>mutex</code>. Cada persona que no cabe espera en un semáforo privado. Al bajar alguien, se despiertan los que esperan para que vuelvan a comprobar ambas condiciones.</p><pre><code>import java.util.*;
+    public static void main(String[] args) throws InterruptedException {
+        Deposito deposito = new Deposito();
+
+        // 3 hilos meten 100 L cada uno (300 L totales) y 3 hilos sacan 100 L cada uno (300 L totales)
+        // Así se fuerzan bloqueos tanto por depósito lleno (&gt; 200 L) como por depósito vacío (&lt; 100 L)
+        Thread[] hilos = new Thread[6];
+        for (int i = 0; i &lt; 3; i++) {
+            final int n = i + 1;
+            hilos[i] = new Thread(() -&gt; {
+                try {
+                    deposito.mete_agua("Grifo-" + n, 100);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            });
+            hilos[i + 3] = new Thread(() -&gt; {
+                try {
+                    Thread.sleep(150L * n);
+                    deposito.saca_agua("Bomba-" + n, 100);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            });
+        }
+
+        for (Thread t : hilos) t.start();
+        for (Thread t : hilos) t.join();
+        System.out.println("Simulación del depósito finalizada correctamente.");
+    }
+}</code></pre>
+  </div>
+  <p><strong>Clave:</strong> crear un semáforo privado por cada espera evita perder notificaciones cuando varios hilos piden cantidades distintas (por ejemplo, uno pide 150 L y otro solo 30 L).</p>
+
+  <!-- ========================================== -->
+  <!-- BLOQUE 4: ACTIVIDADES 12 A 14              -->
+  <!-- ========================================== -->
+  <div class="page-break"></div>
+  <div class="pdf-section">Bloque 4 · Capacidad Compuesta, Barreras de Grupo y Colas Especializadas (Actividades 12 – 14)</div>
+
+  <h2 id="e12">Actividad 12 · Ascensor (6 Personas y 450 kg)</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Operaciones <code>sube_persona(nombre, peso)</code> y <code>baja_persona(nombre, peso)</code></div>
+    <p>Ascensor con capacidad máxima de <strong>6 personas y 450 kg</strong>. Implementar <code>sube_persona(nombre, peso)</code> y <code>baja_persona(nombre, peso)</code>. Si al subir se supera el límite de personas o de peso, el hilo espera hasta que bajen otros pasajeros y vuelva a haber capacidad suficiente.</p>
+  </div>
+
+  <h3>Idea de sincronización</h3>
+  <p>Bajo <code>mutex</code> se comprueban simultáneamente ambas condiciones (<code>personas &lt; 6 &amp;&amp; pesoActual + peso &lt;= 450.0</code>). Quien no cabe espera en un semáforo privado dentro de <code>esperando</code>. Al bajar una persona se redondea <code>pesoActual</code> a dos decimales (para evitar imprecisiones de punto flotante con <code>double</code>) y se despierta a los hilos en espera para que reevalúen su entrada.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · AscensorApp.java</div>
+    <pre><code>import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.Semaphore;
 
-class Ascensor {
-    int personas=0; double pesoActual=0;
-    Semaphore mutex=new Semaphore(1);
-    List&lt;Semaphore&gt; esperando=new ArrayList&lt;&gt;();
+public class AscensorApp {
 
-    public void sube_persona(String nombre,double peso)throws InterruptedException{
-        if(peso&lt;=0 || peso&gt;450) throw new IllegalArgumentException("Peso no válido");
-        Semaphore espera=new Semaphore(0);
-        while(true){
-            mutex.acquire();
-            if(personas&lt;6 && pesoActual+peso&lt;=450){
-                personas++; pesoActual+=peso;
-                System.out.println(nombre+" sube ("+peso+" kg). Personas="+personas+", peso="+pesoActual);
-                mutex.release(); return;
-            }
-            esperando.add(espera);
-            System.out.println(nombre+" espera: ascensor sin capacidad suficiente");
-            mutex.release(); espera.acquire();
+    static class Ascensor {
+        private static final int MAX_PERSONAS = 6;
+        private static final double MAX_PESO = 450.0;
+
+        private int personas = 0;
+        private double pesoActual = 0.0;
+        private final Semaphore mutex = new Semaphore(1);
+        private final List&lt;Semaphore&gt; esperando = new ArrayList&lt;&gt;();
+
+        private static double redondear2(double valor) {
+            return Math.round(valor * 100.0) / 100.0;
         }
-    }
-    public void baja_persona(String nombre,double peso)throws InterruptedException{
-        mutex.acquire();
-        personas--; pesoActual-=peso;
-        System.out.println(nombre+" baja. Personas="+personas+", peso="+pesoActual);
-        for(Semaphore s:esperando)s.release();
-        esperando.clear();
-        mutex.release();
-    }
-}</code></pre><p class="small">Cada hilo persona debe llamar a <code>sube_persona</code>, esperar el tiempo de viaje y después llamar a <code>baja_persona</code> con el mismo peso que utilizó al subir.</p></section>
 
-<section class="card" id="e13"><h2>Actividad 13 · Cancha de pádel</h2><span class="tag">Grupos de cuatro y barrera de salida</span><p><b>Enunciado:</b> los jugadores esperan hasta formar un grupo de cuatro. Solo entonces comienza el partido. Dura 10 segundos. Los cuatro salen y el último en abandonar libera la cancha para el siguiente grupo.</p><h3>Idea de sincronización</h3><p>Este ejercicio es una barrera por grupos. Hay que evitar que un quinto jugador entre mientras el grupo anterior todavía está jugando o saliendo. Para resolverlo se necesitan estos elementos:</p><ul><li><code>mutex</code>: protege los contadores.</li><li><code>canchaLibre</code> (1 permiso): reserva la cancha para un único grupo.</li><li><code>jugadoresListos</code> (0 permisos): barrera que se abre cuando han llegado cuatro jugadores.</li><li><code>salidas</code> (0 permisos): permite coordinar la salida de los cuatro.</li><li>Contadores <code>esperando</code> y <code>jugadoresEnPartido</code>.</li></ul><h3>Orden que debe seguir el algoritmo</h3><ol><li>El primer jugador del grupo reserva la cancha. Los siguientes tres se incorporan al mismo grupo; los jugadores de un grupo posterior no pueden adelantarse.</li><li>Cada jugador incrementa <code>esperando</code> bajo <code>mutex</code>.</li><li>Cuando <code>esperando</code> llega a 4, se fija <code>jugadoresEnPartido = 4</code>, se reinicia <code>esperando = 0</code> y se liberan cuatro permisos de <code>jugadoresListos</code>.</li><li>Cada uno de los cuatro adquiere un permiso de <code>jugadoresListos</code> y juega durante 10 segundos.</li><li>Al terminar, cada jugador decrementa <code>jugadoresEnPartido</code> bajo <code>mutex</code>.</li><li>El último que sale detecta que el contador ha llegado a cero y libera <code>canchaLibre</code>. Solo entonces puede reservarse la cancha para el siguiente partido.</li></ol><div class="warn"><b>Atención:</b> no conviene adquirir <code>canchaLibre</code> mientras se mantiene <code>mutex</code>, porque podría bloquear a los otros jugadores que necesitan el mutex para completar el grupo. La reserva del grupo debe hacerse con un protocolo de entrada separado. El PDF muestra el boceto del algoritmo, no impone una implementación única; este ejercicio requiere diseñar cuidadosamente ese protocolo antes de convertirlo en código compilable.</div></section>
+        public void sube_persona(String nombre, double peso) throws InterruptedException {
+            if (peso &lt;= 0 || peso &gt; MAX_PESO) {
+                throw new IllegalArgumentException("Peso no válido: " + peso);
+            }
+            while (true) {
+                Semaphore espera = null;
+                mutex.acquire();
+                try {
+                    if (personas &lt; MAX_PERSONAS &amp;&amp; redondear2(pesoActual + peso) &lt;= MAX_PESO) {
+                        personas++;
+                        pesoActual = redondear2(pesoActual + peso);
+                        System.out.println(nombre + " sube (" + peso + " kg). Ocupantes: "
+                                + personas + "/6 | Peso: " + pesoActual + "/450.0 kg");
+                        return;
+                    }
+                    espera = new Semaphore(0);
+                    esperando.add(espera);
+                    System.out.println(nombre + " (" + peso + " kg) espera: sin capacidad ["
+                            + personas + "/6, " + pesoActual + " kg]");
+                } finally {
+                    mutex.release();
+                }
+                espera.acquire();
+            }
+        }
 
-<section class="card" id="e14"><h2>Actividad 14 · Cinta de plátanos de calidad A y B</h2><span class="tag">Cola FIFO y consumidores especializados</span><p><b>Enunciado:</b> varios productores colocan manojos A o B en una cinta ilimitada. El señor A solo recoge A y el señor B solo recoge B. Se debe respetar el orden FIFO: solo puede recogerse el primer elemento de la cinta, y debe recogerlo el consumidor de su calidad.</p><h3>Idea</h3><p>Una cola compartida conserva el orden. <code>mutex</code> protege la cola. Hay un semáforo para el consumidor A y otro para B. Cuando el elemento de la cabeza es A, se despierta A; cuando es B, se despierta B. Después de retirar un elemento, se avisa al consumidor correspondiente al nuevo primero.</p><pre><code>import java.util.*;
-import java.util.concurrent.Semaphore;
-
-class Cinta {
-    Queue&lt;String&gt; cola=new LinkedList&lt;&gt;();
-    Semaphore mutex=new Semaphore(1);
-    Semaphore turnoA=new Semaphore(0);
-    Semaphore turnoB=new Semaphore(0);
-
-    void producir(String calidad)throws InterruptedException{
-        mutex.acquire();
-        boolean estabaVacia=cola.isEmpty();
-        cola.offer(calidad);
-        System.out.println("Productor deposita manojo "+calidad+". Cinta: "+cola);
-        if(estabaVacia) avisarCabeza();
-        mutex.release();
-    }
-    private void avisarCabeza(){
-        if(cola.isEmpty())return;
-        if(cola.peek().equals("A")) turnoA.release();
-        else turnoB.release();
-    }
-    void consumir(String calidad)throws InterruptedException{
-        Semaphore miTurno=calidad.equals("A")?turnoA:turnoB;
-        while(true){
-            miTurno.acquire();
+        public void baja_persona(String nombre, double peso) throws InterruptedException {
             mutex.acquire();
-            if(!cola.isEmpty() && cola.peek().equals(calidad)){
-                String manojo=cola.poll();
-                System.out.println("Señor "+calidad+" recoge manojo "+manojo+". Cinta: "+cola);
-                avisarCabeza();
+            try {
+                personas--;
+                pesoActual = Math.max(0.0, redondear2(pesoActual - peso));
+                System.out.println(nombre + " baja (" + peso + " kg). Ocupantes: "
+                        + personas + "/6 | Peso: " + pesoActual + "/450.0 kg");
+                for (Semaphore s : esperando) {
+                    s.release();
+                }
+                esperando.clear();
+            } finally {
                 mutex.release();
+            }
+        }
+    }
+
+    static class Persona extends Thread {
+        private final Ascensor ascensor;
+        private final String nombre;
+        private final double peso;
+
+        public Persona(Ascensor ascensor, String nombre, double peso) {
+            this.ascensor = ascensor;
+            this.nombre = nombre;
+            this.peso = peso;
+        }
+
+        @Override
+        public void run() {
+            try {
+                ascensor.sube_persona(nombre, peso);
+                Thread.sleep(500); // Tiempo de viaje en el ascensor
+                ascensor.baja_persona(nombre, peso);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Ascensor ascensor = new Ascensor();
+        double[] pesos = {75.5, 82.0, 68.4, 95.0, 79.1, 64.0, 90.0, 58.5, 88.0, 70.0};
+        Persona[] personas = new Persona[pesos.length];
+
+        for (int i = 0; i &lt; pesos.length; i++) {
+            personas[i] = new Persona(ascensor, "Persona-" + (i + 1), pesos[i]);
+            personas[i].start();
+        }
+        for (Persona p : personas) {
+            p.join();
+        }
+        System.out.println("Todos los pasajeros han completado su viaje.");
+    }
+}</code></pre>
+  </div>
+  <p><strong>Nota:</strong> cada hilo debe pasar exactamente el mismo valor de <code>peso</code> a <code>baja_persona</code> que utilizó al llamar a <code>sube_persona</code>.</p>
+
+  <h2 id="e13">Actividad 13 · Cancha de Pádel</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Grupos exactos de 4 jugadores y barrera de partido</div>
+    <p>Los jugadores entran de uno en uno hasta reunir exactamente <strong>4 jugadores</strong> para iniciar el partido (que dura <strong>10 segundos</strong>). Los nuevos jugadores que lleguen durante el juego esperan fuera. Al terminar el partido, los 4 salen y el último en abandonar la pista avisa a los siguientes.</p>
+  </div>
+
+  <h3>Idea de sincronización (protocolo completo sin deadlock)</h3>
+  <p>Se resuelve de forma limpia y libre de interbloqueos con <strong>tres semáforos</strong>:</p>
+  <ul>
+    <li><code>puerta = new Semaphore(4, true)</code>: permite el paso únicamente a un grupo de <strong>4 jugadores</strong> en orden FIFO. A partir del 5.º jugador quedan bloqueados fuera hasta que la pista se vacíe por completo.</li>
+    <li><code>mutex = new Semaphore(1)</code>: protege los contadores <code>esperando</code> (jugadores del grupo actual listos para empezar) y <code>enPartido</code> (jugadores que siguen dentro de la pista).</li>
+    <li><code>inicioPartido = new Semaphore(0)</code>: barrera de salida del partido. Los tres primeros jugadores esperan en ella; el cuarto jugador fija <code>enPartido = 4</code>, reinicia <code>esperando = 0</code> y libera 3 permisos (<code>inicioPartido.release(3)</code>) para que los 4 jueguen a la vez durante 10 s.</li>
+  </ul>
+  <p>Al terminar los 10 segundos, cada jugador decrementa <code>enPartido</code> bajo <code>mutex</code>. Cuando <code>enPartido</code> llega a <code>0</code>, el último jugador en salir ejecuta <code>puerta.release(4)</code> para dar paso al siguiente grupo de cuatro.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · CanchaPadel.java</div>
+    <pre><code>import java.util.concurrent.Semaphore;
+
+public class CanchaPadel {
+
+    static class Pista {
+        private final Semaphore puerta = new Semaphore(4, true);
+        private final Semaphore mutex = new Semaphore(1);
+        private final Semaphore inicioPartido = new Semaphore(0);
+
+        private int esperando = 0;
+        private int enPartido = 0;
+        private int numPartido = 0;
+
+        public void jugarPartido(String jugador) throws InterruptedException {
+            // 1. Solo entran 4 jugadores por turno; el resto espera fuera en cola FIFO
+            puerta.acquire();
+
+            // 2. Barrera de entrada: esperar hasta ser 4 jugadores
+            boolean esCuarto = false;
+            int partidoActual;
+            mutex.acquire();
+            try {
+                esperando++;
+                System.out.println(jugador + " entra en la pista (" + esperando + "/4).");
+                if (esperando == 4) {
+                    esperando = 0;
+                    enPartido = 4;
+                    numPartido++;
+                    partidoActual = numPartido;
+                    esCuarto = true;
+                    System.out.println("&gt;&gt;&gt; ¡4 jugadores listos! Comienza el partido #" + partidoActual + " (10 s) &lt;&lt;&lt;");
+                    inicioPartido.release(3); // Despierta a los otros 3 compañeros
+                } else {
+                    partidoActual = numPartido + 1;
+                }
+            } finally {
+                mutex.release();
+            }
+
+            if (!esCuarto) {
+                inicioPartido.acquire(); // Espera a que llegue el 4.º jugador
+            }
+
+            // 3. Duración del partido: 10 segundos
+            System.out.println("  " + jugador + " está jugando el partido #" + partidoActual + "...");
+            Thread.sleep(10000);
+
+            // 4. Salida: el último en abandonar la cancha abre el paso al siguiente grupo
+            mutex.acquire();
+            try {
+                enPartido--;
+                System.out.println(jugador + " sale de la pista. Quedan dentro: " + enPartido);
+                if (enPartido == 0) {
+                    System.out.println("&lt;&lt;&lt; Partido #" + partidoActual + " finalizado y pista vacía. Pueden pasar 4 jugadores más &gt;&gt;&gt;\n");
+                    puerta.release(4);
+                }
+            } finally {
+                mutex.release();
+            }
+        }
+    }
+
+    static class Jugador extends Thread {
+        private final Pista pista;
+        private final String nombre;
+
+        public Jugador(Pista pista, String nombre) {
+            this.pista = pista;
+            this.nombre = nombre;
+        }
+
+        @Override
+        public void run() {
+            try {
+                pista.jugarPartido(nombre);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Pista pista = new Pista();
+        // 8 jugadores = 2 partidos completos consecutivos (los 4 últimos esperan fuera durante el 1.º)
+        Jugador[] jugadores = new Jugador[8];
+        for (int i = 0; i &lt; jugadores.length; i++) {
+            jugadores[i] = new Jugador(pista, "Jugador-" + (i + 1));
+            jugadores[i].start();
+            Thread.sleep(150);
+        }
+        for (Jugador j : jugadores) {
+            j.join();
+        }
+        System.out.println("Todos los partidos de pádel han finalizado.");
+    }
+}</code></pre>
+  </div>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Por qué no hay interbloqueo ni mezcla de grupos</div>
+    <p>Ningún hilo mantiene <code>mutex</code> mientras espera en <code>puerta</code> o en <code>inicioPartido</code>. Además, <code>puerta.release(4)</code> solo se ejecuta cuando el cuarto jugador del partido ha abandonado la pista (<code>enPartido == 0</code>), por lo que jamás se mezcla un grupo con el siguiente. Si el total de jugadores no es múltiplo de 4, los sobrantes quedarán esperando a completar grupo, exactamente como especifica el enunciado.</p>
+  </div>
+
+  <h2 id="e14">Actividad 14 · Empaquetado de Plátanos (Calidad A y B)</h2>
+  <div class="exercise-box">
+    <div class="exercise-title">Enunciado · Cinta FIFO ilimitada y consumidores especializados</div>
+    <p>Cinta transportadora ilimitada (FIFO) donde varios productores colocan manojos etiquetados con calidad <code>A</code> o <code>B</code>. El <em>Señor A</em> solo recoge manojos <code>A</code> y el <em>Señor B</em> solo recoge manojos <code>B</code>: únicamente puede retirarse el primer manojo del frente de la cinta, por lo que si no corresponde a su calidad, debe esperar a que el otro consumidor lo retire y le avise.</p>
+  </div>
+
+  <h3>Idea de sincronización</h3>
+  <p>Una <code>Queue&lt;String&gt;</code> conserva el orden FIFO de llegada y está protegida por <code>mutex</code>. Existen dos semáforos de turno: <code>turnoA(0)</code> y <code>turnoB(0)</code>. El invariante garantiza que siempre hay exactamente un permiso de turno activo correspondiente a la cabeza de la cinta (si la cinta no está vacía): cuando un productor deposita sobre una cinta vacía, llama a <code>avisarCabeza()</code>; cuando un consumidor retira el frente, llama a <code>avisarCabeza()</code> para despertar al encargado del nuevo primer manojo.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Solución Completa · CintaPlatanos.java</div>
+    <pre><code>import java.util.LinkedList;
+import java.util.Queue;
+import java.util.concurrent.Semaphore;
+
+public class CintaPlatanos {
+
+    static class Cinta {
+        private final Queue&lt;String&gt; cola = new LinkedList&lt;&gt;();
+        private final Semaphore mutex = new Semaphore(1);
+        private final Semaphore turnoA = new Semaphore(0);
+        private final Semaphore turnoB = new Semaphore(0);
+
+        private void avisarCabeza() {
+            if (cola.isEmpty()) {
                 return;
             }
-            // La condición puede haber cambiado; se vuelve a esperar.
-            mutex.release();
+            if ("A".equals(cola.peek())) {
+                turnoA.release();
+            } else {
+                turnoB.release();
+            }
+        }
+
+        public void producir(String productor, String calidad) throws InterruptedException {
+            mutex.acquire();
+            try {
+                boolean estabaVacia = cola.isEmpty();
+                cola.offer(calidad);
+                System.out.println(productor + " deposita manojo " + calidad + ". Cinta: " + cola);
+                if (estabaVacia) {
+                    avisarCabeza();
+                }
+            } finally {
+                mutex.release();
+            }
+        }
+
+        public void consumir(String calidad) throws InterruptedException {
+            Semaphore miTurno = "A".equals(calidad) ? turnoA : turnoB;
+            while (true) {
+                miTurno.acquire();
+                mutex.acquire();
+                try {
+                    if (!cola.isEmpty() &amp;&amp; calidad.equals(cola.peek())) {
+                        String manojo = cola.poll();
+                        System.out.println("  Señor " + calidad + " recoge manojo " + manojo + ". Cinta: " + cola);
+                        avisarCabeza();
+                        return;
+                    }
+                } finally {
+                    mutex.release();
+                }
+            }
         }
     }
-}
 
-class Productor extends Thread {
-    Cinta cinta; String calidad; int cantidad;
-    Productor(Cinta c,String q,int n){cinta=c;calidad=q;cantidad=n;}
-    public void run(){try{for(int i=0;i<cantidad;i++){cinta.producir(calidad);Thread.sleep(100);}}catch(InterruptedException e){interrupt();}}
-}
-class Consumidor extends Thread {
-    Cinta cinta; String calidad; int cantidad;
-    Consumidor(Cinta c,String q,int n){cinta=c;calidad=q;cantidad=n;}
-    public void run(){try{for(int i=0;i<cantidad;i++)cinta.consumir(calidad);}catch(InterruptedException e){interrupt();}}
-}</code></pre><p class="small">En <code>Main</code>, crea una única instancia de <code>Cinta</code>, arranca productores de A y B y un consumidor de cada tipo. Para que todos terminen, el número total producido de cada calidad debe coincidir con el número que consumirá su encargado.</p></section>
+    static class Productor extends Thread {
+        private final Cinta cinta;
+        private final String nombre;
+        private final String calidad;
+        private final int cantidad;
 
-<section class="card"><h2>Repaso rápido: ¿qué semáforo necesito?</h2><div class="grid"><div class="mini"><b>Mutex (1 permiso)</b>Protege variables o estructuras compartidas.</div><div class="mini"><b>Semáforo contador (N)</b>Limita cuántos hilos usan un recurso a la vez.</div><div class="mini"><b>Semáforo de espera (0)</b>Bloquea hasta que otro hilo avise con <code>release()</code>.</div><div class="mini"><b>Fair = true</b>Solicitudes atendidas en orden FIFO aproximado.</div></div><h3>Reglas que conviene recordar</h3><ul><li>Todo <code>acquire()</code> que se completa debe tener su correspondiente <code>release()</code>.</li><li>Protege con mutex la comprobación y modificación de una variable compartida.</li><li>Después de despertar, vuelve a comprobar la condición dentro de un <code>while</code>.</li><li>No mantengas un mutex mientras esperas otro semáforo si el otro hilo necesita ese mutex para poder despertarte.</li><li>Usa <code>join()</code> en el hilo principal cuando necesites esperar a que terminen los demás.</li></ul></section>
-<footer class="small">Guía de estudio basada en las actividades 1–14 del PDF “UT2: Semáforos en Java”. Las soluciones son orientativas: comprueba los detalles de compilación y el criterio concreto del profesor antes de entregar.</footer>
-</div><a class="top" href="#top">↑ Inicio</a></body></html>
+        public Productor(Cinta cinta, String nombre, String calidad, int cantidad) {
+            this.cinta = cinta;
+            this.nombre = nombre;
+            this.calidad = calidad;
+            this.cantidad = cantidad;
+        }
+
+        @Override
+        public void run() {
+            try {
+                for (int i = 0; i &lt; cantidad; i++) {
+                    cinta.producir(nombre, calidad);
+                    Thread.sleep(80);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    static class Consumidor extends Thread {
+        private final Cinta cinta;
+        private final String calidad;
+        private final int cantidad;
+
+        public Consumidor(Cinta cinta, String calidad, int cantidad) {
+            this.cinta = cinta;
+            this.calidad = calidad;
+            this.cantidad = cantidad;
+        }
+
+        @Override
+        public void run() {
+            try {
+                for (int i = 0; i &lt; cantidad; i++) {
+                    cinta.consumir(calidad);
+                    Thread.sleep(60);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Cinta cinta = new Cinta();
+
+        // 2 productores de A (6 manojos) y 2 productores de B (6 manojos)
+        Productor pA1 = new Productor(cinta, "ProdA-1", "A", 3);
+        Productor pA2 = new Productor(cinta, "ProdA-2", "A", 3);
+        Productor pB1 = new Productor(cinta, "ProdB-1", "B", 3);
+        Productor pB2 = new Productor(cinta, "ProdB-2", "B", 3);
+
+        Consumidor senorA = new Consumidor(cinta, "A", 6);
+        Consumidor senorB = new Consumidor(cinta, "B", 6);
+
+        senorA.start();
+        senorB.start();
+        pA1.start();
+        pB1.start();
+        pA2.start();
+        pB2.start();
+
+        pA1.join();
+        pA2.join();
+        pB1.join();
+        pB2.join();
+        senorA.join();
+        senorB.join();
+
+        System.out.println("Todos los manojos A y B han sido empaquetados en estricto orden FIFO.");
+    }
+}</code></pre>
+  </div>
+  <p><strong>Clave:</strong> para que el programa termine limpiamente, la cantidad total producida de cada calidad debe coincidir con la que consumirá su respectivo encargado (aquí 6 de <code>A</code> y 6 de <code>B</code>).</p>
+
+  <!-- ========================================== -->
+  <!-- SECCIÓN FINAL: REPASO RÁPIDO Y REGLAS      -->
+  <!-- ========================================== -->
+  <div class="page-break"></div>
+  <div class="pdf-section">Repaso Rápido: ¿Qué Semáforo Necesito? y Reglas Clave</div>
+
+  <h3>Tabla Resumen de Tipos de Semáforo</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 30%;">Tipo / Configuración</th>
+        <th style="width: 35%;">Función Principal</th>
+        <th style="width: 35%;">Instanciación en Java</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Mutex (1 permiso)</strong></td>
+        <td>Protege variables o estructuras compartidas en exclusión mutua.</td>
+        <td><code>new Semaphore(1)</code></td>
+      </tr>
+      <tr>
+        <td><strong>Semáforo contador (N)</strong></td>
+        <td>Limita cuántos hilos usan un recurso a la vez.</td>
+        <td><code>new Semaphore(N)</code></td>
+      </tr>
+      <tr>
+        <td><strong>Semáforo de espera (0)</strong></td>
+        <td>Bloquea hasta que otro hilo avise con <code>release()</code>.</td>
+        <td><code>new Semaphore(0)</code></td>
+      </tr>
+      <tr>
+        <td><strong>Fair = true</strong></td>
+        <td>Solicitudes atendidas en orden FIFO estricto.</td>
+        <td><code>new Semaphore(permisos, true)</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Reglas que conviene recordar (Bloque 2 de PSP-UT02)</h3>
+  <ul>
+    <li>Todo <code>acquire()</code> que se completa debe tener su correspondiente <code>release()</code> (preferiblemente dentro de un bloque <code>try / finally</code>).</li>
+    <li>Protege con <code>mutex</code> tanto la comprobación como la modificación de cualquier variable compartida.</li>
+    <li>Usa un semáforo de condición distinto (inicializado a <code>0</code>) por cada causa de bloqueo.</li>
+    <li>No mantengas un <code>mutex</code> mientras esperas otro semáforo si otro hilo necesita ese <code>mutex</code> para despertarte (evita <em>deadlocks</em>).</li>
+    <li>Al despertar de un semáforo de condición compartido, vuelve a comprobar la condición en un <code>while</code>, o aplica el patrón de paso de testigo.</li>
+    <li>Recuerda que en <code>Semaphore</code> no existe <code>notifyAll()</code>: debes liberar tantos permisos como hilos necesites despertar.</li>
+  </ul>
+
+  <div class="diagram-box">
+    <div class="diagram-title">Nota de Estudio</div>
+    <p>Guía completa basada en las 14 actividades de <strong>UT2: Semáforos en Java</strong> (<code>PSP-UT02</code>). Todas las soluciones han sido compiladas y probadas en Java 21 verificando la ausencia de bloqueos y el cumplimiento de los requisitos del tema. <a href="#top">Volver al inicio ↑</a></p>
+  </div>
+
+  <script src="../../../script/ut-theme.js"></script>
+</body>
+</html>
